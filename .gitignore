@@ -1,0 +1,14 @@
+# Local backups & debug logs
+backup_*/
+scratch/
+tests/
+chrome_*.txt
+web_*.txt
+check_*.ps1
+fetch_web.ps1
+run_chrome_*.ps1
+test_chrome.ps1
+test.js
+app_good.js
+*.docx
+*.sql

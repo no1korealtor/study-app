@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>한문 기말고사 실전 대비 워크북 (15~18과, 23과)</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@500;700&display=swap');
+
+    :root {
+      --primary: #1b4965;
+      --primary-light: #edf4f8;
+      --accent: #2d6a4f;
+      --accent-light: #eef6f2;
+      --warm: #9c4a1a;
+      --warm-light: #fdf4ee;
+      --border: #c9d4de;
+      --border-dark: #7a8fa3;
+      --text: #1c242b;
+      --muted: #52606d;
+      --bg-screen: #e8edf2;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+      color: var(--text);
+      background: var(--bg-screen);
+      font-size: 9.8pt;
+      line-height: 1.55;
+    }
+
+    .hanja {
+      font-family: 'Noto Serif KR', 'Batang', 'SimSun', serif;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .hanja-lg {
+      font-family: 'Noto Serif KR', 'Batang', 'SimSun', serif;
+      font-weight: 700;
+      font-size: 12.2pt;
+      letter-spacing: 0.05em;
+      color: #0f293a;
+    }
+
+    /* Screen toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #14364a;
+      color: #fff;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .toolbar-title {
+      font-weight: 700;
+      font-size: 10.5pt;
+    }
+
+    .toolbar-sub {
+      font-size: 8.5pt;
+      color: #c7dceb;
+      margin-left: 8px;
+      font-weight: 400;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 6px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 9pt;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover { opacity: 0.92; }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary { background: #4ea8de; color: #0c2333; }
+    .btn-secondary { background: #ffffff; color: #14364a; }
+    .btn-outline { background: transparent; color: #fff; border: 1px solid #8bb8d4; }
+
+    /* A4 Sheet */
+    .workbook {
+      padding: 18px 0 40px;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 18px;
+      background: #fff;
+      padding: 11mm 13mm 11mm;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page-footer {
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px solid #d9e2ec;
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.8pt;
+      color: var(--muted);
+    }
+
+    /* Header Banner */
+    .doc-header {
+      border: 2px solid var(--primary);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .doc-header-top {
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .doc-header-top h1 {
+      margin: 0;
+      font-size: 14.5pt;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .doc-badge {
+      background: #fff;
+      color: var(--primary);
+      font-size: 8.3pt;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .doc-header-meta {
+      background: var(--primary-light);
+      padding: 5px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8.7pt;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .meta-fields {
+      display: flex;
+      gap: 14px;
+      font-weight: 600;
+    }
+
+    .meta-line {
+      display: inline-block;
+      border-bottom: 1px solid #486581;
+      min-width: 72px;
+      margin-left: 4px;
+    }
+
+    /* Part Banner */
+    .part-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 2.5px solid var(--primary);
+      padding-bottom: 5px;
+      margin-bottom: 10px;
+    }
+
+    .part-tag {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 8.5pt;
+      padding: 2px 9px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .part-tag.green { background: var(--accent); }
+    .part-tag.warm { background: var(--warm); }
+
+    .part-title {
+      font-size: 12pt;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .part-title.green { color: var(--accent); }
+    .part-title.warm { color: var(--warm); }
+
+    .part-desc {
+      margin-left: auto;
+      font-size: 8.3pt;
+      color: var(--muted);
+    }
+
+    /* Study Guide */
+    .guide-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .guide-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 7px;
+      font-size: 8pt;
+      line-height: 1.38;
+    }
+
+    .guide-item strong {
+      display: block;
+      color: var(--primary);
+      font-size: 8.2pt;
+      margin-bottom: 1px;
+    }
+
+    /* Lesson Cards */
+    .lesson-box {
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      margin-bottom: 8px;
+      overflow: hidden;
+      break-inside: avoid;
+    }
+
+    .lesson-head {
+      background: var(--primary-light);
+      border-bottom: 1px solid var(--border);
+      padding: 4px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .lesson-head h2 {
+      margin: 0;
+      font-size: 10pt;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .lesson-theme {
+      font-size: 8pt;
+      font-weight: 700;
+      color: var(--accent);
+      background: #fff;
+      border: 1px solid #b7d7c8;
+      padding: 1px 8px;
+      border-radius: 999px;
+    }
+
+    .lesson-body {
+      padding: 6px 9px;
+    }
+
+    .passage-card {
+      background: #fcfdff;
+      border: 1px solid #b9cde0;
+      border-left: 4px solid var(--primary);
+      border-radius: 4px;
+      padding: 5px 9px;
+      margin-bottom: 5px;
+    }
+
+    .passage-orig {
+      font-family: 'Noto Serif KR', 'Batang', serif;
+      font-size: 10.8pt;
+      font-weight: 700;
+      color: #0d2230;
+      margin-bottom: 1px;
+      line-height: 1.45;
+    }
+
+    .passage-read {
+      font-size: 8pt;
+      color: #3d5a73;
+      margin-bottom: 2px;
+    }
+
+    .passage-trans {
+      font-size: 8.5pt;
+      color: var(--text);
+      line-height: 1.42;
+    }
+
+    .grammar-note {
+      background: var(--warm-light);
+      border: 1px solid #eccbb5;
+      border-radius: 4px;
+      padding: 4px 8px;
+      font-size: 8pt;
+      margin-bottom: 5px;
+      line-height: 1.4;
+    }
+
+    .grammar-note strong {
+      color: var(--warm);
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.2pt;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 3.5px 5.5px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: var(--primary);
+      font-weight: 700;
+      text-align: center;
+    }
+
+    td.center { text-align: center; }
+
+    .mini-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Blank Test Styling */
+    .test-section-title {
+      font-size: 9.8pt;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      padding: 4px 9px;
+      margin: 8px 0 6px;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .blank-box {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      border: 1.4px solid #334e68;
+      border-radius: 3px;
+      vertical-align: middle;
+      margin: 0 2px;
+      background:
+        linear-gradient(to right, transparent 49%, #e2e8f0 49%, #e2e8f0 51%, transparent 51%),
+        linear-gradient(to bottom, transparent 49%, #e2e8f0 49%, #e2e8f0 51%, transparent 51%);
+    }
+
+    .blank-inline {
+      display: inline-block;
+      border-bottom: 1.2px solid #334e68;
+      min-width: 68px;
+      height: 1.1em;
+      vertical-align: baseline;
+      margin: 0 2px;
+    }
+
+    .blank-inline.short { min-width: 34px; }
+    .blank-inline.long { min-width: 120px; }
+
+    /* Exam 2-column layout */
+    .exam-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .exam-col {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .q-group-box {
+      background: #f8fbfe;
+      border: 1.2px solid #9ab4c9;
+      border-radius: 6px;
+      padding: 7px 9px;
+      margin-bottom: 4px;
+      break-inside: avoid;
+    }
+
+    .q-group-label {
+      font-size: 8.6pt;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .q-item {
+      break-inside: avoid;
+      font-size: 9pt;
+      line-height: 1.48;
+    }
+
+    .q-stem {
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      gap: 5px;
+    }
+
+    .q-num {
+      color: var(--primary);
+      font-weight: 800;
+      min-width: 20px;
+    }
+
+    .q-box {
+      border: 1px solid #b8c7d4;
+      background: #fbfcfd;
+      border-radius: 5px;
+      padding: 5px 8px;
+      margin: 4px 0 5px 20px;
+      font-size: 8.7pt;
+    }
+
+    .choices {
+      margin: 3px 0 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px 8px;
+      font-size: 8.7pt;
+    }
+
+    .choices.one-col {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+
+    .choice {
+      display: flex;
+      gap: 4px;
+    }
+
+    .section-pill {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 8.3pt;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .section-pill.green { background: var(--accent); }
+    .section-pill.warm { background: var(--warm); }
+
+    /* Cross puzzle */
+    .puzzle-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 4px 0 4px 20px;
+    }
+
+    .puzzle-grid {
+      display: grid;
+      grid-template-columns: 28px 28px;
+      grid-template-rows: 28px 28px;
+      gap: 2px;
+    }
+
+    .puzzle-cell {
+      border: 1.3px solid #334e68;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Noto Serif KR', serif;
+      font-weight: 700;
+      font-size: 11pt;
+      background: #fff;
+    }
+
+    .puzzle-cell.empty {
+      border: none;
+      background: transparent;
+    }
+
+    .puzzle-cell.target {
+      background: #eef6ff;
+      color: var(--primary);
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 9pt;
+    }
+
+    /* Essay Lines */
+    .essay-box {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 9px 11px;
+      margin-bottom: 10px;
+      break-inside: avoid;
+    }
+
+    .essay-cond {
+      font-size: 8.2pt;
+      color: var(--warm);
+      background: var(--warm-light);
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin: 4px 0 6px 20px;
+    }
+
+    .write-lines {
+      margin: 6px 0 2px 20px;
+    }
+
+    .write-line {
+      height: 24px;
+      border-bottom: 1px dashed #9fb3c8;
+    }
+
+    /* Answer Key Styling */
+    .answer-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    .ans-chip {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 3px 6px;
+      font-size: 8.3pt;
+      background: #f9fbfd;
+    }
+
+    .ans-chip strong { color: var(--primary); margin-right: 4px; }
+
+    .explain-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px 12px;
+      font-size: 8.2pt;
+      line-height: 1.42;
+    }
+
+    .explain-item {
+      border-bottom: 1px dotted #d9e2ec;
+      padding-bottom: 3px;
+      break-inside: avoid;
+    }
+
+    .explain-item strong { color: var(--primary); }
+
+    .rubric-box {
+      border: 1px solid #c5d6c9;
+      background: #f8fcf9;
+      border-radius: 6px;
+      padding: 6px 9px;
+      margin-bottom: 7px;
+      font-size: 8.3pt;
+      line-height: 1.45;
+      break-inside: avoid;
+    }
+
+    .rubric-box strong { color: var(--accent); }
+
+    .hide-answers .answer-page {
+      display: none !important;
+    }
+
+    /* Print Rules */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .workbook {
+        padding: 0;
+      }
+
+      .page {
+        width: 210mm;
+        min-height: 296mm;
+        margin: 0;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Screen Control Bar -->
+  <div class="toolbar no-print">
+    <div>
+      <span class="toolbar-title">한문 기말고사 실전 대비 워크북 (15~18과, 23과)</span>
+      <span class="toolbar-sub">A4 8쪽 구성 · 교과서 원문·기출유형 반영 · 정답 및 해설 별도 수록</span>
+    </div>
+    <div class="toolbar-actions">
+      <button class="btn btn-outline" id="toggleAnsBtn" onclick="toggleAnswers()">정답·해설지 숨기기 (학생용 인쇄)</button>
+      <button class="btn btn-primary" onclick="window.print()">인쇄 / PDF 저장 (Ctrl+P)</button>
+    </div>
+  </div>
+
+  <div class="workbook" id="workbookRoot">
+
+    <!-- ==================== PAGE 1 : 핵심 개념 정리 ① (15~17과) ==================== -->
+    <section class="page">
+      <div class="doc-header">
+        <div class="doc-header-top">
+          <h1>한문 기말고사 실전 대비 워크북</h1>
+          <span class="doc-badge">시험 범위: 15~18과, 23과</span>
+        </div>
+        <div class="doc-header-meta">
+          <span><strong>교과서 핵심 원문 · 필수 어휘 · 암기 점검 · 실전 30문항 · 해설지</strong></span>
+          <div class="meta-fields">
+            <span>이름<span class="meta-line"></span></span>
+            <span>날짜<span class="meta-line"></span></span>
+            <span>점수<span class="meta-line" style="min-width:45px;"></span> / 100</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-strip">
+        <div class="guide-item"><strong>STEP 1. 개념·원문 정독</strong>1~2쪽 원문의 직독직해와 어조사(之·以·於·與·而) 쓰임을 익힌다.</div>
+        <div class="guide-item"><strong>STEP 2. 백지 암기 점검</strong>앞장을 보지 않고 3쪽 빈칸 테스트를 풀어 약한 한자를 찾는다.</div>
+        <div class="guide-item"><strong>STEP 3. 실전 문제 풀이</strong>4~6쪽 객관식·단답형·서술형을 시험 시간처럼 집중해 푼다.</div>
+        <div class="guide-item"><strong>STEP 4. 오답 해설 정리</strong>7~8쪽 해설지와 채점 기준으로 틀린 근거를 확인하고 재복습한다.</div>
+      </div>
+
+      <div class="part-banner">
+        <span class="part-tag">PART 1</span>
+        <h2 class="part-title">단원별 핵심 원문 · 문법 · 어휘 총정리 ①</h2>
+        <span class="part-desc">15과 ~ 17과</span>
+      </div>
+
+      <!-- 15과 -->
+      <div class="lesson-box">
+        <div class="lesson-head">
+          <h2>15과. 자(字)와 호(號)</h2>
+          <span class="lesson-theme">옛사람의 이름 문화</span>
+        </div>
+        <div class="lesson-body">
+          <div class="passage-card">
+            <div class="passage-orig">古之人, 以字代名者, 多矣.</div>
+            <div class="passage-read">고지인, 이자대명자, 다의.</div>
+            <div class="passage-trans"><strong>풀이:</strong> 옛날 사람(들) 중에 자(字)로써 이름(名)을 대신하는 사람이 많았다.</div>
+          </div>
+          <div class="grammar-note">
+            <strong>핵심 포인트:</strong>
+            ① <strong><span class="hanja">以 A 代 B</span></strong>: A로써 B를 대신하다 &nbsp;|&nbsp;
+            ② <strong><span class="hanja">之</span></strong>(~의), <strong><span class="hanja">者</span></strong>(~하는 사람), <strong><span class="hanja">矣</span></strong>(단정·완료 어조사) &nbsp;|&nbsp;
+            ③ <strong>자(字) vs 호(號)</strong>: <u>명(名)</u>은 부모가 지어 준 본명, <u>자(字)</u>는 성인이 된 뒤 본명 대신 남이 부르도록 지은 이름(본명을 직접 부르면 실례), <u>호(號)</u>는 본명·자 외에 허물없이 부르거나 자신의 뜻·거처 등을 담아 스스로 짓거나 스승·친구가 지어 준 별칭이다.
+          </div>
+          <table>
+            <thead>
+              <tr><th style="width:17%;">한자어·성어</th><th style="width:13%;">독음</th><th style="width:35%;">뜻과 핵심 설명</th><th style="width:17%;">한자어·성어</th><th style="width:18%;">독음 · 뜻</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="center hanja">姓名 / 藝名</td><td class="center">성명 / 예명</td><td>성씨와 이름 / 예능인이 본명 외에 쓰는 이름</td>
+                <td class="center hanja">人死留名</td><td>인사유명 · 사람은 죽어 이름을 남김</td>
+              </tr>
+              <tr>
+                <td class="center hanja">字號 / 別名</td><td class="center">자호 / 별명</td><td>자와 호 / 본명 외에 따로 부르는 이름</td>
+                <td class="center hanja">名不虛傳</td><td>명불허전 · 명성이 헛되이 전해지지 않음</td>
+              </tr>
+              <tr>
+                <td class="center hanja">失禮</td><td class="center">실례</td><td>예의에 어긋남 (어른의 본명을 부르는 일 등)</td>
+                <td class="center hanja">代 / 留 / 虛</td><td>대신할 대 / 머무를 류 / 빌 허</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 16과 -->
+      <div class="lesson-box">
+        <div class="lesson-head">
+          <h2>16과. 옛사람의 삶과 바른 태도</h2>
+          <span class="lesson-theme">양심과 정직 · 청렴</span>
+        </div>
+        <div class="lesson-body">
+          <div class="passage-card">
+            <div class="passage-orig">“人必取去, 何益? 不如不償.”, “吾固知之, 然, 必如是, 吾心得安.”</div>
+            <div class="passage-read">“인필취거, 하익? 불여불상.”, “오고지지, 연, 필여시, 오심득안.”</div>
+            <div class="passage-trans"><strong>풀이:</strong> “(다른) 사람이 반드시 가져갈 텐데 무슨 이익이 있겠는가? 값을 치르지 않는 것이 더 낫다.” / “나도 본래 그것을 안다. 그러나 반드시 이와 같이 해야 내 마음이 편안해질 수 있다(편안함을 얻는다).”</div>
+          </div>
+          <div class="grammar-note">
+            <strong>핵심 포인트:</strong>
+            ① <strong><span class="hanja">何益?</span></strong>(설의법): 무슨 이익이 있겠는가? = 이익이 없다 &nbsp;|&nbsp;
+            ② <strong><span class="hanja">不如不償</span></strong>(<span class="hanja">不如</span>=~만 못하다): 값을 치르는 것은 치르지 않는 것만 못하다 = <u>값을 치르지 않는 것이 더 낫다</u> &nbsp;|&nbsp;
+            ③ <strong><span class="hanja">得安</span></strong>의 <strong><span class="hanja">得</span></strong>: ‘~할 수 있다’의 뜻으로 <strong><span class="hanja">可</span></strong>와 바꾸어 쓸 수 있음 &nbsp;|&nbsp;
+            ④ <strong><span class="hanja">之</span></strong>(그것을), <strong><span class="hanja">然</span></strong>(그러나), <strong><span class="hanja">如是</span></strong>(이와 같이).
+          </div>
+          <table>
+            <thead>
+              <tr><th style="width:16%;">성어·어휘</th><th style="width:13%;">독음</th><th style="width:71%;">뜻과 핵심 설명</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="center hanja">三馬太守</td><td class="center">삼마태수</td><td>말 세 필만 거느릴 만큼 검소하고 욕심 없던 관리 → <strong>청백리(<span class="hanja">淸白吏</span>)</strong>·청렴을 상징</td></tr>
+              <tr><td class="center hanja">淸廉潔白</td><td class="center">청렴결백</td><td>성품과 행실이 맑고 깨끗하며 재물 욕심이 없음 (<span class="hanja">廉</span>: 청렴할 렴, <span class="hanja">潔</span>: 깨끗할 결)</td></tr>
+              <tr><td class="center hanja">正正堂堂 / 公明正大</td><td class="center">정정당당 / 공명정대</td><td>태도가 바르고 떳떳함 / 사사로운 욕심 없이 공정하고 떳떳함</td></tr>
+              <tr><td class="center hanja">禮義廉恥</td><td class="center">예의염치</td><td>네 가지 바른 덕목: 예절(<span class="hanja">禮</span>)·의리(<span class="hanja">義</span>)·청렴(<span class="hanja">廉</span>)·부끄러움을 아는 마음(<span class="hanja">恥</span>)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 17과 -->
+      <div class="lesson-box" style="margin-bottom:0;">
+        <div class="lesson-head">
+          <h2>17과. 만덕의 선행</h2>
+          <span class="lesson-theme">나눔과 배려</span>
+        </div>
+        <div class="lesson-body">
+          <div class="passage-card">
+            <div class="passage-orig">萬德, 取十之一, 以活親族, 其餘, 盡輸之官, 浮黃者聞之, 集官庭如雲.</div>
+            <div class="passage-read">만덕, 취십지일, 이활친족, 기여, 진수지관, 부황자문지, 집관정여운.</div>
+            <div class="passage-trans"><strong>풀이:</strong> 만덕은 (곡식의) 10분의 1을 취하여 친족을 살리고, 그 나머지는 모두 관아에 실어 보내니, 굶주려 부황이 든 사람들이 그 소식을 듣고 관아 뜰에 구름처럼 모여들었다.</div>
+          </div>
+          <div class="grammar-note">
+            <strong>핵심 포인트:</strong>
+            ① <strong><span class="hanja">十之一</span></strong>: 분수 표기(10분의 1, <span class="hanja">之</span>=~의) &nbsp;|&nbsp;
+            ② <strong><span class="hanja">以活</span></strong>: (~로써) 살리다 &nbsp;|&nbsp;
+            ③ <strong><span class="hanja">聞之</span></strong>의 <strong><span class="hanja">之</span></strong>: 대명사 ‘그것(소식)을’ &nbsp;|&nbsp;
+            ④ <strong><span class="hanja">如雲</span></strong>: ‘구름처럼’(비유법, 많은 사람이 몰려든 모습) &nbsp;|&nbsp;
+            ⑤ <strong><span class="hanja">輸</span></strong>(실을 수), <strong><span class="hanja">浮黃</span></strong>(굶주려 얼굴이 붓고 누렇게 뜨는 병).
+          </div>
+          <table>
+            <thead>
+              <tr><th style="width:16%;">성어·어휘</th><th style="width:13%;">독음</th><th style="width:71%;">뜻과 핵심 설명</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="center hanja">相扶相助</td><td class="center">상부상조</td><td>서로 붙들어 주고 서로 도움 (품앗이·협동 정신)</td></tr>
+              <tr><td class="center hanja">十匙一飯</td><td class="center">십시일반</td><td>열 숟가락이 모여 한 그릇 밥이 됨 → 여러 사람이 조금씩 힘을 보태어 한 사람을 도움</td></tr>
+              <tr><td class="center hanja">殺身成仁 / 陰德陽報</td><td class="center">살신성인 / 음덕양보</td><td>자기 몸을 희생하여 어진 덕(<span class="hanja">仁</span>)을 이룸 / 남모르게 베푼 덕은 나중에 밝은 보답으로 돌아옴</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="page-footer">
+        <span>한문 기말고사 실전 대비 워크북 (15~18과, 23과)</span>
+        <span>1 / 8</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2 : 핵심 개념 정리 ② (18과, 23과, 한자 어휘 원리) ==================== -->
+    <section class="page">
+      <div class="part-banner">
+        <span class="part-tag">PART 1</span>
+        <h2 class="part-title">단원별 핵심 원문 · 문법 · 어휘 총정리 ②</h2>
+        <span class="part-desc">18과 · 23과 · 출제 0순위 어휘 원리</span>
+      </div>
+
+      <!-- 18과 -->
+      <div class="lesson-box">
+        <div class="lesson-head">
+          <h2>18과. 비교와 공정한 마음 (황희와 두 소)</h2>
+          <span class="lesson-theme">배려하는 말하기</span>
+        </div>
+        <div class="lesson-body">
+          <div class="passage-card">
+            <div class="passage-orig">雖畜物, 其心與人同也. 此勝則彼劣, 使牛聞之, 寧無不平之心乎?</div>
+            <div class="passage-read">수축물, 기심여인동야. 차승즉피렬, 사우문지, 영무불평지심호?</div>
+            <div class="passage-trans"><strong>풀이:</strong> 비록 가축일지라도 그 마음은 사람과 같다. 이쪽이 낫다면 저쪽은 못하니, 소로 하여금 그것을 듣게 한다면 어찌 불평하는 마음이 없겠는가?</div>
+          </div>
+          <div class="grammar-note">
+            <strong>핵심 포인트:</strong>
+            ① <strong><span class="hanja">雖</span></strong>(비록 ~일지라도) &nbsp;|&nbsp;
+            ② <strong><span class="hanja">與</span></strong>(~와/과) &nbsp;|&nbsp;
+            ③ <strong><span class="hanja">此勝則彼劣</span></strong>: 상대자 대조(<strong><span class="hanja">此↔彼</span></strong>, <strong><span class="hanja">勝↔劣</span></strong>) + 조건 <strong><span class="hanja">則</span></strong>(~하면) &nbsp;|&nbsp;
+            ④ <strong><span class="hanja">使牛聞之</span></strong>: 사동 구문(<strong><span class="hanja">使 A B</span></strong> = A로 하여금 B하게 하다) &nbsp;|&nbsp;
+            ⑤ <strong><span class="hanja">寧 ~ 乎?</span></strong>(설의/반어법): 어찌 ~이겠는가? (= 반드시 불평하는 마음이 있을 것이다).
+          </div>
+          <table>
+            <thead>
+              <tr><th style="width:16%;">말 관련 성어</th><th style="width:13%;">독음</th><th style="width:36%;">뜻과 핵심 설명</th><th style="width:15%;">관련 어휘</th><th style="width:20%;">독음 · 뜻</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="center hanja">流言蜚語</td><td class="center">유언비어</td><td>근거 없이 널리 퍼지는 헛소문</td>
+                <td class="center hanja">甘言利說</td><td>감언이설 · 달콤하고 이로운 말로 꾐</td>
+              </tr>
+              <tr>
+                <td class="center hanja">言中有骨</td><td class="center">언중유골</td><td>말 속에 뼈가 있음 (예사로운 말 속 날카로운 뜻)</td>
+                <td class="center hanja">說往說來</td><td>설왕설래 · 말이 오가고 시비를 따짐</td>
+              </tr>
+              <tr>
+                <td class="center hanja">衆口難防</td><td class="center">중구난방</td><td>여러 사람의 입(말)을 막기 어려움</td>
+                <td class="center hanja">言論 / 有口無言</td><td>언론 / 유구무언 (입이 있어도 할 말 없음)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 23과 -->
+      <div class="lesson-box">
+        <div class="lesson-head">
+          <h2>23과. 맹자의 인의(仁義)와 성현의 가르침</h2>
+          <span class="lesson-theme">인의 실천 · 역지사지 · 만물 평등</span>
+        </div>
+        <div class="lesson-body">
+          <div class="passage-card">
+            <div class="passage-orig">(가) 仁, 人心也. 義, 人路也. 舍其路而不由, 放其心而不知求, 哀哉!</div>
+            <div class="passage-read">인, 인심야. 의, 인로야. 사기로이불유, 방기심이부지구, 애재!</div>
+            <div class="passage-trans"><strong>풀이:</strong> 인(仁)은 사람의 마음이고, 의(義)는 사람이 가야 할 길이다. 그 길(義)을 버리고 따르지 않으며, 그 마음(仁)을 잃어버리고도 찾을 줄 모르니, 슬프구나!</div>
+          </div>
+          <div class="mini-grid-2" style="margin-bottom:7px;">
+            <div class="passage-card" style="margin-bottom:0;">
+              <div class="passage-orig" style="font-size:10.3pt;">(나) 己所不欲, 勿施於人.</div>
+              <div class="passage-read">기소불욕, 물시어인.</div>
+              <div class="passage-trans" style="font-size:8.3pt;"><strong>풀이:</strong> 자기가 원하지 않는 바를 남에게 베풀지 말라. → 관련 성어: <strong><span class="hanja">易地思之</span>(역지사지)</strong></div>
+            </div>
+            <div class="passage-card" style="margin-bottom:0;">
+              <div class="passage-orig" style="font-size:10.3pt;">(다) 自天而視之, 人與物, 均也.</div>
+              <div class="passage-read">자천이시지, 인여물, 균야.</div>
+              <div class="passage-trans" style="font-size:8.3pt;"><strong>풀이:</strong> 하늘의 입장에서 그것을 보면, 사람과 사물은 균등하다. → 주제: <strong>사람과 사물은 모두 귀한 존재</strong></div>
+            </div>
+          </div>
+          <div class="grammar-note">
+            <strong>어조사·핵심자 집중 점검:</strong>
+            <strong><span class="hanja">也</span></strong>(~이다, 판단) ·
+            <strong><span class="hanja">而</span></strong>(~하고도/그러나, ~하여) ·
+            <strong><span class="hanja">哉</span></strong>(~구나, 감탄) ·
+            <strong><span class="hanja">勿</span></strong>(~하지 말라, 금지) ·
+            <strong><span class="hanja">於</span></strong>(~에게) ·
+            <strong><span class="hanja">自</span></strong>(~에서/부터, ‘스스로’ 아님 주의!) ·
+            <strong><span class="hanja">之</span></strong>(그것을, ‘~의’ 아님 주의!) ·
+            <strong><span class="hanja">與</span></strong>(~와/과)
+          </div>
+          <table>
+            <thead>
+              <tr><th style="width:13%;">핵심 한자</th><th style="width:20%;">뜻 · 음</th><th style="width:13%;">핵심 한자</th><th style="width:20%;">뜻 · 음</th><th style="width:34%;">교과서 연계 성어 (259쪽)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="center hanja">仁 / 義</td><td>어질 인 / 옳을 의</td>
+                <td class="center hanja">己 / 施</td><td>자기 기 / 베풀 시</td>
+                <td><span class="hanja">易地思之</span>(역지사지): 처지를 바꾸어 생각함</td>
+              </tr>
+              <tr>
+                <td class="center hanja">舍 / 由</td><td>버릴 사 / 따를 유</td>
+                <td class="center hanja">視 / 均</td><td>볼 시 / 고를 균</td>
+                <td><span class="hanja">自暴自棄</span>(자포자기): 스스로 자신을 버리고 포기함</td>
+              </tr>
+              <tr>
+                <td class="center hanja">放 / 求 / 哀</td><td>놓을 방 / 구할 구 / 슬플 애</td>
+                <td class="center hanja">欲 / 勿</td><td>하고자 할 욕 / 말 물</td>
+                <td><span class="hanja">似而非</span>(사이비): 겉은 비슷하나 속은 다름 / <span class="hanja">欲速不達</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 출제 0순위 어휘 원리 -->
+      <div class="lesson-box" style="margin-bottom:0;">
+        <div class="lesson-head">
+          <h2>기말고사 단골! 교과서 한자 · 어휘 원리 정리 (교과서 256~257쪽 반영)</h2>
+          <span class="lesson-theme">유의자 · 상대자 · 부수</span>
+        </div>
+        <div class="lesson-body">
+          <div class="mini-grid-2">
+            <table>
+              <thead><tr><th colspan="2">① 뜻이 비슷한 한자(유의) vs 상반된 한자(상대)</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td style="width:30%; text-align:center; font-weight:700; color:var(--primary);">뜻이 비슷함<br/>(유의 관계)</td>
+                  <td>
+                    <span class="hanja">喪–失</span>(잃다), <span class="hanja">君–王</span>(임금), <span class="hanja">崇高</span>(높다), <span class="hanja">永久</span>(영원하다·오래다), <span class="hanja">善良</span>(착하다·어질다)
+                  </td>
+                </tr>
+                <tr>
+                  <td style="text-align:center; font-weight:700; color:var(--warm);">뜻이 반대됨<br/>(상대 관계)</td>
+                  <td>
+                    <span class="hanja">進退</span>(나아가다↔물러나다), <span class="hanja">利害</span>(이익↔해로움), <span class="hanja">高低</span>(높다↔낮다), <span class="hanja">輕重</span>(가볍다↔무겁다), <span class="hanja">新舊</span>(새것↔옛것), <span class="hanja">此彼</span>(이것↔저것), <span class="hanja">勝劣</span>(낫다↔못하다)
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <table>
+              <thead><tr><th colspan="2">② 부수로 뜻 추론하기 &amp; 주의할 한자</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td style="width:32%; text-align:center; font-weight:700; color:var(--accent);"><span class="hanja">言</span>(말씀 언)</td>
+                  <td>‘말하는 것’ 관련: <span class="hanja">言論</span>, <span class="hanja">有口無言</span>, <span class="hanja">甘言利說</span>, <span class="hanja">流言蜚語</span>, <span class="hanja">對話</span></td>
+                </tr>
+                <tr>
+                  <td style="text-align:center; font-weight:700; color:var(--accent);"><span class="hanja">心 · 忄</span>(마음 심)</td>
+                  <td>‘마음·생각’ 관련: <span class="hanja">哀惜</span>(애석), <span class="hanja">恩惠</span>(은혜), <span class="hanja">仁慈</span>(인자), <span class="hanja">餘恨</span>(여한)</td>
+                </tr>
+                <tr>
+                  <td style="text-align:center; font-weight:700; color:var(--warm);">헷갈리는 한자</td>
+                  <td><span class="hanja">復</span>(회복하다 <strong>복</strong> / 다시 <strong>부</strong>) · <span class="hanja">晩</span>(늦다 <strong>만</strong>) vs <span class="hanja">免</span>(면하다 <strong>면</strong>)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-footer">
+        <span>한문 기말고사 실전 대비 워크북 (15~18과, 23과)</span>
+        <span>2 / 8</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3 : PART 2 암기 자가 점검 (빈칸 테스트) ==================== -->
+    <section class="page">
+      <div class="part-banner" style="border-color: var(--accent);">
+        <span class="part-tag green">PART 2</span>
+        <h2 class="part-title green">암기 자가 점검 (빈칸 테스트)</h2>
+        <span class="part-desc">★ 1~2쪽을 덮고 스스로 채워 보세요!</span>
+      </div>
+
+      <div class="test-section-title">1. 필수 낱글자의 뜻(훈)과 음 쓰기 (각 1점, 총 16점)</div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:9%;">한자</th><th style="width:16%;">뜻 · 음</th>
+            <th style="width:9%;">한자</th><th style="width:16%;">뜻 · 음</th>
+            <th style="width:9%;">한자</th><th style="width:16%;">뜻 · 음</th>
+            <th style="width:9%;">한자</th><th style="width:16%;">뜻 · 음</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="height:28px;">
+            <td class="center hanja-lg">代</td><td></td>
+            <td class="center hanja-lg">償</td><td></td>
+            <td class="center hanja-lg">活</td><td></td>
+            <td class="center hanja-lg">雖</td><td></td>
+          </tr>
+          <tr style="height:28px;">
+            <td class="center hanja-lg">虛</td><td></td>
+            <td class="center hanja-lg">益</td><td></td>
+            <td class="center hanja-lg">輸</td><td></td>
+            <td class="center hanja-lg">劣</td><td></td>
+          </tr>
+          <tr style="height:28px;">
+            <td class="center hanja-lg">仁</td><td></td>
+            <td class="center hanja-lg">舍</td><td></td>
+            <td class="center hanja-lg">放</td><td></td>
+            <td class="center hanja-lg">哀</td><td></td>
+          </tr>
+          <tr style="height:28px;">
+            <td class="center hanja-lg">義</td><td></td>
+            <td class="center hanja-lg">由</td><td></td>
+            <td class="center hanja-lg">求</td><td></td>
+            <td class="center hanja-lg">均</td><td></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="test-section-title">2. 핵심 성어 독음 및 뜻 완성하기 (빈칸에 알맞은 한자·독음·뜻 쓰기)</div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:19%;">성어 (빈칸 채우기)</th>
+            <th style="width:14%;">독음</th>
+            <th style="width:67%;">핵심 뜻</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="height:27px;"><td class="center hanja">名 ( &nbsp;&nbsp; ) 虛 傳</td><td></td><td>명성이 헛되이 전해진 것이 아님</td></tr>
+          <tr style="height:27px;"><td class="center hanja">三 馬 太 ( &nbsp;&nbsp; )</td><td></td><td>말 세 필만 거느린 태수 → ( &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; )한 관리를 뜻함</td></tr>
+          <tr style="height:27px;"><td class="center hanja">禮 義 ( &nbsp;&nbsp; ) 恥</td><td></td><td>예절·의리·( &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; )·부끄러움을 아는 마음</td></tr>
+          <tr style="height:27px;"><td class="center hanja">相 扶 相 ( &nbsp;&nbsp; )</td><td></td><td>서로 붙들어 주고 서로 도움</td></tr>
+          <tr style="height:27px;"><td class="center hanja">十 匙 一 ( &nbsp;&nbsp; )</td><td></td><td></td></tr>
+          <tr style="height:27px;"><td class="center hanja">殺 身 成 ( &nbsp;&nbsp; )</td><td></td><td>자신을 희생하여 어진 덕을 이룸</td></tr>
+          <tr style="height:27px;"><td class="center hanja">流 言 蜚 ( &nbsp;&nbsp; )</td><td></td><td></td></tr>
+          <tr style="height:27px;"><td class="center hanja">言 中 有 ( &nbsp;&nbsp; )</td><td></td><td></td></tr>
+          <tr style="height:27px;"><td class="center hanja">衆 口 難 ( &nbsp;&nbsp; )</td><td></td><td>여러 사람의 입(말)을 막기 어려움</td></tr>
+          <tr style="height:27px;"><td class="center hanja">易 地 ( &nbsp;&nbsp; ) 之</td><td></td><td></td></tr>
+        </tbody>
+      </table>
+
+      <div class="test-section-title">3. 교과서 원문 빈칸 채우기 &amp; 핵심 어조사·구문 풀이</div>
+      <table>
+        <thead>
+          <tr><th style="width:10%;">단원</th><th style="width:52%;">원문 빈칸 채우기 (□ 안에 알맞은 한자 쓰기)</th><th style="width:38%;">밑줄 친 구문·어조사의 뜻 쓰기</th></tr>
+        </thead>
+        <tbody>
+          <tr style="height:36px;">
+            <td class="center"><strong>15과</strong></td>
+            <td class="hanja">古之人, <u>以</u> <span class="blank-box"></span> 代名<u>者</u>, 多矣.</td>
+            <td>① <span class="hanja">以</span>: <span class="blank-inline short"></span> &nbsp; ② <span class="hanja">者</span>: <span class="blank-inline short"></span></td>
+          </tr>
+          <tr style="height:44px;">
+            <td class="center"><strong>16과</strong></td>
+            <td class="hanja">人必取去, <u>何益</u>? <u>不如不償</u>. … 吾心 <span class="blank-box"></span> 安.</td>
+            <td>① <span class="hanja">何益</span>: 이익이 ( 있다 / 없다 )<br/>② <span class="hanja">不如不償</span>: 값을 ( 치르는 / 치르지 않는 ) 것이 낫다</td>
+          </tr>
+          <tr style="height:40px;">
+            <td class="center"><strong>17과</strong></td>
+            <td class="hanja">萬德, 取<u>十之一</u>, 以活親族, … 集官庭 <u>如雲</u>.</td>
+            <td>① <span class="hanja">十之一</span>: <span class="blank-inline short"></span> &nbsp; ② <span class="hanja">如雲</span>: <span class="blank-inline short"></span></td>
+          </tr>
+          <tr style="height:44px;">
+            <td class="center"><strong>18과</strong></td>
+            <td class="hanja"><u>雖</u>畜物, 其心<u>與</u>人同也. 此勝則彼劣, <u>使</u>牛聞之, <u>寧</u>無不平之心<u>乎</u>?</td>
+            <td>① <span class="hanja">雖</span>: <span class="blank-inline short"></span> &nbsp; ② <span class="hanja">與</span>: <span class="blank-inline short"></span><br/>③ <span class="hanja">寧~乎</span>: <span class="blank-inline long"></span></td>
+          </tr>
+          <tr style="height:56px;">
+            <td class="center"><strong>23과</strong></td>
+            <td class="hanja">
+              ① 仁, 人心也. <span class="blank-box"></span>, 人路也.<br/>
+              ② 己所不欲, <u>勿</u>施<u>於</u>人.<br/>
+              ③ <u>自</u>天而視<u>之</u>, 人與物, 均也.
+            </td>
+            <td>
+              ① <span class="hanja">勿</span>: <span class="blank-inline short"></span> &nbsp; ② <span class="hanja">於</span>: <span class="blank-inline short"></span><br/>
+              ③ <span class="hanja">自</span>: <span class="blank-inline short"></span> &nbsp; ④ <span class="hanja">之</span>: <span class="blank-inline short"></span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="page-footer">
+        <span>한문 기말고사 실전 대비 워크북 (15~18과, 23과)</span>
+        <span>3 / 8</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4 : PART 3 실전 문제 ① (1~10번 : 한자·어휘·성어) ==================== -->
+    <section class="page">
+      <div class="part-banner">
+        <span class="part-tag">PART 3</span>
+        <h2 class="part-title">실전 기말고사 예상 문제 ①</h2>
+        <span class="part-desc">영역 1 : 한자 · 어휘 · 성어 (1~10번)</span>
+      </div>
+
+      <div class="exam-cols">
+        <!-- Left Column: Q1~Q5 -->
+        <div class="exam-col">
+          <div class="q-item">
+            <div class="q-stem"><span class="q-num">01</span><span>한자의 뜻과 음이 <u>옳지 않은</u> 것은?</span></div>
+            <div class="choices">
+              <div class="choice"><span>①</span><span><span class="hanja">償</span> : 갚다 상</span></div>
+              <div class="choice"><span>②</span><span><span class="hanja">舍</span> : 버리다 사</span></div>
+              <div class="choice"><span>③</span><span><span class="hanja">晩</span> : 면하다 면</span></div>
+              <div class="choice"><span>④</span><span><span class="hanja">均</span> : 고르다 균</span></div>
+            </div>
+          </div>
+
+          <div class="q-item">
+            <div class="q-stem"><span class="q-num">02</span><span>다음 중 ‘마음 상태’와 관련이 있는 한자 어휘가 <u>아닌</u> 것은?</span></div>
+            <div class="choices">
+              <div class="choice"><span>①</span><span><span class="hanja">哀惜</span></span></div>
+              <div class="choice"><span>②</span><span><span class="hanja">恩惠</span></span></div>
+              <div class="choice"><span>③</span><span><span class="hanja">仁慈</span></span></div>
+              <div class="choice"><span>④</span><span><span class="hanja">農事</span></span></div>
+            </div>
+          </div>
+
+          <div class="q-item">
+            <div class="q-stem"><span class="q-num">03</span><span>빈칸에 공통으로 들어갈 한자로 알맞은 것은?</span></div>
+            <div class="q-box">
+              ‘ <span class="blank-box" style="width:18px;height:18px;"></span> ’은/는 주로 ‘말하는 것’과 관련된 뜻을 가지며,<br/>
+              ‘<span class="hanja"><span class="blank-box" style="width:16px;height:16px;"></span>論</span>, <span class="hanja">有口無<span class="blank-box" style="width:16px;height:16px;"></span></span>, <span class="hanja">甘<span class="blank-box" style="width:16px;height:16px;"></span>利說</span>’과 같이 활용한다.
+            </div>
+            <div class="choices">
+              <div class="choice"><span>①</span><span><span class="hanja">心</span></span></div>
+              <div class="choice"><span>②</span><span><span class="hanja">言</span></span></div>
+              <div class="choice"><span>③</span><span><span class="hanja">口</span></span></div>
+              <div class="choice"><span>④</span><span><span class="hanja">人</span></span></div>
+            </div>
+          </div>
+
+          <div class="q-item">
+            <div class="q-stem"><span class="q-num">04</span><span>가로와 세로의 설명을 참고할 때, ㉠에 들어갈 한자로 알맞은 것은?</span></div>
+            <div class="puzzle-wrap">
+              <div class="puzzle-grid">
+                <div class="puzzle-cell empty"></div>
+                <div class="puzzle-cell">藝</div>
+                <div class="puzzle-cell">姓</div>
+                <div class="puzzle-cell target">㉠</div>
+              </div>
+              <div style="font-size:8.3pt; line-height:1.45;">
+                <strong>[가로]</strong> 성씨와 이름<br/>
+                <strong>[세로]</strong> 예능인이 본명 외에<br/>따로 지어 부르는 이름
+              </div>
+            </div>
+            <div class="choices">
+              <div class="choice"><span>①</span><span><span class="hanja">字</span></span></div>
+              <div class="choice"><span>②</span><span><span class="hanja">號</span></span></div>
+              <div class="choice"><span>③</span><span><span class="hanja">名</span></span></div>
+              <div class="choice"><span>④</span><span><span class="hanja">別</span></span></div>
+            </div>
+          </div>
+
+          <div class="q-item">
+            <div class="q-stem"><span class="q-num">05</span><span>뜻이 <u>상반된</u> 한자로 이루어진 어휘만을 모두 고른 것은?</span></div>
+            <div class="q-box">
+              ㄱ. <span class="hanja">進退</span> &nbsp;&nbsp;&nbsp; ㄴ. <span class="hanja">崇高</span> &nbsp;&nbsp;&nbsp; ㄷ. <span class="hanja">利害</span><br/>
+              ㄹ. <span class="hanja">高低</span> &nbsp;&nbsp;&nbsp; ㅁ. <span class="hanja">永久</span>
+            </div>
+            <div class="choices">
+              <div class="choice"><span>①</span><span>ㄱ, ㄴ, ㄷ</span></div>
+              <div class="choice"><span>②</span><span>ㄱ, ㄷ, ㄹ</span></div>
+              <div class="choice"><span>③</span><span>ㄴ, ㄷ, ㅁ</span></div>
+              <div class="choice"><span>④</span><span>ㄷ, ㄹ, ㅁ</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Q6~Q10 -->
+        <div class="exam-col">
+          <div class="q-item">
+            <div class="q-stem"><span class="q-num">06</span><span>뜻이 <u>비슷한</u> 한자끼리 짝지어진 것은?</span></div>
+            <div class="choices">
+              <div class="choice"><span>①</span><span><span class="hanja">輕 – 重</span></span></div>
+              <div class="choice"><span>②</span><span><span class="hanja">新 – 舊</span></span></div>
+              <div class="choice"><span>③</span><span><span class="hanja">喪 – 失</span></span></div>
+              <div class="choice"><span>④</span><span><span class="hanja">此 – 彼</span></span></div>
+            </div>
+          </div>
+
+          <div class="q-item">
+            <div class="q-stem"><span class="q-num">07</span><span>다음 설명과 가장 관련이 깊은 성어는?</span></div>
+            <div class="q-box">
+              청백리(<span class="hanja">淸白吏</span>)란 재물에 대한 욕심이 없이 성품이 곧고 깨끗하며, 백성을 위해 검소하게 직무를 수행하는 관리를 말한다.
+            </div>
+            <div class="choices">
+              <div class="choice"><span>①</span><span><span class="hanja">三馬太守</span></span></div>
+              <div class="choice"><span>②</span><span><span class="hanja">十匙一飯</span></span></div>
+              <div class="choice"><span>③</span><span><span class="hanja">名不虛傳</span></span></div>
+              <div class="choice"><span>④</span><span><span class="hanja">易地思之</span></span></div>
+            </div>
+          </div>
+
+          <div class="q-item">
+            <div class="q-stem"><span class="q-num">08</span><span>빈칸에 들어갈 성어로 가장 알맞은 것은?</span></div>
+            <div class="q-box">
+              품앗이는 농번기처럼 일손이 부족할 때 힘든 일을 서로 거들어 주면서 품을 지고 갚는 일로, 조상들의 ( &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ) 정신이 담겨 있다.
+            </div>
+            <div class="choices">
+              <div class="choice"><span>①</span><span><span class="hanja">淸廉潔白</span></span></div>
+              <div class="choice"><span>②</span><span><span class="hanja">相扶相助</span></span></div>
+              <div class="choice"><span>③</span><span><span class="hanja">殺身成仁</span></span></div>
+              <div class="choice"><span>④</span><span><span class="hanja">公明正大</span></span></div>
+            </div>
+          </div>
+
+          <div class="q-item">
+            <div class="q-stem"><span class="q-num">09</span><span>말과 관련된 성어와 그 뜻의 연결이 <u>옳지 않은</u> 것은?</span></div>
+            <div class="choices one-col">
+              <div class="choice"><span>①</span><span><span class="hanja">流言蜚語</span> : 아무 근거 없이 널리 퍼지는 헛된 소문</span></div>
+              <div class="choice"><span>②</span><span><span class="hanja">言中有骨</span> : 예사로운 말 속에 예사롭지 않은 날카로운 뜻이 있음</span></div>
+              <div class="choice"><span>③</span><span><span class="hanja">衆口難防</span> : 달콤한 말과 이로운 이야기로 남을 꾀어냄</span></div>
+              <div class="choice"><span>④</span><span><span class="hanja">說往說來</span> : 서로 변론하며 옳고 그름을 따짐</span></div>
+            </div>
+          </div>
+
+          <div class="q-item">
+            <div class="q-stem"><span class="q-num">10</span><span>[단답형] 다음 풀이에 해당하는 사자성어의 <strong>독음</strong>을 쓰시오.</span></div>
+            <div class="q-box" style="line-height:1.8;">
+              (1) 사람은 죽어서 이름을 남긴다. → <span class="blank-inline"></span><br/>
+              (2) 열 숟가락의 밥이 모여 한 그릇이 되듯 여러 사람이 조금씩 힘을 보태어 한 사람을 도움. → <span class="blank-inline"></span><br/>
+              (3) 상대방과 처지를 바꾸어 생각함. → <span class="blank-inline"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-footer">
+        <span>한문 기말고사 실전 대비 워크북 (15~18과, 23과)</span>
+        <span>4 / 8</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5 : PART 3 실전 문제 ② (11~20번 : 15~18과 본문 독해) ==================== -->
+    <section class="page">
+      <div class="part-banner">
+        <span class="part-tag">PART 3</span>
+        <h2 class="part-title">실전 기말고사 예상 문제 ②</h2>
+        <span class="part-desc">영역 2 : 15~18과 본문 독해 (11~20번)</span>
+      </div>
+
+      <div class="exam-cols">
+        <!-- Left Column: 15과 (11~13) & 16과 (14~16) -->
+        <div class="exam-col">
+          <div class="q-group-box">
+            <div class="q-group-label">[11~13] 다음 글을 읽고 물음에 답하시오. (15과)</div>
+            <div class="hanja" style="font-size:11pt; padding:3px 4px;">
+              古ⓐ<u>之</u>人, ⓑ<u>以</u> ( ㉠ ) 代名ⓒ<u>者</u>, 多ⓓ<u>矣</u>.
+            </div>
+          </div>
+
+          <div class="q-item">
+            <div class="q-stem"><span class="q-num">11</span><span>[단답형] ㉠에 들어갈 알맞은 한자를 쓰시오.</span></div>
+            <div style="margin:4px 0 2px 20px;">정답 한자: <span class="blank-box"></span> &nbsp; (음: <span class="blank-inline short"></span>)</div>
+          </div>
+
+          <div class="q-item">
+            <div class="q-stem"><span class="q-num">12</span><span>ⓐ~ⓓ의 풀이로 <u>옳지 않은</u> 것은?</span></div>
+            <div class="choices">
+              <div class="choice"><span>①</span><span>ⓐ : ~의</span></div>
+              <div class="choice"><span>②</span><span>ⓑ : ~로써</span></div>
+              <div class="choice"><span>③</span><span>ⓒ : ~하는 사람</span></div>
+              <div class="choice"><span>④</span><span>ⓓ : ~인가? (의문)</span></div>
+            </div>
+          </div>
+
+          <div class="q-item">
+            <div class="q-stem"><span class="q-num">13</span><span>윗글과 15과의 이름 문화에 대한 설명으로 <u>옳지 않은</u> 것은?</span></div>
+            <div class="choices one-col">
+              <div class="choice"><span>①</span><span>옛사람들은 본명(名)을 함부로 부르는 것을 실례로 여겼다.</span></div>
+              <div class="choice"><span>②</span><span>자(字)는 주로 성인이 된 뒤 본명 대신 부르기 위해 지었다.</span></div>
+              <div class="choice"><span>③</span><span>호(號)는 반드시 부모만 지어 줄 수 있으며 바꿀 수 없었다.</span></div>
+              <div class="choice"><span>④</span><span>옛사람 중에는 자(字)로써 이름(名)을 대신하는 경우가 많았다.</span></div>
+            </div>
+          </div>
+
+          <div class="q-group-box" style="margin-top:4px;">
+            <div class="q-group-label">[14~16] 다음 글을 읽고 물음에 답하시오. (16과)</div>
+            <div class="hanja" style="font-size:10.5pt; padding:3px 4px; line-height:1.6;">
+              “人必取去, ㉠<u>何益</u>? ㉡<u>不如不償</u>.”,<br/>
+              “吾固知ⓐ<u>之</u>, 然, 必如是, 吾心ⓑ<u>得</u>安.”
+            </div>
+          </div>
+
+          <div class="q-item">
+            <div class="q-stem"><span class="q-num">14</span><span>㉠과 ㉡의 문맥상 의미로 옳게 짝지어진 것은?</span></div>
+            <div class="choices one-col">
+              <div class="choice"><span>①</span><span>㉠ 이익이 있다 — ㉡ 값을 치르는 것이 더 낫다</span></div>
+              <div class="choice"><span>②</span><span>㉠ 이익이 없다 — ㉡ 값을 치르지 않는 것이 더 낫다</span></div>
+              <div class="choice"><span>③</span><span>㉠ 이익이 없다 — ㉡ 값을 치르는 것이 더 낫다</span></div>
+              <div class="choice"><span>④</span><span>㉠ 이익이 크다 — ㉡ 값을 치르지 않는 것이 더 낫다</span></div>
+            </div>
+          </div>
+
+          <div class="q-item">
+            <div class="q-stem"><span class="q-num">15</span><span>문맥상 ⓑ <span class="hanja">得</span>과 바꾸어 쓸 수 있는 한자는?</span></div>
+            <div class="choices">
+              <div class="choice"><span>①</span><span><span class="hanja">可</span></span></div>
+              <div class="choice"><span>②</span><span><span class="hanja">如</span></span></div>
+              <div class="choice"><span>③</span><span><span class="hanja">之</span></span></div>
+              <div class="choice"><span>④</span><span><span class="hanja">也</span></span></div>
+            </div>
+          </div>
+
+          <div class="q-item">
+            <div class="q-stem"><span class="q-num">16</span><span>윗글의 두 번째 화자가 값을 치른 까닭으로 알맞은 것은?</span></div>
+            <div class="choices one-col">
+              <div class="choice"><span>①</span><span>남에게 칭찬을 듣고 명성을 얻기 위해서</span></div>
+              <div class="choice"><span>②</span><span>값을 치러야만 자신의 양심이 편안해지기 때문에</span></div>
+              <div class="choice"><span>③</span><span>다른 사람이 물건을 가져가지 못하게 막기 위해서</span></div>
+              <div class="choice"><span>④</span><span>법으로 정해진 벌금을 피하기 위해서</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: 17과 (17~18) & 18과 (19~20) -->
+        <div class="exam-col">
+          <div class="q-group-box">
+            <div class="q-group-label">[17~18] 다음 글을 읽고 물음에 답하시오. (17과)</div>
+            <div class="hanja" style="font-size:10.5pt; padding:3px 4px; line-height:1.6;">
+              萬德, 取十ⓐ<u>之</u>一, 以活親族, 其餘, 盡輸之官, 浮黃者聞ⓑ<u>之</u>, 集官庭㉠<u>如雲</u>.
+            </div>
+          </div>
+
+          <div class="q-item">
+            <div class="q-stem"><span class="q-num">17</span><span>ⓐ와 ⓑ <span class="hanja">之</span>의 풀이로 옳게 짝지어진 것은?</span></div>
+            <div class="choices one-col">
+              <div class="choice"><span>①</span><span>ⓐ ~의 — ⓑ 그것을</span></div>
+              <div class="choice"><span>②</span><span>ⓐ 그것을 — ⓑ ~의</span></div>
+              <div class="choice"><span>③</span><span>ⓐ 가다 — ⓑ ~의</span></div>
+              <div class="choice"><span>④</span><span>ⓐ ~의 — ⓑ 가다</span></div>
+            </div>
+          </div>
+
+          <div class="q-item">
+            <div class="q-stem"><span class="q-num">18</span><span>윗글의 내용에 대한 설명으로 <u>옳지 않은</u> 것은?</span></div>
+            <div class="choices one-col">
+              <div class="choice"><span>①</span><span>만덕은 곡식의 10분의 1을 남겨 친족을 살렸다.</span></div>
+              <div class="choice"><span>②</span><span>나머지 곡식은 모두 관아로 실어 보냈다.</span></div>
+              <div class="choice"><span>③</span><span>굶주린 백성들이 소식을 듣고 관아 뜰로 모여들었다.</span></div>
+              <div class="choice"><span>④</span><span>㉠ <span class="hanja">如雲</span>은 날씨가 흐려 비가 내리는 모습을 뜻한다.</span></div>
+            </div>
+          </div>
+
+          <div class="q-group-box" style="margin-top:8px;">
+            <div class="q-group-label">[19~20] 다음 글을 읽고 물음에 답하시오. (18과)</div>
+            <div class="hanja" style="font-size:10.5pt; padding:3px 4px; line-height:1.6;">
+              ⓐ<u>雖</u>畜物, 其心ⓑ<u>與</u>人同也. ㉠<u>此勝則彼劣</u>, ⓒ<u>使</u>牛聞之, ⓓ<u>寧</u>無不平之心<u>乎</u>?
+            </div>
+          </div>
+
+          <div class="q-item">
+            <div class="q-stem"><span class="q-num">19</span><span>ⓐ~ⓓ의 풀이로 <u>옳지 않은</u> 것은?</span></div>
+            <div class="choices one-col">
+              <div class="choice"><span>①</span><span>ⓐ : 비록 (~일지라도)</span></div>
+              <div class="choice"><span>②</span><span>ⓑ : ~와/과</span></div>
+              <div class="choice"><span>③</span><span>ⓒ : ~로 하여금 …하게 하다</span></div>
+              <div class="choice"><span>④</span><span>ⓓ : 편안하게 ~하다</span></div>
+            </div>
+          </div>
+
+          <div class="q-item">
+            <div class="q-stem"><span class="q-num">20</span><span>윗글에 나타난 화자(황희)의 태도로 가장 알맞은 것은?</span></div>
+            <div class="choices one-col">
+              <div class="choice"><span>①</span><span>가축이라도 우열을 정확히 평가해 주어야 한다.</span></div>
+              <div class="choice"><span>②</span><span>남과 비교하며 우열을 가리는 말은 상대를 배려해 삼가야 한다.</span></div>
+              <div class="choice"><span>③</span><span>다른 사람의 불평을 듣지 않으려면 말을 아예 하지 말아야 한다.</span></div>
+              <div class="choice"><span>④</span><span>소와 사람은 마음이 다르므로 소 앞에서는 편하게 말해도 된다.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-footer">
+        <span>한문 기말고사 실전 대비 워크북 (15~18과, 23과)</span>
+        <span>5 / 8</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 6 : PART 3 실전 문제 ③ (21~26번 23과 + 27~30번 서술형) ==================== -->
+    <section class="page">
+      <div class="part-banner">
+        <span class="part-tag">PART 3</span>
+        <h2 class="part-title">실전 기말고사 예상 문제 ③</h2>
+        <span class="part-desc">영역 3 : 23과 독해 (21~26번) · 영역 4 : 서술형 (27~30번)</span>
+      </div>
+
+      <div class="q-group-box" style="margin-bottom:8px;">
+        <div class="q-group-label">[21~25] 다음 글을 읽고 물음에 답하시오. (23과)</div>
+        <div class="hanja" style="font-size:10.4pt; line-height:1.65;">
+          (가) 仁, 人心也. ( ㉠ ), 人路也. 舍<u>其路</u>ⓐ<u>而</u>不由, 放<u>其心</u>而不知求, 哀哉!<br/>
+          (나) ⓑ<u>己</u>所不欲, ⓒ<u>勿</u>施ⓓ<u>於</u>人. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (다) ⓔ<u>自</u>天而視之, 人與物, 均也.
+        </div>
+      </div>
+
+      <div class="exam-cols" style="margin-bottom:10px;">
+        <div class="exam-col">
+          <div class="q-item">
+            <div class="q-stem"><span class="q-num">21</span><span>㉠에 들어갈 한자와 그 비유가 바르게 짝지어진 것은?</span></div>
+            <div class="choices one-col">
+              <div class="choice"><span>①</span><span><span class="hanja">禮</span> — 사람이 지켜야 할 예절</span></div>
+              <div class="choice"><span>②</span><span><span class="hanja">義</span> — 사람이 마땅히 걸어가야 할 길</span></div>
+              <div class="choice"><span>③</span><span><span class="hanja">心</span> — 어질고 사랑하는 마음</span></div>
+              <div class="choice"><span>④</span><span><span class="hanja">愛</span> — 남을 아끼고 보살피는 마음</span></div>
+            </div>
+          </div>
+
+          <div class="q-item">
+            <div class="q-stem"><span class="q-num">22</span><span>ⓐ~ⓔ의 문맥상 풀이로 <u>옳지 않은</u> 것은?</span></div>
+            <div class="choices">
+              <div class="choice"><span>①</span><span>ⓐ : ~하고도 / ~며</span></div>
+              <div class="choice"><span>②</span><span>ⓒ : ~하지 말라</span></div>
+              <div class="choice"><span>③</span><span>ⓓ : ~에게</span></div>
+              <div class="choice"><span>④</span><span>ⓔ : 스스로</span></div>
+            </div>
+          </div>
+
+          <div class="q-item">
+            <div class="q-stem"><span class="q-num">23</span><span>(가)에서 밑줄 친 <span class="hanja">其路</span>와 <span class="hanja">其心</span>이 가리키는 것을 <u>순서대로</u> 바르게 짝지은 것은?</span></div>
+            <div class="choices">
+              <div class="choice"><span>①</span><span><span class="hanja">仁</span> — <span class="hanja">義</span></span></div>
+              <div class="choice"><span>②</span><span><span class="hanja">義</span> — <span class="hanja">仁</span></span></div>
+              <div class="choice"><span>③</span><span><span class="hanja">義</span> — <span class="hanja">禮</span></span></div>
+              <div class="choice"><span>④</span><span><span class="hanja">仁</span> — <span class="hanja">心</span></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="exam-col">
+          <div class="q-item">
+            <div class="q-stem"><span class="q-num">24</span><span>(나)의 가르침과 뜻이 가장 잘 통하는 성어는?</span></div>
+            <div class="choices">
+              <div class="choice"><span>①</span><span><span class="hanja">易地思之</span></span></div>
+              <div class="choice"><span>②</span><span><span class="hanja">自暴自棄</span></span></div>
+              <div class="choice"><span>③</span><span><span class="hanja">似而非</span></span></div>
+              <div class="choice"><span>④</span><span><span class="hanja">欲速不達</span></span></div>
+            </div>
+          </div>
+
+          <div class="q-item">
+            <div class="q-stem"><span class="q-num">25</span><span>(다)의 주제로 가장 알맞은 것은?</span></div>
+            <div class="choices one-col">
+              <div class="choice"><span>①</span><span>인간은 자연의 모든 사물보다 우월하다.</span></div>
+              <div class="choice"><span>②</span><span>사람과 사물은 모두 균등하고 귀한 존재이다.</span></div>
+              <div class="choice"><span>③</span><span>엄격한 법으로 백성을 다스려야 한다.</span></div>
+              <div class="choice"><span>④</span><span>재물을 아껴야 하늘의 복을 받을 수 있다.</span></div>
+            </div>
+          </div>
+
+          <div class="q-item">
+            <div class="q-stem"><span class="q-num">26</span><span>[단원 종합] 각 단원의 본문과 핵심 주제의 연결이 <u>옳지 않은</u> 것은?</span></div>
+            <div class="choices one-col">
+              <div class="choice"><span>①</span><span>16과 (<span class="hanja">吾心得安</span>) — 양심과 정직</span></div>
+              <div class="choice"><span>②</span><span>17과 (<span class="hanja">萬德, 取十之一</span>) — 나눔과 배려</span></div>
+              <div class="choice"><span>③</span><span>18과 (<span class="hanja">使牛聞之</span>) — 배려하는 말하기</span></div>
+              <div class="choice"><span>④</span><span>23과 (<span class="hanja">放其心而不知求</span>) — 청백리의 검소함</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 영역 4 : 서술형 -->
+      <div style="border-top:2px solid var(--warm); padding-top:7px;">
+        <span class="section-pill warm">영역 4 · 실전 서술형 평가 (27~30번)</span>
+
+        <div class="essay-box">
+          <div class="q-stem"><span class="q-num">27</span><span>[15과] 옛사람들이 본명(<span class="hanja">名</span>) 외에 자(<span class="hanja">字</span>)와 호(<span class="hanja">號</span>)를 사용한 까닭과, 자(<span class="hanja">字</span>)와 호(<span class="hanja">號</span>)의 차이점을 서술하시오.</span></div>
+          <div class="essay-cond">※ 조건: ‘실례’와 ‘성인’ 또는 ‘별칭(스스로 짓기)’ 개념을 포함하여 2문장 이내로 쓸 것.</div>
+          <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+        </div>
+
+        <div class="essay-box">
+          <div class="q-stem"><span class="q-num">28</span><span>[18과] ‘<span class="hanja">此勝則彼劣, 使牛聞之, 寧無不平之心乎?</span>’에서 뜻이 서로 반대되는 한자 쌍 두 가지를 찾아 쓰고, 이 문장이 전하는 말하기 태도를 서술하시오.</span></div>
+          <div class="write-lines">
+            <div style="font-size:8.6pt; margin-bottom:2px;">• 반대되는 한자 쌍: ( <span class="blank-inline short"></span> ↔ <span class="blank-inline short"></span> ), &nbsp; ( <span class="blank-inline short"></span> ↔ <span class="blank-inline short"></span> )</div>
+            <div class="write-line"></div>
+          </div>
+        </div>
+
+        <div class="essay-box">
+          <div class="q-stem"><span class="q-num">29</span><span>[23과] ‘<span class="hanja">舍其路而不由, 放其心而不知求, 哀哉!</span>’를 우리말로 바르게 풀이하고, 맹자가 <span class="hanja">哀哉</span>라고 탄식한 까닭을 <span class="hanja">仁</span>과 <span class="hanja">義</span>를 모두 포함하여 서술하시오.</span></div>
+          <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+        </div>
+
+        <div class="essay-box" style="margin-bottom:0;">
+          <div class="q-stem"><span class="q-num">30</span><span>[16·17과 통합] <span class="hanja">三馬太守</span>(16과)와 <span class="hanja">萬德</span>(17과)의 이야기가 공통적으로 주는 바른 삶의 태도를 각각 관련 성어(<span class="hanja">淸廉潔白</span>, <span class="hanja">十匙一飯</span>/<span class="hanja">相扶相助</span> 중 택)를 활용해 서술하시오.</span></div>
+          <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+        </div>
+      </div>
+
+      <div class="page-footer">
+        <span>한문 기말고사 실전 대비 워크북 (15~18과, 23과)</span>
+        <span>6 / 8</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 7 : PART 4 정답 및 해설 ① ==================== -->
+    <section class="page answer-page">
+      <div class="part-banner" style="border-color: var(--warm);">
+        <span class="part-tag warm">PART 4</span>
+        <h2 class="part-title warm">정답 및 상세 해설 ① (채점용 별지)</h2>
+        <span class="part-desc">PART 2 빈칸 테스트 + PART 3 (1~20번)</span>
+      </div>
+
+      <div class="test-section-title" style="margin-top:2px;">[PART 2] 암기 자가 점검 정답</div>
+      <table style="margin-bottom:8px; font-size:8.1pt;">
+        <tbody>
+          <tr>
+            <th style="width:16%;">1. 필수 낱글자</th>
+            <td>
+              <span class="hanja">代</span>(대신할 대) · <span class="hanja">償</span>(갚을 상) · <span class="hanja">活</span>(살·살릴 활) · <span class="hanja">雖</span>(비록 수) ·
+              <span class="hanja">虛</span>(빌 허) · <span class="hanja">益</span>(더할·이익 익) · <span class="hanja">輸</span>(실을 수) · <span class="hanja">劣</span>(못할 렬) ·
+              <span class="hanja">仁</span>(어질 인) · <span class="hanja">舍</span>(버릴 사) · <span class="hanja">放</span>(놓을 방) · <span class="hanja">哀</span>(슬플 애) ·
+              <span class="hanja">義</span>(옳을 의) · <span class="hanja">由</span>(따를·말미암을 유) · <span class="hanja">求</span>(구할·찾을 구) · <span class="hanja">均</span>(고를 균)
+            </td>
+          </tr>
+          <tr>
+            <th>2. 핵심 성어</th>
+            <td>
+              ① <span class="hanja">不</span> / 명불허전 &nbsp;
+              ② <span class="hanja">守</span> / 삼마태수 / 청렴 &nbsp;
+              ③ <span class="hanja">廉</span> / 예의염치 / 청렴 &nbsp;
+              ④ <span class="hanja">助</span> / 상부상조 &nbsp;
+              ⑤ <span class="hanja">飯</span> / 십시일반 / 여러 사람이 조금씩 힘을 보태어 도움 &nbsp;
+              ⑥ <span class="hanja">仁</span> / 살신성인 &nbsp;
+              ⑦ <span class="hanja">語</span> / 유언비어 / 근거 없이 퍼지는 헛소문 &nbsp;
+              ⑧ <span class="hanja">骨</span> / 언중유골 / 말 속에 날카로운 뜻이 담김 &nbsp;
+              ⑨ <span class="hanja">防</span> / 중구난방 &nbsp;
+              ⑩ <span class="hanja">思</span> / 역지사지 / 입장을 바꾸어 생각함
+            </td>
+          </tr>
+          <tr>
+            <th>3. 원문·어조사</th>
+            <td>
+              <strong>15과</strong> <span class="hanja">字</span> / ① ~로써 ② ~하는 사람 &nbsp;|&nbsp;
+              <strong>16과</strong> <span class="hanja">得</span> / ① 없다 ② 치르지 않는 &nbsp;|&nbsp;
+              <strong>17과</strong> ① 10분의 1 ② 구름처럼 &nbsp;|&nbsp;
+              <strong>18과</strong> ① 비록 ② ~와/과 ③ 어찌 ~이겠는가? &nbsp;|&nbsp;
+              <strong>23과</strong> <span class="hanja">義</span> / ① ~하지 말라 ② ~에게 ③ ~에서(부터) ④ 그것을
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="test-section-title">[PART 3] 실전 문제 빠른 정답표 (1~26번)</div>
+      <div class="answer-grid">
+        <div class="ans-chip"><strong>01</strong> ③</div>
+        <div class="ans-chip"><strong>02</strong> ④</div>
+        <div class="ans-chip"><strong>03</strong> ②</div>
+        <div class="ans-chip"><strong>04</strong> ③</div>
+        <div class="ans-chip"><strong>05</strong> ②</div>
+        <div class="ans-chip"><strong>06</strong> ③</div>
+        <div class="ans-chip"><strong>07</strong> ①</div>
+        <div class="ans-chip"><strong>08</strong> ②</div>
+        <div class="ans-chip"><strong>09</strong> ③</div>
+        <div class="ans-chip"><strong>10</strong> 아래 참조</div>
+        <div class="ans-chip"><strong>11</strong> <span class="hanja">字</span> (자)</div>
+        <div class="ans-chip"><strong>12</strong> ④</div>
+        <div class="ans-chip"><strong>13</strong> ③</div>
+        <div class="ans-chip"><strong>14</strong> ②</div>
+        <div class="ans-chip"><strong>15</strong> ①</div>
+        <div class="ans-chip"><strong>16</strong> ②</div>
+        <div class="ans-chip"><strong>17</strong> ①</div>
+        <div class="ans-chip"><strong>18</strong> ④</div>
+        <div class="ans-chip"><strong>19</strong> ④</div>
+        <div class="ans-chip"><strong>20</strong> ②</div>
+        <div class="ans-chip"><strong>21</strong> ②</div>
+        <div class="ans-chip"><strong>22</strong> ④</div>
+        <div class="ans-chip"><strong>23</strong> ②</div>
+        <div class="ans-chip"><strong>24</strong> ①</div>
+        <div class="ans-chip"><strong>25</strong> ②</div>
+        <div class="ans-chip"><strong>26</strong> ④</div>
+      </div>
+
+      <div class="test-section-title">문항별 상세 해설 (1~20번)</div>
+      <div class="explain-list">
+        <div class="explain-item"><strong>01 [③]</strong> <span class="hanja">晩</span>은 ‘늦다·저녁 만’이다. ‘면하다 면’은 <span class="hanja">免</span>이다.</div>
+        <div class="explain-item"><strong>02 [④]</strong> <span class="hanja">哀惜·恩惠·仁慈</span>는 <span class="hanja">心/忄</span>이 들어가 마음 상태와 관련되지만, <span class="hanja">農事</span>(농사)는 관련이 없다.</div>
+        <div class="explain-item"><strong>03 [②]</strong> <span class="hanja">言</span>(말씀 언)이 들어가면 <span class="hanja">言論</span>(언론), <span class="hanja">有口無言</span>(유구무언), <span class="hanja">甘言利說</span>(감언이설)이 된다.</div>
+        <div class="explain-item"><strong>04 [③]</strong> 가로는 <span class="hanja">姓名</span>(성명), 세로는 <span class="hanja">藝名</span>(예명)이므로 ㉠은 <span class="hanja">名</span>이다.</div>
+        <div class="explain-item"><strong>05 [②]</strong> 상대 관계는 ㄱ.<span class="hanja">進退</span>(나아가다↔물러나다), ㄷ.<span class="hanja">利害</span>(이익↔해), ㄹ.<span class="hanja">高低</span>(높다↔낮다)이다. ㄴ.<span class="hanja">崇高</span>·ㅁ.<span class="hanja">永久</span>는 유의 관계.</div>
+        <div class="explain-item"><strong>06 [③]</strong> <span class="hanja">喪</span>(잃다 상)과 <span class="hanja">失</span>(잃다 실)은 뜻이 비슷하다. 나머지는 모두 뜻이 반대되는 쌍이다.</div>
+        <div class="explain-item"><strong>07 [①]</strong> 청백리·청렴을 뜻하는 성어는 <span class="hanja">三馬太守</span>이다. (<span class="hanja">十匙一飯</span>=협동·나눔, <span class="hanja">名不虛傳</span>=명성, <span class="hanja">易地思之</span>=배려)</div>
+        <div class="explain-item"><strong>08 [②]</strong> 서로 힘든 일을 거들어 주는 품앗이 정신은 <span class="hanja">相扶相助</span>(서로 돕고 붙듦)와 가장 잘 어울린다.</div>
+        <div class="explain-item"><strong>09 [③]</strong> <span class="hanja">衆口難防</span>은 ‘여러 사람의 입(말)을 막기 어렵다’는 뜻이다. 제시된 풀이는 <span class="hanja">甘言利說</span>의 뜻이다.</div>
+        <div class="explain-item"><strong>10 [정답]</strong> (1) 인사유명(<span class="hanja">人死留名</span>) &nbsp; (2) 십시일반(<span class="hanja">十匙一飯</span>) &nbsp; (3) 역지사지(<span class="hanja">易地思之</span>)</div>
+        <div class="explain-item"><strong>11 [<span class="hanja">字</span>, 자]</strong> 옛사람들이 본명(<span class="hanja">名</span>)을 대신해 부른 이름은 <span class="hanja">字</span>(자)이다.</div>
+        <div class="explain-item"><strong>12 [④]</strong> <span class="hanja">矣</span>는 의문이 아니라 단정·완료를 나타내는 어조사이다. (‘많았다’)</div>
+        <div class="explain-item"><strong>13 [③]</strong> 호(<span class="hanja">號</span>)는 스스로 짓거나 스승·친구가 지어 주기도 하며 여러 개를 쓸 수도 있다.</div>
+        <div class="explain-item"><strong>14 [②]</strong> <span class="hanja">何益?</span>은 설의법으로 ‘이익이 없다’, <span class="hanja">不如不償</span>은 ‘값을 치르지 않는 것만 못하다(=치르지 않는 것이 낫다)’이다.</div>
+        <div class="explain-item"><strong>15 [①]</strong> <span class="hanja">得安</span>의 <span class="hanja">得</span>은 ‘~할 수 있다’의 조동사로 <span class="hanja">可</span>와 바꾸어 쓸 수 있다.</div>
+        <div class="explain-item"><strong>16 [②]</strong> 남이 가져갈 것을 알면서도 <span class="hanja">吾心得安</span>(내 마음이 편안해질 수 있음), 즉 양심을 지키기 위해 값을 치렀다.</div>
+        <div class="explain-item"><strong>17 [①]</strong> <span class="hanja">十之一</span>의 <span class="hanja">之</span>는 ‘~의’(10분의 1), <span class="hanja">聞之</span>의 <span class="hanja">之</span>는 대명사 ‘그것(소식)을’이다.</div>
+        <div class="explain-item"><strong>18 [④]</strong> <span class="hanja">集官庭如雲</span>의 <span class="hanja">如雲</span>은 ‘구름처럼’이라는 비유로, 굶주린 사람이 매우 많이 모인 모습을 나타낸다.</div>
+        <div class="explain-item"><strong>19 [④]</strong> <span class="hanja">寧 ~ 乎?</span>는 반어·설의 구문으로 ‘어찌 ~이겠는가?’로 풀이한다.</div>
+        <div class="explain-item"><strong>20 [②]</strong> 소라도 비교당하면 불평할 수 있으므로 상대를 배려해 비교하는 말을 삼가야 한다는 교훈이다.</div>
+      </div>
+
+      <div class="page-footer">
+        <span>한문 기말고사 실전 대비 워크북 (15~18과, 23과)</span>
+        <span>7 / 8</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 8 : PART 4 정답 및 해설 ② (21~26번 + 서술형 채점 기준) ==================== -->
+    <section class="page answer-page">
+      <div class="part-banner" style="border-color: var(--warm);">
+        <span class="part-tag warm">PART 4</span>
+        <h2 class="part-title warm">정답 및 상세 해설 ② (21~26번 · 서술형 모범 답안)</h2>
+        <span class="part-desc">채점 기준 포함</span>
+      </div>
+
+      <div class="test-section-title" style="margin-top:2px;">문항별 상세 해설 (21~26번)</div>
+      <div class="explain-list" style="margin-bottom:12px;">
+        <div class="explain-item"><strong>21 [②]</strong> <span class="hanja">仁, 人心也. 義, 人路也.</span>에서 ㉠은 <span class="hanja">義</span>(의)이며, 사람이 마땅히 걸어가야 할 길(<span class="hanja">人路</span>)에 비유했다.</div>
+        <div class="explain-item"><strong>22 [④]</strong> <span class="hanja">自天而視之</span>의 <span class="hanja">自</span>는 ‘스스로’가 아니라 ‘~에서 / ~로부터’(하늘의 입장에서)로 풀이한다.</div>
+        <div class="explain-item"><strong>23 [②]</strong> 순서에 주의! <span class="hanja">其路</span>는 ‘사람이 가야 할 길’인 <strong><span class="hanja">義</span></strong>, <span class="hanja">其心</span>은 ‘사람의 마음’인 <strong><span class="hanja">仁</span></strong>을 가리킨다.</div>
+        <div class="explain-item"><strong>24 [①]</strong> 자기가 원치 않는 일을 남에게 하지 말라는 (나)의 가르침은 처지를 바꾸어 생각하는 <span class="hanja">易地思之</span>와 통한다.</div>
+        <div class="explain-item"><strong>25 [②]</strong> 하늘의 입장에서 보면 사람(<span class="hanja">人</span>)과 사물(<span class="hanja">物</span>)은 균등(<span class="hanja">均</span>)하므로, 둘 다 귀한 존재라는 주제이다.</div>
+        <div class="explain-item"><strong>26 [④]</strong> <span class="hanja">放其心而不知求</span>는 23과 맹자의 말로, ‘인의(<span class="hanja">仁義</span>)의 실천과 본래 마음의 회복’이 주제이다. 청백리는 16과이다.</div>
+      </div>
+
+      <div class="test-section-title">영역 4 · 서술형 모범 답안 및 채점 기준 (27~30번)</div>
+
+      <div class="rubric-box">
+        <strong>[27번 모범 답안]</strong><br/>
+        옛사람들은 남의 본명(<span class="hanja">名</span>)을 직접 부르는 것을 <strong>실례</strong>로 여겼기 때문에 자(<span class="hanja">字</span>)와 호(<span class="hanja">號</span>)를 사용하였다. 자(<span class="hanja">字</span>)는 <strong>성인</strong>이 된 뒤 본명 대신 부르기 위해 짓는 이름이고, 호(<span class="hanja">號</span>)는 본명과 자 외에 자신의 뜻이나 거처 등을 담아 <strong>스스로 짓거나 남이 지어 주는 별칭</strong>이다.<br/>
+        <span style="color:var(--muted);">▶ 채점 기준: ① 본명을 부르는 것이 실례임을 서술 (+50%) / ② 자(성인식·본명 대신)와 호(별칭·자유롭게 지음)의 차이 서술 (+50%)</span>
+      </div>
+
+      <div class="rubric-box">
+        <strong>[28번 모범 답안]</strong><br/>
+        • 반대되는 한자 쌍: ( <strong><span class="hanja">此</span> ↔ <span class="hanja">彼</span></strong> ), &nbsp; ( <strong><span class="hanja">勝</span> ↔ <span class="hanja">劣</span></strong> )<br/>
+        • 말하기 태도: 비록 짐승일지라도 남과 비교하여 우열을 가리는 말을 들으면 불평하는 마음이 생길 수 있으므로, 항상 <strong>상대방의 마음을 배려하여 비교하거나 상처를 주는 말을 삼가야 한다.</strong><br/>
+        <span style="color:var(--muted);">▶ 채점 기준: ① <span class="hanja">此↔彼</span>, <span class="hanja">勝↔劣</span> 정확히 기재 (+50%) / ② 비교하는 말을 삼가고 상대를 배려하는 태도 서술 (+50%)</span>
+      </div>
+
+      <div class="rubric-box">
+        <strong>[29번 모범 답안]</strong><br/>
+        • 풀이: 그 길(<span class="hanja">義</span>)을 버리고 따르지 않으며, 그 마음(<span class="hanja">仁</span>)을 잃어버리고도 찾을 줄 모르니 슬프구나!<br/>
+        • 탄식한 까닭: 사람들이 마땅히 걸어가야 할 올바른 길인 <strong>의(<span class="hanja">義</span>)</strong>를 버려두고 따르지 않으며, 본래 지닌 어진 마음인 <strong>인(<span class="hanja">仁</span>)</strong>을 잃어버리고도 되찾으려 하지 않기 때문이다.<br/>
+        <span style="color:var(--muted);">▶ 채점 기준: ① 원문 풀이의 정확성 (<span class="hanja">舍</span>=버리다, <span class="hanja">由</span>=따르다, <span class="hanja">放</span>=놓다/잃다, <span class="hanja">求</span>=찾다) (+50%) / ② <span class="hanja">仁</span>(마음)과 <span class="hanja">義</span>(길)를 연결해 탄식 이유 서술 (+50%)</span>
+      </div>
+
+      <div class="rubric-box">
+        <strong>[30번 모범 답안]</strong><br/>
+        <span class="hanja">三馬太守</span>(16과) 이야기는 사사로운 욕심을 버리고 <strong>청렴결백(<span class="hanja">淸廉潔白</span>)</strong>하고 정직하게 살아가야 한다는 교훈을 주며, <span class="hanja">萬德</span>(17과)의 이야기는 어려운 이웃을 외면하지 않고 <strong>상부상조(<span class="hanja">相扶相助</span>)</strong>(또는 <strong>십시일반(<span class="hanja">十匙一飯</span>)</strong>)의 마음으로 나눔과 배려를 실천해야 한다는 교훈을 준다.<br/>
+        <span style="color:var(--muted);">▶ 채점 기준: ① 16과(청렴·정직) 교훈과 성어 활용 (+50%) / ② 17과(나눔·배려) 교훈과 성어 활용 (+50%)</span>
+      </div>
+
+      <div style="border:1.5px solid var(--primary); background:var(--primary-light); border-radius:7px; padding:9px 12px; margin-top:8px; font-size:8.5pt;">
+        <strong style="color:var(--primary); font-size:9.3pt;">📌 시험 직전 최종 오답 체크리스트</strong>
+        <ul style="margin:4px 0 0; padding-left:18px; line-height:1.55;">
+          <li>틀린 문항 번호 적기: <span class="blank-inline long" style="min-width:260px;"></span></li>
+          <li>가장 헷갈린 어조사 (<span class="hanja">之 · 以 · 得 · 雖 · 與 · 使 · 寧~乎 · 而 · 勿 · 於 · 自</span>) 다시 확인했나요? &nbsp; □ 예 &nbsp; □ 다시 볼게요</li>
+          <li><span class="hanja">其路</span> = <span class="hanja">義</span>, <span class="hanja">其心</span> = <span class="hanja">仁</span> 순서를 헷갈리지 않고 구분할 수 있나요? &nbsp; □ 예 &nbsp; □ 다시 볼게요</li>
+        </ul>
+      </div>
+
+      <div class="page-footer">
+        <span>한문 기말고사 실전 대비 워크북 (15~18과, 23과)</span>
+        <span>8 / 8</span>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    function toggleAnswers() {
+      const root = document.getElementById('workbookRoot');
+      const btn = document.getElementById('toggleAnsBtn');
+      const hidden = root.classList.toggle('hide-answers');
+      btn.textContent = hidden
+        ? '정답·해설지 다시 보이기 (전체 인쇄)'
+        : '정답·해설지 숨기기 (학생용 인쇄)';
+    }
+  </script>
+</body>
+</html>

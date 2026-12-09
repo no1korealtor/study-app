@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>중2 수학 기말고사 핵심 워크북 (지학사 장경윤 · 닮음·피타고라스·확률)</title>
+    <style>
+        @page {
+            size: A4 portrait;
+            margin: 13mm 14mm 14mm 14mm;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+            color: #1e293b;
+            background: #f1f5f9;
+            line-height: 1.52;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        /* 화면 전용 상단 툴바 */
+        .toolbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #064e3b;
+            color: #fff;
+            padding: 10px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+        }
+        .toolbar-title { font-size: 14px; font-weight: bold; }
+        .toolbar-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+        .tb-btn {
+            border: none;
+            border-radius: 8px;
+            padding: 7px 13px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .tb-btn.print { background: #fbbf24; color: #1e1b4b; }
+        .tb-btn.toggle { background: #059669; color: #fff; border: 1px solid #6ee7b7; }
+        .tb-btn.eng { background: #6366f1; color: #fff; }
+        .tb-btn.back { background: rgba(255,255,255,0.16); color: #fff; }
+
+        /* A4 시트 */
+        .workbook-sheet {
+            max-width: 210mm;
+            margin: 18px auto 40px;
+            background: #fff;
+            padding: 15mm 14mm;
+            box-shadow: 0 4px 24px rgba(15, 23, 42, 0.12);
+            border-radius: 6px;
+        }
+
+        /* 헤더 */
+        .wb-header {
+            border: 2px solid #059669;
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-bottom: 14px;
+            background: linear-gradient(135deg, #ecfdf5 0%, #f0fdfa 100%);
+        }
+        .wb-badge {
+            display: inline-block;
+            background: #059669;
+            color: #fff;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 3px 9px;
+            border-radius: 999px;
+            margin-bottom: 5px;
+        }
+        .wb-title {
+            margin: 0;
+            font-size: 21px;
+            color: #064e3b;
+            letter-spacing: -0.3px;
+        }
+        .wb-subtitle {
+            margin: 4px 0 0;
+            font-size: 12px;
+            color: #475569;
+        }
+        .student-meta {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 11px;
+            padding-top: 9px;
+            border-top: 1px dashed #6ee7b7;
+            font-size: 12px;
+        }
+        .meta-field {
+            background: #fff;
+            border: 1px solid #a7f3d0;
+            border-radius: 7px;
+            padding: 5px 9px;
+            color: #475569;
+        }
+
+        /* 배너 & 스텝 */
+        .part-banner {
+            background: #065f46;
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 9px;
+            font-size: 14.5px;
+            font-weight: bold;
+            margin: 16px 0 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .part-banner.prob { background: #c2410c; }
+        .part-banner.mock { background: #312e81; }
+        .part-banner span.sub {
+            font-size: 11px;
+            font-weight: normal;
+            color: #e2e8f0;
+        }
+        .step-title {
+            font-size: 13.5px;
+            font-weight: bold;
+            color: #065f46;
+            border-left: 4px solid #10b981;
+            padding-left: 8px;
+            margin: 12px 0 8px;
+        }
+        .step-title.prob {
+            color: #9a3412;
+            border-left-color: #f97316;
+        }
+
+        /* 개념 + SVG 도형 카드 */
+        .diagram-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+            break-inside: avoid;
+        }
+        .diagram-card {
+            background: #f8fafc;
+            border: 1.3px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 7px 8px;
+            text-align: center;
+            break-inside: avoid;
+        }
+        .diagram-card h5 {
+            margin: 0 0 4px;
+            font-size: 11.8px;
+            color: #065f46;
+        }
+        .diagram-card svg {
+            width: 100%;
+            max-width: 165px;
+            height: auto;
+            display: block;
+            margin: 0 auto 4px;
+        }
+        .diagram-note {
+            font-size: 11px;
+            color: #334155;
+            line-height: 1.4;
+        }
+        .diagram-note strong { color: #047857; }
+
+        /* 확률 5대 함정 비교표 */
+        .trap-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 12px;
+            font-size: 11.8px;
+            break-inside: avoid;
+        }
+        .trap-table th, .trap-table td {
+            border: 1px solid #fdba74;
+            padding: 6px 8px;
+            vertical-align: top;
+        }
+        .trap-table th {
+            background: #fff7ed;
+            color: #9a3412;
+            text-align: center;
+            font-weight: bold;
+        }
+        .trap-table td strong { color: #c2410c; }
+
+        /* 문제 카드 */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 9px;
+            margin-bottom: 10px;
+        }
+        .q-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .q-item {
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 12.2px;
+            background: #fff;
+            break-inside: avoid;
+        }
+        .q-num {
+            display: inline-block;
+            background: #d1fae5;
+            color: #065f46;
+            font-weight: bold;
+            font-size: 11px;
+            padding: 1px 6px;
+            border-radius: 5px;
+            margin-right: 5px;
+        }
+        .q-num.prob {
+            background: #ffedd5;
+            color: #9a3412;
+        }
+        .q-num.mock {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+        .q-tag {
+            display: inline-block;
+            background: #fef3c7;
+            color: #92400e;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 1px 5px;
+            border-radius: 4px;
+            margin-left: 4px;
+        }
+        .solve-space {
+            margin-top: 6px;
+            padding: 5px 8px;
+            background: #f8fafc;
+            border: 1px dashed #94a3b8;
+            border-radius: 6px;
+            min-height: 36px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            font-size: 11px;
+            color: #64748b;
+        }
+        .solve-space.tall { min-height: 48px; }
+        .ans-blank {
+            font-weight: bold;
+            color: #0f172a;
+            white-space: nowrap;
+        }
+        .mc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3px 10px;
+            margin-top: 5px;
+            font-size: 11.8px;
+        }
+        .mc-grid.single { grid-template-columns: 1fr; }
+
+        /* 확률 6x6 표 & 복원/비복원 비교 */
+        .prob-visual-row {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 10px;
+            margin-bottom: 12px;
+            break-inside: avoid;
+        }
+        .dice-grid {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+            text-align: center;
+        }
+        .dice-grid th, .dice-grid td {
+            border: 1px solid #cbd5e1;
+            padding: 2px 3px;
+        }
+        .dice-grid th { background: #ffedd5; color: #9a3412; }
+        .dice-grid td.hi { background: #fef08a; font-weight: bold; color: #9a3412; }
+
+        /* 페이지 나누기 & 정답지 */
+        .page-break {
+            page-break-before: always;
+            break-before: page;
+        }
+        .answer-section {
+            margin-top: 22px;
+            padding-top: 10px;
+            border-top: 2.5px solid #059669;
+        }
+        .answer-section.hidden-answers { display: none; }
+        .ans-card {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 8px 10px;
+            margin-bottom: 8px;
+            font-size: 11.4px;
+            break-inside: avoid;
+        }
+        .ans-card h5 {
+            margin: 0 0 5px;
+            font-size: 12px;
+            color: #065f46;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 3px;
+        }
+        .ans-line { margin: 2.5px 0; line-height: 1.45; }
+        .ans-key { font-weight: bold; color: #059669; }
+        .ans-key.prob { color: #c2410c; }
+
+        @media print {
+            body { background: #fff; }
+            .toolbar { display: none !important; }
+            .workbook-sheet {
+                max-width: none;
+                margin: 0;
+                padding: 0;
+                box-shadow: none;
+                border-radius: 0;
+            }
+            .part-banner { margin-top: 8px; }
+        }
+        @media (max-width: 700px) {
+            .workbook-sheet { padding: 14px; margin: 8px; }
+            .diagram-grid, .two-col, .prob-visual-row, .student-meta { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="toolbar">
+        <div class="toolbar-title">📐 중2 수학 기말고사 핵심 워크북 (닮음 · 피타고라스 · 🔥 확률 집중 특훈)</div>
+        <div class="toolbar-btns">
+            <button type="button" class="tb-btn print" onclick="window.print()">🖨️ A4 인쇄 / PDF 저장</button>
+            <button type="button" class="tb-btn toggle" id="btn-toggle-ans" onclick="toggleAnswers()">👁️ 정답지 숨기기</button>
+            <a href="english_workbook.html" class="tb-btn eng">📘 영어 워크북 보기</a>
+            <a href="study.html" class="tb-btn back">← 오늘 공부 앱</a>
+        </div>
+    </div>
+
+    <main class="workbook-sheet">
+        <!-- 헤더 -->
+        <header class="wb-header">
+            <span class="wb-badge">2026 중2 2학기 기말고사 대비 · 도형 시각화 + 확률 집중 특훈</span>
+            <h1 class="wb-title">📐 수학 핵심 워크북 (닮음 · 피타고라스 · 확률)</h1>
+            <p class="wb-subtitle">교과서: 지학사(장경윤) 중학교 수학 2 · 범위: 225~271쪽 (Ⅴ. 도형의 닮음과 피타고라스 정리 · Ⅵ. 확률)</p>
+            <div class="student-meta">
+                <div class="meta-field"><strong>이름:</strong></div>
+                <div class="meta-field"><strong>학습일:</strong> 2026년 12월 &nbsp;&nbsp;&nbsp;일</div>
+                <div class="meta-field"><strong>모의고사 점수:</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/ 20점</div>
+            </div>
+        </header>
+
+        <!-- ==================== PART 1: 도형의 닮음과 피타고라스 정리 ==================== -->
+        <div class="part-banner">
+            <span>PART 1. Ⅴ. 도형의 닮음과 피타고라스 정리</span>
+            <span class="sub">넓이비 · 무게중심 · 닮음 조건 · 평행선 비 · 중점연결 · 피타고라스</span>
+        </div>
+
+        <!-- 핵심 기하 도형 SVG 6종 -->
+        <div class="diagram-grid">
+            <!-- SVG 1: 무게중심 G -->
+            <div class="diagram-card">
+                <h5>① 삼각형 무게중심 G</h5>
+                <svg viewBox="0 0 180 120" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="90,14 24,104 156,104" fill="#ecfdf5" stroke="#065f46" stroke-width="2"/>
+                    <line x1="90" y1="14" x2="90" y2="104" stroke="#059669" stroke-width="1.6" stroke-dasharray="4,2"/>
+                    <line x1="24" y1="104" x2="123" y2="59" stroke="#10b981" stroke-width="1.3" stroke-dasharray="3,2"/>
+                    <line x1="156" y1="104" x2="57" y2="59" stroke="#10b981" stroke-width="1.3" stroke-dasharray="3,2"/>
+                    <circle cx="90" cy="74" r="4" fill="#dc2626"/>
+                    <text x="86" y="11" font-size="11" font-weight="bold" fill="#065f46">A</text>
+                    <text x="12" y="110" font-size="11" font-weight="bold" fill="#065f46">B</text>
+                    <text x="160" y="110" font-size="11" font-weight="bold" fill="#065f46">C</text>
+                    <text x="97" y="76" font-size="11" font-weight="bold" fill="#dc2626">G</text>
+                    <text x="77" y="50" font-size="10" font-weight="bold" fill="#dc2626">2</text>
+                    <text x="77" y="95" font-size="10" font-weight="bold" fill="#2563eb">1</text>
+                    <text x="86" y="117" font-size="10" fill="#475569">M</text>
+                </svg>
+                <div class="diagram-note"><strong>AG : GM = 2 : 1</strong><br>세 중선 → 넓이 <strong>6등분</strong>!</div>
+            </div>
+
+            <!-- SVG 2: 평행선과 선분의 비 -->
+            <div class="diagram-card">
+                <h5>② 평행선 비 (DE ∥ BC)</h5>
+                <svg viewBox="0 0 180 120" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="90,14 22,104 158,104" fill="#eef2ff" stroke="#312e81" stroke-width="2"/>
+                    <line x1="56" y1="59" x2="124" y2="59" stroke="#dc2626" stroke-width="2.2"/>
+                    <text x="86" y="11" font-size="11" font-weight="bold" fill="#312e81">A</text>
+                    <text x="11" y="110" font-size="11" font-weight="bold" fill="#312e81">B</text>
+                    <text x="161" y="110" font-size="11" font-weight="bold" fill="#312e81">C</text>
+                    <text x="41" y="61" font-size="11" font-weight="bold" fill="#dc2626">D</text>
+                    <text x="128" y="61" font-size="11" font-weight="bold" fill="#dc2626">E</text>
+                    <text x="82" y="55" font-size="10" font-weight="bold" fill="#dc2626">DE∥BC</text>
+                </svg>
+                <div class="diagram-note"><strong>AD:DB = AE:EC</strong><br><strong>AD:AB = DE:BC</strong> (닮음!)</div>
+            </div>
+
+            <!-- SVG 3: 중점연결정리 -->
+            <div class="diagram-card">
+                <h5>③ 중점연결정리</h5>
+                <svg viewBox="0 0 180 120" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="90,14 24,104 156,104" fill="#fefce8" stroke="#854d0e" stroke-width="2"/>
+                    <line x1="57" y1="59" x2="123" y2="59" stroke="#ea580c" stroke-width="2.2"/>
+                    <circle cx="57" cy="59" r="3" fill="#ea580c"/>
+                    <circle cx="123" cy="59" r="3" fill="#ea580c"/>
+                    <text x="86" y="11" font-size="11" font-weight="bold" fill="#854d0e">A</text>
+                    <text x="13" y="110" font-size="11" font-weight="bold" fill="#854d0e">B</text>
+                    <text x="160" y="110" font-size="11" font-weight="bold" fill="#854d0e">C</text>
+                    <text x="40" y="62" font-size="11" font-weight="bold" fill="#ea580c">M</text>
+                    <text x="128" y="62" font-size="11" font-weight="bold" fill="#ea580c">N</text>
+                    <text x="82" y="55" font-size="10" font-weight="bold" fill="#ea580c">½ BC</text>
+                </svg>
+                <div class="diagram-note">중점 M, N 연결 시<br><strong>MN ∥ BC, MN = ½ BC</strong></div>
+            </div>
+
+            <!-- SVG 4: 높이가 같은 삼각형 넓이비 -->
+            <div class="diagram-card">
+                <h5>④ 넓이의 비 (높이 같음)</h5>
+                <svg viewBox="0 0 180 115" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="82,14 22,96 72,96" fill="#dbeafe" stroke="#1e40af" stroke-width="1.8"/>
+                    <polygon points="82,14 72,96 158,96" fill="#fce7f3" stroke="#9d174d" stroke-width="1.8"/>
+                    <text x="78" y="11" font-size="11" font-weight="bold" fill="#1e293b">A</text>
+                    <text x="12" y="101" font-size="11" font-weight="bold" fill="#1e40af">B</text>
+                    <text x="68" y="110" font-size="11" font-weight="bold" fill="#1e293b">D</text>
+                    <text x="160" y="101" font-size="11" font-weight="bold" fill="#9d174d">C</text>
+                    <text x="41" y="92" font-size="10" font-weight="bold" fill="#1e40af">m</text>
+                    <text x="110" y="92" font-size="10" font-weight="bold" fill="#9d174d">n</text>
+                </svg>
+                <div class="diagram-note">높이가 같으면<br><strong>넓이비 = 밑변비 (m : n)</strong></div>
+            </div>
+
+            <!-- SVG 5: 평행사변형 대각선 -->
+            <div class="diagram-card">
+                <h5>⑤ 평행사변형 대각선</h5>
+                <svg viewBox="0 0 180 115" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="48,22 154,22 132,96 26,96" fill="#f5f3ff" stroke="#5b21b6" stroke-width="2"/>
+                    <line x1="48" y1="22" x2="132" y2="96" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="4,2"/>
+                    <line x1="154" y1="22" x2="26" y2="96" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="4,2"/>
+                    <text x="86" y="42" font-size="10" font-weight="bold" fill="#5b21b6">¼</text>
+                    <text x="86" y="84" font-size="10" font-weight="bold" fill="#5b21b6">¼</text>
+                    <text x="53" y="62" font-size="10" font-weight="bold" fill="#5b21b6">¼</text>
+                    <text x="119" y="62" font-size="10" font-weight="bold" fill="#5b21b6">¼</text>
+                </svg>
+                <div class="diagram-note">두 대각선은 전체 넓이를<br><strong>똑같이 4등분</strong>!</div>
+            </div>
+
+            <!-- SVG 6: 피타고라스 정리 -->
+            <div class="diagram-card">
+                <h5>⑥ 피타고라스 정리</h5>
+                <svg viewBox="0 0 180 115" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="36,20 36,96 146,96" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+                    <polyline points="36,84 48,84 48,96" fill="none" stroke="#b91c1c" stroke-width="1.6"/>
+                    <text x="22" y="62" font-size="12" font-weight="bold" fill="#1e293b">a</text>
+                    <text x="88" y="110" font-size="12" font-weight="bold" fill="#1e293b">b</text>
+                    <text x="96" y="52" font-size="12" font-weight="bold" fill="#dc2626">c (빗변)</text>
+                </svg>
+                <div class="diagram-note"><strong>a² + b² = c²</strong><br>(3,4,5) (5,12,13) (8,15,17)</div>
+            </div>
+        </div>
+
+        <div class="step-title">Step 1. 도형의 닮음 · 무게중심 · 피타고라스 직접 식 세워 풀기 (1~10)</div>
+        <div class="two-col">
+            <div class="q-list">
+                <div class="q-item">
+                    <span class="q-num">1</span> 높이가 같은 두 삼각형의 밑변이 각각 4 cm, 10 cm이다. 작은 삼각형의 넓이가 14 cm²일 때 큰 삼각형의 넓이는?
+                    <div class="solve-space"><span>식:</span><span class="ans-blank">답: __________ cm²</span></div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num">2</span> 넓이가 54 cm²인 △ABC에서 세 중선을 그어 무게중심 G로 나뉜 작은 삼각형 1개의 넓이와, 전체 중선 길이가 18 cm일 때 꼭짓점에서 G까지의 길이를 각각 구하세요.
+                    <div class="solve-space"><span>식:</span><span class="ans-blank">넓이: ____ cm² / 길이: ____ cm</span></div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num">3</span> △ABC에서 DE ∥ BC이고, AD = 4 cm, DB = 6 cm, BC = 15 cm일 때 선분 DE의 길이는? <span class="q-tag">빈출★</span>
+                    <div class="solve-space"><span>비례식 (AD : AB = DE : BC):</span><span class="ans-blank">답: ______ cm</span></div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num">4</span> 닮음비가 <strong>2 : 3</strong>인 두 입체도형에서 작은 도형의 겉넓이가 20 cm², 부피가 16 cm³일 때 큰 도형의 겉넓이와 부피는?
+                    <div class="solve-space"><span>넓이비 / 부피비:</span><span class="ans-blank">겉넓이: ____ / 부피: ____</span></div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num">5</span> △ABC의 세 변의 중점을 연결해 만든 작은 삼각형의 둘레가 14 cm일 때, 원래 △ABC의 둘레의 길이는?
+                    <div class="solve-space"><span>중점연결정리:</span><span class="ans-blank">답: ______ cm</span></div>
+                </div>
+            </div>
+
+            <div class="q-list">
+                <div class="q-item">
+                    <span class="q-num">6</span> △ABC에서 ∠A = 45°, ∠B = 75°이고 △DEF에서 ∠D = 45°, ∠F = 60°일 때, 두 삼각형이 닮음인지 판단하고 닮음 조건을 쓰세요.
+                    <div class="solve-space"><span>∠C = </span><span class="ans-blank">조건: ________ 닮음</span></div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num">7</span> 직각삼각형에서 직각을 낀 두 변의 길이가 8 cm, 15 cm일 때 빗변의 길이를 구하세요.
+                    <div class="solve-space"><span>c² = </span><span class="ans-blank">답: ______ cm</span></div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num">8</span> 빗변이 13 cm, 한 직각변이 5 cm인 직각삼각형의 <strong>나머지 변의 길이</strong>와 <strong>넓이</strong>를 각각 구하세요.
+                    <div class="solve-space"><span>식:</span><span class="ans-blank">변: ____ cm / 넓이: ____ cm²</span></div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num">9</span> 가로가 12 cm, 세로가 9 cm인 직사각형의 대각선 길이를 구하세요.
+                    <div class="solve-space"><span>d² = </span><span class="ans-blank">답: ______ cm</span></div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num">10</span> 다음 중 <strong>직각삼각형이 되는 것</strong>을 모두 고르세요.<br>
+                    [보기] ㉠ (3, 4, 5) &nbsp; ㉡ (4, 5, 6) &nbsp; ㉢ (6, 8, 10) &nbsp; ㉣ (7, 8, 11)
+                    <div class="solve-space"><span>가장 긴 변² 비교:</span><span class="ans-blank">답: ____________</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== PART 2: 🔥 확률 집중 특훈 ==================== -->
+        <div class="part-banner prob page-break">
+            <span>PART 2. 🔥 Ⅵ. 확률 집중 특훈 (가장 많이 틀리는 5대 함정 완벽 정복!)</span>
+            <span class="sub">경우의 수 · 대표 뽑기 · 0 포함 자연수 · 여사건(1-p) · 복원/비복원</span>
+        </div>
+
+        <!-- 5대 함정 한눈에 비교표 -->
+        <table class="trap-table">
+            <thead>
+                <tr>
+                    <th style="width:20%;">헷갈리는 포인트</th>
+                    <th style="width:40%;">A 유형 (이렇게 푼다!)</th>
+                    <th style="width:40%;">B 유형 (함정 조심! ★)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>① 더하기 vs 곱하기</strong></td>
+                    <td><strong>"또는"</strong> (동시에 안 일어남) → <strong>더하기 (+)</strong><br>예: 2 이하 또는 5 이상 → 2 + 2 = 4</td>
+                    <td><strong>"동시에 · 연이어 · 그리고"</strong> → <strong>곱하기 (×)</strong><br>예: 셔츠 3벌 × 바지 4벌 = 12가지</td>
+                </tr>
+                <tr>
+                    <td><strong>② 대표 뽑기 ★</strong></td>
+                    <td><strong>자격 다름</strong> (회장·부회장 2명) → 순서 O<br>5명 중 뽑기: <code>5 × 4 = 20</code></td>
+                    <td><strong>자격 같음</strong> (청소 당번·대표 2명) → 순서 X<br>5명 중 뽑기: <code>(5 × 4) ÷ 2 = 10</code> ★</td>
+                </tr>
+                <tr>
+                    <td><strong>③ 0 포함 자연수 ★</strong></td>
+                    <td>1, 2, 3, 4로 두 자리 수: <code>4 × 3 = 12개</code></td>
+                    <td><strong>0</strong>, 1, 2, 3으로 두 자리 수: 십의 자리에 0 불가!<br>십의 자리 <strong>3가지</strong> × 일의 자리 <strong>3가지 = 9개</strong> ★</td>
+                </tr>
+                <tr>
+                    <td><strong>④ 여사건 (적어도) ★</strong></td>
+                    <td>직접 세면 3가지 다 구해야 해서 헷갈림!</td>
+                    <td><strong>"적어도 하나 ~" = 1 − (모두 반대인 확률)</strong><br>동전 2개 적어도 1개 앞면 = <code>1 − ¼ = ¾</code> ★</td>
+                </tr>
+                <tr>
+                    <td><strong>⑤ 공 다시 넣기 ★</strong></td>
+                    <td><strong>다시 넣음(복원)</strong>: 두 번째도 분모 그대로!<br>예: 5개 중 당첨 2개 연속 → <code>2/5 × 2/5 = 4/25</code></td>
+                    <td><strong>다시 안 넣음(비복원)</strong>: 분모·분자 둘 다 1 감소!<br>예: 5개 중 당첨 2개 연속 → <code>2/5 × 1/4 = 1/10</code> ★</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- 주사위 2개 합 6x6 격자표 + 복원/비복원 시각화 -->
+        <div class="prob-visual-row">
+            <div class="diagram-card" style="text-align:left;">
+                <h5 style="color:#9a3412; text-align:center;">🎲 주사위 2개(전체 36가지) 눈의 합 표</h5>
+                <table class="dice-grid">
+                    <tr><th>+</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+                    <tr><th>1</th><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td class="hi">7</td></tr>
+                    <tr><th>2</th><td>3</td><td>4</td><td>5</td><td>6</td><td class="hi">7</td><td>8</td></tr>
+                    <tr><th>3</th><td>4</td><td>5</td><td>6</td><td class="hi">7</td><td>8</td><td>9</td></tr>
+                    <tr><th>4</th><td>5</td><td>6</td><td class="hi">7</td><td>8</td><td>9</td><td>10</td></tr>
+                    <tr><th>5</th><td>6</td><td class="hi">7</td><td>8</td><td>9</td><td>10</td><td>11</td></tr>
+                    <tr><th>6</th><td class="hi">7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
+                </table>
+                <div class="diagram-note" style="margin-top:4px; text-align:center;">합 7은 대각선 <strong>6가지 (확률 6/36 = 1/6)</strong>!</div>
+            </div>
+
+            <div class="diagram-card">
+                <h5 style="color:#9a3412;">🎱 복원 vs 비복원 한눈에 보기 (당첨 2 / 꽝 3)</h5>
+                <svg viewBox="0 0 210 118" xmlns="http://www.w3.org/2000/svg">
+                    <!-- 복원 -->
+                    <rect x="4" y="6" width="202" height="48" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+                    <text x="12" y="21" font-size="10.5" font-weight="bold" fill="#1d4ed8">① 다시 넣을 때 (복원)</text>
+                    <circle cx="24" cy="37" r="7" fill="#ef4444"/><circle cx="42" cy="37" r="7" fill="#ef4444"/>
+                    <circle cx="60" cy="37" r="7" fill="#cbd5e1"/><circle cx="78" cy="37" r="7" fill="#cbd5e1"/><circle cx="96" cy="37" r="7" fill="#cbd5e1"/>
+                    <text x="112" y="40" font-size="11" font-weight="bold" fill="#1e3a8a">2/5 × 2/5 = 4/25</text>
+                    <!-- 비복원 -->
+                    <rect x="4" y="62" width="202" height="50" rx="7" fill="#fff7ed" stroke="#fdba74"/>
+                    <text x="12" y="77" font-size="10.5" font-weight="bold" fill="#c2410c">② 다시 안 넣을 때 (비복원 ★)</text>
+                    <circle cx="24" cy="95" r="7" fill="#ef4444" stroke="#9a3412" stroke-dasharray="2,2" fill-opacity="0.25"/>
+                    <circle cx="42" cy="95" r="7" fill="#ef4444"/>
+                    <circle cx="60" cy="95" r="7" fill="#cbd5e1"/><circle cx="78" cy="95" r="7" fill="#cbd5e1"/><circle cx="96" cy="95" r="7" fill="#cbd5e1"/>
+                    <text x="112" y="98" font-size="11" font-weight="bold" fill="#c2410c">2/5 × 1/4 = 1/10</text>
+                </svg>
+                <div class="diagram-note">두 번째 뽑을 때 남은 공 개수를 꼭 확인!</div>
+            </div>
+        </div>
+
+        <div class="step-title prob">Step 2. 경우의 수 &amp; 확률 직접 식 쓰기 드릴 (11~20)</div>
+        <div class="two-col">
+            <div class="q-list">
+                <div class="q-item">
+                    <span class="q-num prob">11</span> 주사위 1개를 던질 때 <strong>2의 배수 또는 5의 눈</strong>이 나오는 경우의 수는?
+                    <div class="solve-space"><span>식:</span><span class="ans-blank">답: ______ 가지</span></div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num prob">12</span> 4명(A, B, C, D)을 한 줄로 세우는 경우의 수를 구하세요.
+                    <div class="solve-space"><span>식:</span><span class="ans-blank">답: ______ 가지</span></div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num prob">13</span> 학생 6명 중에서 <strong>① 회장·부회장 각 1명</strong>을 뽑는 경우의 수와, <strong>② 자격이 같은 대표 2명</strong>을 뽑는 경우의 수를 비교해 구하세요. <span class="q-tag">킬러★</span>
+                    <div class="solve-space tall"><span>① / ② 식:</span><span class="ans-blank">① ____ / ② ____</span></div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num prob">14</span> 숫자 카드 <strong>0, 1, 2, 3, 4</strong> 중 서로 다른 2장을 뽑아 만들 수 있는 두 자리 자연수의 개수는? <span class="q-tag">0주의★</span>
+                    <div class="solve-space"><span>십의 자리 × 일의 자리:</span><span class="ans-blank">답: ______ 개</span></div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num prob">15</span> 빨간 공 4개, 파란 공 6개가 든 주머니에서 공 1개를 꺼낼 때, 파란 공이 나올 확률을 기약분수로 구하세요.
+                    <div class="solve-space"><span>식:</span><span class="ans-blank">답: ________</span></div>
+                </div>
+            </div>
+
+            <div class="q-list">
+                <div class="q-item">
+                    <span class="q-num prob">16</span> 동전 2개를 동시에 던질 때 <strong>적어도 한 개는 앞면</strong>이 나올 확률을 여사건(<code>1 - p</code>)으로 구하세요. <span class="q-tag">빈출★</span>
+                    <div class="solve-space"><span>1 − (둘 다 뒷면) =</span><span class="ans-blank">답: ________</span></div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num prob">17</span> 주사위 1개를 던질 때 <strong>1의 눈 또는 3의 배수</strong>가 나올 확률은?
+                    <div class="solve-space"><span>식:</span><span class="ans-blank">답: ________</span></div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num prob">18</span> 동전 1개와 주사위 1개를 동시에 던질 때, 동전은 뒷면이 나오고 주사위는 4 이하의 눈이 나올 확률은?
+                    <div class="solve-space"><span>식:</span><span class="ans-blank">답: ________</span></div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num prob">19</span> 자유투 성공률이 <code>3/4</code>인 선수가 2번 던져 <strong>2번 모두 성공</strong>할 확률과 <strong>적어도 1번 성공</strong>할 확률은?
+                    <div class="solve-space tall"><span>식:</span><span class="ans-blank">모두: ____ / 적어도1번: ____</span></div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num prob">20</span> 당첨 제비 3개 포함 총 7개의 제비에서 A, B가 순서대로 1개씩 뽑고 <strong>다시 넣지 않을 때</strong>, 둘 다 당첨될 확률은? <span class="q-tag">킬러★</span>
+                    <div class="solve-space"><span>식 (분모·분자 감소 주의!):</span><span class="ans-blank">답: ________</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== PART 3: 실전 모의고사 20문항 ==================== -->
+        <div class="part-banner mock page-break">
+            <span>PART 3. 수학 기말고사 실전 선택형 미니 모의고사 (20문항)</span>
+            <span class="sub">제한시간 20분 · 도형 10문항 + 확률 10문항</span>
+        </div>
+
+        <div class="two-col">
+            <div class="q-list">
+                <div class="q-item">
+                    <span class="q-num mock">01</span> 높이가 같은 두 삼각형의 밑변이 3 cm, 9 cm일 때 넓이의 비는?
+                    <div class="mc-grid"><span>① 1 : 2</span><span>② 1 : 3</span><span>③ 1 : 6</span><span>④ 1 : 9</span></div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num mock">02</span> 넓이가 48 cm²인 평행사변형의 두 대각선으로 나뉜 한 삼각형의 넓이는?
+                    <div class="mc-grid"><span>① 8 cm²</span><span>② 12 cm²</span><span>③ 16 cm²</span><span>④ 24 cm²</span></div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num mock">03</span> 삼각형의 한 중선 길이가 21 cm일 때, 꼭짓점에서 무게중심 G까지의 길이는?
+                    <div class="mc-grid"><span>① 7 cm</span><span>② 10.5 cm</span><span>③ 14 cm</span><span>④ 18 cm</span></div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num mock">04</span> 다음 중 삼각형의 닮음 조건이 <strong>아닌</strong> 것은?
+                    <div class="mc-grid"><span>① SSS 닮음</span><span>② SAS 닮음</span><span>③ AA 닮음</span><span>④ SSA 닮음</span></div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num mock">05</span> △ABC에서 DE ∥ BC이고 AD = 6, DB = 3, AE = 8일 때 EC의 길이는?
+                    <div class="mc-grid"><span>① 3</span><span>② 4</span><span>③ 5</span><span>④ 6</span></div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num mock">06</span> △ABC에서 두 변 AB, AC의 중점 M, N에 대해 MN = 7 cm일 때 BC의 길이는?
+                    <div class="mc-grid"><span>① 3.5 cm</span><span>② 7 cm</span><span>③ 14 cm</span><span>④ 21 cm</span></div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num mock">07</span> 닮음비가 3 : 4인 두 평면도형의 넓이의 비는?
+                    <div class="mc-grid"><span>① 3 : 4</span><span>② 6 : 8</span><span>③ 9 : 16</span><span>④ 27 : 64</span></div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num mock">08</span> 닮음비가 1 : 3인 두 입체도형에서 작은 도형의 부피가 5 cm³일 때 큰 도형의 부피는?
+                    <div class="mc-grid"><span>① 15 cm³</span><span>② 45 cm³</span><span>③ 90 cm³</span><span>④ 135 cm³</span></div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num mock">09</span> 빗변이 10 cm, 한 직각변이 6 cm인 직각삼각형의 나머지 한 변의 길이는?
+                    <div class="mc-grid"><span>① 4 cm</span><span>② 7 cm</span><span>③ 8 cm</span><span>④ 9 cm</span></div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num mock">10</span> 다음 중 직각삼각형이 <strong>아닌</strong> 것은?
+                    <div class="mc-grid single">
+                        <span>① 3 cm, 4 cm, 5 cm</span><span>② 5 cm, 12 cm, 13 cm</span>
+                        <span>③ 5 cm, 6 cm, 8 cm</span><span>④ 8 cm, 15 cm, 17 cm</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="q-list">
+                <div class="q-item">
+                    <span class="q-num mock">11</span> 상의 4벌과 하의 5벌 중 하나씩 골라 입는 경우의 수는?
+                    <div class="mc-grid"><span>① 9가지</span><span>② 16가지</span><span>③ 20가지</span><span>④ 25가지</span></div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num mock">12</span> 서로 다른 두 주사위를 동시에 던질 때 두 눈의 합이 7이 되는 경우의 수는?
+                    <div class="mc-grid"><span>① 4가지</span><span>② 5가지</span><span>③ 6가지</span><span>④ 7가지</span></div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num mock">13</span> 학생 5명 중 <strong>자격이 같은</strong> 청소 당번 2명을 뽑는 경우의 수는? <span class="q-tag">빈출★</span>
+                    <div class="mc-grid"><span>① 10가지</span><span>② 15가지</span><span>③ 20가지</span><span>④ 25가지</span></div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num mock">14</span> 숫자 카드 0, 1, 2, 3 중 2장을 뽑아 만들 수 있는 두 자리 자연수의 개수는?
+                    <div class="mc-grid"><span>① 6개</span><span>② 9개</span><span>③ 12개</span><span>④ 16개</span></div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num mock">15</span> 어떤 사건이 일어날 확률 p에 대한 설명으로 <strong>옳지 않은</strong> 것은?
+                    <div class="mc-grid single">
+                        <span>① 0 ≤ p ≤ 1이다.</span>
+                        <span>② 절대 안 일어나는 사건의 확률은 0이다.</span>
+                        <span>③ 반드시 일어나는 사건의 확률은 1이다.</span>
+                        <span>④ 확률은 음수(-)가 될 수도 있다.</span>
+                    </div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num mock">16</span> 내일 눈이 올 확률이 3/8일 때, 눈이 오지 않을 확률은?
+                    <div class="mc-grid"><span>① 3/8</span><span>② 1/2</span><span>③ 5/8</span><span>④ 7/8</span></div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num mock">17</span> 주사위 1개를 던질 때 2의 눈 또는 홀수의 눈이 나올 확률은?
+                    <div class="mc-grid"><span>① 1/2</span><span>② 2/3</span><span>③ 5/6</span><span>④ 1/3</span></div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num mock">18</span> 동전 1개와 주사위 1개를 던져 동전은 앞면, 주사위는 3의 배수가 나올 확률은?
+                    <div class="mc-grid"><span>① 1/6</span><span>② 1/4</span><span>③ 1/3</span><span>④ 1/2</span></div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num mock">19</span> 동전 3개를 동시에 던질 때 <strong>적어도 한 개는 앞면</strong>이 나올 확률은? <span class="q-tag">심화★</span>
+                    <div class="mc-grid"><span>① 1/8</span><span>② 3/8</span><span>③ 3/4</span><span>④ 7/8</span></div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num mock">20</span> 당첨 제비 2개 포함 5개 중 A, B가 차례로 뽑고 <strong>다시 넣지 않을 때</strong>, 둘 다 당첨될 확률은?
+                    <div class="mc-grid"><span>① 4/25</span><span>② 1/10</span><span>③ 2/5</span><span>④ 1/5</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 정답 및 단계별 풀이 해설지 ==================== -->
+        <section id="answer-section" class="answer-section page-break">
+            <div class="part-banner" style="background:#064e3b; margin-top:0;">
+                <span>✅ 수학 워크북 정답 및 단계별 풀이 해설지</span>
+                <span class="sub">틀린 유형은 풀이 과정을 따라 써 보고 오늘 공부 앱에서 다시 풀어보세요!</span>
+            </div>
+
+            <div class="ans-card">
+                <h5>PART 1. 도형의 닮음과 피타고라스 정리 (1~10) 풀이</h5>
+                <div class="two-col" style="margin-bottom:0;">
+                    <div>
+                        <div class="ans-line"><span class="ans-key">1. 35 cm²</span> — 넓이비 4:10 = 2:5 → 2:5 = 14:x → x = 14×5÷2 = 35.</div>
+                        <div class="ans-line"><span class="ans-key">2. 9 cm² / 12 cm</span> — 6등분: 54÷6 = 9 / 꼭짓점→G = 18×(2/3) = 12.</div>
+                        <div class="ans-line"><span class="ans-key">3. 6 cm</span> — AB = 4+6 = 10, 4:10 = DE:15 → DE = 60÷10 = 6.</div>
+                        <div class="ans-line"><span class="ans-key">4. 45 cm² / 54 cm³</span> — 겉넓이비 4:9 → 20×9÷4=45 / 부피비 8:27 → 16×27÷8=54.</div>
+                        <div class="ans-line"><span class="ans-key">5. 28 cm</span> — 각 변이 2배이므로 둘레도 2배: 14×2 = 28.</div>
+                    </div>
+                    <div>
+                        <div class="ans-line"><span class="ans-key">6. AA 닮음</span> — ∠C = 180°−(45°+75°) = 60° = ∠F, ∠A = ∠D = 45°.</div>
+                        <div class="ans-line"><span class="ans-key">7. 17 cm</span> — c² = 8²+15² = 64+225 = 289 = 17².</div>
+                        <div class="ans-line"><span class="ans-key">8. 12 cm / 30 cm²</span> — x² = 13²−5² = 144 → x=12 / 넓이 = 12×5÷2 = 30.</div>
+                        <div class="ans-line"><span class="ans-key">9. 15 cm</span> — d² = 12²+9² = 144+81 = 225 = 15².</div>
+                        <div class="ans-line"><span class="ans-key">10. ㉠, ㉢</span> — 3²+4²=5², 6²+8²=10² (㉡ 41≠36, ㉣ 113≠121).</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ans-card">
+                <h5 style="color:#9a3412;">PART 2. 🔥 확률 집중 특훈 (11~20) 풀이</h5>
+                <div class="two-col" style="margin-bottom:0;">
+                    <div>
+                        <div class="ans-line"><span class="ans-key prob">11. 4가지</span> — 2의 배수(2,4,6: 3가지) + 5의 눈(1가지) = 4.</div>
+                        <div class="ans-line"><span class="ans-key prob">12. 24가지</span> — 4 × 3 × 2 × 1 = 24.</div>
+                        <div class="ans-line"><span class="ans-key prob">13. ① 30 / ② 15</span> — ① 6×5=30 / ② 자격 같으므로 (6×5)÷2 = 15.</div>
+                        <div class="ans-line"><span class="ans-key prob">14. 16개</span> — 십의 자리(1~4: 4가지) × 일의 자리(남은 4장: 4가지) = 16.</div>
+                        <div class="ans-line"><span class="ans-key prob">15. 3/5</span> — 전체 10개 중 파란 공 6개 → 6/10 = 3/5.</div>
+                    </div>
+                    <div>
+                        <div class="ans-line"><span class="ans-key prob">16. 3/4</span> — 1 − (1/2 × 1/2) = 1 − 1/4 = 3/4.</div>
+                        <div class="ans-line"><span class="ans-key prob">17. 1/2</span> — 1의 눈(1/6) + 3의 배수 3,6(2/6) = 3/6 = 1/2.</div>
+                        <div class="ans-line"><span class="ans-key prob">18. 1/3</span> — 뒷면(1/2) × 4 이하 1,2,3,4(4/6=2/3) = 2/6 = 1/3.</div>
+                        <div class="ans-line"><span class="ans-key prob">19. 9/16 / 15/16</span> — 모두: 3/4×3/4=9/16 / 적어도 1번: 1−(1/4×1/4)=15/16.</div>
+                        <div class="ans-line"><span class="ans-key prob">20. 1/7</span> — 비복원! 3/7 × 2/6 = 6/42 = 1/7.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ans-card">
+                <h5 style="color:#312e81;">PART 3. 실전 모의고사 (01~20) 정답 및 해설</h5>
+                <div class="two-col" style="margin-bottom:0;">
+                    <div>
+                        <div class="ans-line"><span class="ans-key">01. ②</span> 밑변비 3:9 = 1:3.</div>
+                        <div class="ans-line"><span class="ans-key">02. ②</span> 평행사변형 두 대각선 4등분: 48÷4 = 12.</div>
+                        <div class="ans-line"><span class="ans-key">03. ③</span> 꼭짓점→G = 21×(2/3) = 14.</div>
+                        <div class="ans-line"><span class="ans-key">04. ④</span> 닮음 조건은 SSS, SAS, AA 3가지뿐.</div>
+                        <div class="ans-line"><span class="ans-key">05. ②</span> 6:3 = 8:EC → 2:1 = 8:EC → EC = 4.</div>
+                        <div class="ans-line"><span class="ans-key">06. ③</span> 중점연결정리: BC = 2×MN = 14.</div>
+                        <div class="ans-line"><span class="ans-key">07. ③</span> 넓이비 = 닮음비² = 3²:4² = 9:16.</div>
+                        <div class="ans-line"><span class="ans-key">08. ④</span> 부피비 = 1³:3³ = 1:27 → 5×27 = 135.</div>
+                        <div class="ans-line"><span class="ans-key">09. ③</span> x² = 10²−6² = 64 → x = 8.</div>
+                        <div class="ans-line"><span class="ans-key">10. ③</span> 5²+6² = 61 ≠ 8²(64).</div>
+                    </div>
+                    <div>
+                        <div class="ans-line"><span class="ans-key prob">11. ③</span> 곱의 법칙: 4×5 = 20.</div>
+                        <div class="ans-line"><span class="ans-key prob">12. ③</span> (1,6),(2,5),(3,4),(4,3),(5,2),(6,1) 총 6가지.</div>
+                        <div class="ans-line"><span class="ans-key prob">13. ①</span> 자격 같은 대표 2명: (5×4)÷2 = 10.</div>
+                        <div class="ans-line"><span class="ans-key prob">14. ②</span> 십의 자리 3가지(1,2,3) × 일의 자리 3가지 = 9.</div>
+                        <div class="ans-line"><span class="ans-key prob">15. ④</span> 확률은 항상 0 이상 1 이하(음수 불가).</div>
+                        <div class="ans-line"><span class="ans-key prob">16. ③</span> 여사건: 1 − 3/8 = 5/8.</div>
+                        <div class="ans-line"><span class="ans-key prob">17. ②</span> 2의 눈(1/6) + 홀수 1,3,5(3/6) = 4/6 = 2/3.</div>
+                        <div class="ans-line"><span class="ans-key prob">18. ①</span> 앞면(1/2) × 3의 배수 3,6(2/6=1/3) = 1/6.</div>
+                        <div class="ans-line"><span class="ans-key prob">19. ④</span> 1 − (셋 다 뒷면: 1/2×1/2×1/2 = 1/8) = 7/8.</div>
+                        <div class="ans-line"><span class="ans-key prob">20. ②</span> 비복원: 2/5 × 1/4 = 2/20 = 1/10.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function toggleAnswers() {
+            const sec = document.getElementById('answer-section');
+            const btn = document.getElementById('btn-toggle-ans');
+            const isHidden = sec.classList.toggle('hidden-answers');
+            btn.textContent = isHidden ? '👁️ 정답지 보이기' : '👁️ 정답지 숨기기';
+        }
+    </script>
+</body>
+</html>

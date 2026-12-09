@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>국어 기말고사 대비 워크북 (중2 2학기 · 해냄에듀)</title>
+<style>
+  @page { size: A4; margin: 14mm 14mm 16mm 14mm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 20px; background: #f1f5f9; color: #1e293b;
+    font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    font-size: 13.5px; line-height: 1.6;
+  }
+  .toolbar {
+    max-width: 820px; margin: 0 auto 14px; display: flex; gap: 8px; flex-wrap: wrap;
+    justify-content: space-between; align-items: center;
+    background: #1e1b4b; color: #fff; padding: 12px 16px; border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(30,27,75,.18);
+  }
+  .toolbar-title { font-weight: bold; font-size: 14.5px; }
+  .toolbar-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    border: none; border-radius: 10px; padding: 8px 14px; font-size: 13px; font-weight: bold;
+    cursor: pointer; font-family: inherit;
+  }
+  .btn-primary { background: #7c3aed; color: #fff; }
+  .btn-secondary { background: #10b981; color: #fff; }
+  .btn-outline { background: #fff; color: #334155; }
+  .sheet {
+    max-width: 820px; margin: 0 auto 24px; background: #fff; padding: 28px 32px;
+    border-radius: 16px; box-shadow: 0 8px 28px rgba(15,23,42,.08);
+  }
+  .doc-header {
+    border-bottom: 3px solid #5b21b6; padding-bottom: 12px; margin-bottom: 16px;
+  }
+  .doc-badge {
+    display: inline-block; background: #ede9fe; color: #5b21b6; font-weight: bold;
+    font-size: 11.5px; padding: 3px 10px; border-radius: 999px; margin-bottom: 6px;
+  }
+  h1 { margin: 0 0 6px; font-size: 24px; color: #1e1b4b; letter-spacing: -0.3px; }
+  .doc-meta { font-size: 12.5px; color: #475569; margin-bottom: 8px; }
+  .name-row {
+    display: flex; justify-content: space-between; gap: 16px; font-size: 13px;
+    padding-top: 8px; border-top: 1px dashed #cbd5e1; color: #334155;
+  }
+  .guide-box {
+    background: #f5f3ff; border: 1.5px solid #c4b5fd; border-radius: 12px;
+    padding: 11px 14px; margin-bottom: 18px; font-size: 12.5px;
+  }
+  .guide-box strong { color: #5b21b6; }
+  .unit-header {
+    background: linear-gradient(90deg, #5b21b6, #7c3aed); color: #fff;
+    padding: 9px 14px; border-radius: 10px; margin: 22px 0 12px;
+    font-size: 15.5px; font-weight: bold; page-break-after: avoid;
+  }
+  .unit-sub { font-size: 12px; font-weight: normal; opacity: .92; margin-left: 8px; }
+  h3 {
+    margin: 14px 0 8px; font-size: 14px; color: #4c1d95;
+    border-left: 4px solid #7c3aed; padding-left: 8px; page-break-after: avoid;
+  }
+  table {
+    width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 12.5px;
+    page-break-inside: avoid;
+  }
+  th, td { border: 1px solid #cbd5e1; padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #ede9fe; color: #3b0764; font-weight: bold; }
+  .tip-box {
+    background: #fffbeb; border: 1px solid #fcd34d; border-radius: 10px;
+    padding: 9px 12px; margin: 8px 0 12px; font-size: 12.5px; color: #78350f;
+  }
+  .blank-list {
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+    padding: 10px 14px; margin: 8px 0 14px; font-size: 13px;
+  }
+  .blank-item { margin: 5px 0; }
+  .blank-line {
+    display: inline-block; min-width: 95px; border-bottom: 1.5px solid #475569;
+    margin: 0 3px; text-align: center;
+  }
+  .q-block {
+    margin: 10px 0 12px; padding: 10px 12px; border: 1px solid #e2e8f0;
+    border-radius: 10px; background: #fff; page-break-inside: avoid;
+  }
+  .q-title { font-weight: bold; color: #0f172a; margin-bottom: 6px; }
+  .q-star { color: #dc2626; font-size: 11.5px; margin-left: 4px; }
+  .q-quote {
+    background: #f8fafc; border-left: 3px solid #94a3b8; padding: 6px 10px;
+    margin: 5px 0 7px; font-size: 12.5px; color: #334155;
+  }
+  .q-opts { display: grid; grid-template-columns: 1fr; gap: 3px; padding-left: 4px; font-size: 13px; }
+  .q-opts.two-col { grid-template-columns: 1fr 1fr; gap: 4px 12px; }
+  .check-box {
+    background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 12px 14px; margin-top: 16px; page-break-inside: avoid;
+  }
+  .check-box h3 { border-left-color: #16a34a; color: #166534; margin-top: 0; }
+  .ans-section { page-break-before: always; }
+  .ans-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px;
+  }
+  .ans-card {
+    border: 1px solid #e2e8f0; border-radius: 9px; padding: 8px 10px;
+    font-size: 12px; background: #fafafa; page-break-inside: avoid;
+  }
+  .ans-card strong { color: #5b21b6; }
+  body.hide-answers .ans-section { display: none; }
+  @media print {
+    body { background: #fff; padding: 0; font-size: 12.5px; }
+    .toolbar { display: none !important; }
+    .sheet { box-shadow: none; padding: 0; margin: 0; max-width: 100%; border-radius: 0; }
+    .unit-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    th, .guide-box, .tip-box, .check-box, .doc-badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-title">📖 국어 기말고사 대비 워크북 (해냄에듀 2-2 · 핵심 42문항 확장판)</div>
+  <div class="toolbar-btns">
+    <button class="btn btn-primary" onclick="printWorkbookOnly()">🖨️ 문제지만 인쇄</button>
+    <button class="btn btn-secondary" onclick="printAll()">🖨️ 정답지까지 전체 인쇄</button>
+    <button class="btn btn-outline" onclick="toggleAnswers()" id="toggle-ans-btn">👁️ 정답지 숨기기</button>
+  </div>
+</div>
+
+<!-- ==================== 문제지 영역 ==================== -->
+<div class="sheet">
+  <div class="doc-header">
+    <div class="doc-badge">중2 2학기 기말고사 대비 · 12/14(월) 1교시 (09:00~09:45) · 선택형 100%</div>
+    <h1>📖 국어 기말고사 대비 워크북 (42문항 완성판)</h1>
+    <div class="doc-meta">
+      <strong>교과서:</strong> 해냄에듀(강양희) 중학교 국어 2-2 &nbsp;|&nbsp;
+      <strong>범위:</strong> 국어B 2.(2)·3.(1) / 국어A 4.(1)·4.(2) (+ 학교 학습지)
+    </div>
+    <div class="name-row">
+      <span>이름: __________________________</span>
+      <span>공부 날짜: 2026년 ____월 ____일</span>
+      <span>점수: _____ / 42</span>
+    </div>
+  </div>
+
+  <div class="guide-box">
+    <strong>✨ 아람이 공부 순서</strong><br>
+    ① 단원별 <strong>핵심 개념표</strong>를 소리 내어 읽으며 굵은 글씨와 <strong>★ 함정 포인트</strong>를 익힌다.<br>
+    ② <strong>핵심어 빈칸 채우기(19문항)</strong>로 머릿속 개념을 확인한다.<br>
+    ③ <strong>실전 선택형 42문제</strong>를 끝까지 꼼꼼히 읽고 푼 뒤, 정답지로 채점하고 틀린 문제 번호를 오답 기록표에 적는다.<br>
+    ※ 학교에서 나눠 준 <strong>범위 내 학습지</strong>의 지문·필기도 시험 전 꼭 함께 확인하자!
+  </div>
+
+  <!-- ================= 1단원 ================= -->
+  <div class="unit-header">1단원 [국어B] 2.(2) 국어의 문자 체계 <span class="unit-sub">한글의 창제 정신 · 제자 원리 · 운용 원리 · 우수성</span></div>
+
+  <h3>① 한눈에 보는 핵심 개념 정리</h3>
+  <table>
+    <tr><th style="width:22%;">구분</th><th>핵심 내용 (시험 단골 포인트 ★)</th></tr>
+    <tr>
+      <td><strong>훈민정음 창제 정신</strong></td>
+      <td>
+        • <strong>자주 정신</strong>: 우리말이 중국과 달라 우리말에 맞는 고유한 문자가 필요함 ("나랏말싸미 듕귁에 달아...")<br>
+        • <strong>애민(민본) 정신</strong>: 어리석은 백성이 하고 싶은 말을 글로 펴지 못하는 것을 안타깝게 여김<br>
+        • <strong>실용 정신</strong>: 누구나 쉽게 배워 날마다 편안하게 쓸 수 있도록 만듦 ("사람마다 쉽게 익혀 날로 쓰기에...")
+      </td>
+    </tr>
+    <tr>
+      <td><strong>자음(초성) 제자 원리</strong></td>
+      <td>
+        • <strong>상형의 원리 (기본자 5자)</strong>: 발음 기관의 모양을 본뜸 ★<br>
+          &nbsp;&nbsp;<code>ㄱ</code>(혀뿌리가 목구멍을 막는 모양) · <code>ㄴ</code>(혀끝이 윗잇몸에 닿는 모양) · <code>ㅁ</code>(입 모양) · <code>ㅅ</code>(이 모양) · <code>ㅇ</code>(목구멍 모양)<br>
+        • <strong>가획의 원리 (9자)</strong>: 소리가 세짐에 따라 기본자에 획을 더함<br>
+          &nbsp;&nbsp;<code>ㄱ→ㅋ</code> / <code>ㄴ→ㄷ→ㅌ</code> / <code>ㅁ→ㅂ→ㅍ</code> / <code>ㅅ→ㅈ→ㅊ</code> / <code>ㅇ→ㆆ→ㅎ</code><br>
+        • <strong>이체자 (3자) ★</strong>: 발음 기관은 같으나 소리 성질이 달라 가획 원리를 따르지 않고 모양을 달리함 → <code>ㆁ(옛이응), ㄹ, ㅿ(반치음)</code>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>모음(중성) 제자 원리</strong></td>
+      <td>
+        • <strong>상형의 원리 (기본자 3자 · 천지인 삼재)</strong>: <code>ㆍ</code>(하늘·둥근 모양), <code>ㅡ</code>(땅·평평한 모양), <code>ㅣ</code>(사람·서 있는 모양)<br>
+        • <strong>합성의 원리</strong>: 기본자를 한 번 합한 <strong>초출자(4자)</strong> <code>ㅗ, ㅏ, ㅜ, ㅓ</code> + <code>ㆍ</code>를 한 번 더 합한 <strong>재출자(4자)</strong> <code>ㅛ, ㅑ, ㅠ, ㅕ</code>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>운용 원리 &amp; 사라진 글자</strong></td>
+      <td>
+        • <strong>종성부용초성 ★</strong>: 받침 글자를 따로 만들지 않고 초성 글자를 다시 씀 → <strong>경제성·실용성</strong><br>
+        • <strong>병서 ★</strong>(가로로 나란히 쓰기: <code>ㄲ, ㄸ, ㅃ, ㅆ, ㅉ</code> — 가획이 아님!) / <strong>연서</strong>(세로로 이어 쓰기: <code>ㅸ</code>)<br>
+        • <strong>사라진 옛글자 4자 ★</strong>: 창제 당시 28자(자음 17 + 모음 11) 중 <strong><code>ㆍ(아래아), ㅿ(반치음), ㆆ(여린히읗), ㆁ(옛이응)</code></strong>가 사라져 현대 한글은 <strong>24자(자음 14 + 모음 10)</strong>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>한글의 우수성</strong></td>
+      <td>
+        • 자음과 모음의 소리를 나누어 적는 <strong>음소문자(표음문자)</strong> (뜻을 그리는 표의문자 아님!)<br>
+        • 창제자·창제 시기·원리가 《훈민정음 해례본》에 기록됨 / 적은 자모로 수많은 소리를 과학적·체계적으로 표기
+      </td>
+    </tr>
+  </table>
+
+  <h3>② 핵심어 빈칸 채우기</h3>
+  <div class="blank-list">
+    <div class="blank-item">1. 세종대왕의 훈민정음 3대 창제 정신은 <span class="blank-line"></span> 정신, <span class="blank-line"></span> 정신, <span class="blank-line"></span> 정신이다.</div>
+    <div class="blank-item">2. 자음 기본자 5자(ㄱ, ㄴ, ㅁ, ㅅ, ㅇ)는 <span class="blank-line"></span>의 모양을 본뜬 <span class="blank-line"></span>의 원리로 만들었다.</div>
+    <div class="blank-item">3. 기본자에 획을 더해 소리가 세짐을 나타내는 원리는 <span class="blank-line"></span>의 원리이며, 예외인 이체자 3자는 <span class="blank-line"></span>이다.</div>
+    <div class="blank-item">4. 모음 기본자 3자(ㆍ, ㅡ, ㅣ)는 차례대로 <span class="blank-line"></span>, <span class="blank-line"></span>, <span class="blank-line"></span>의 모양을 본떴다.</div>
+    <div class="blank-item">5. 훈민정음 창제 당시 28자 중 오늘날 사라진 옛글자 4자는 <span class="blank-line"></span>이다.</div>
+    <div class="blank-item">6. 받침 글자를 따로 만들지 않고 초성을 다시 쓰는 규정은 <span class="blank-line"></span>이며, ㄲ·ㄸ·ㅃ을 가로로 나란히 쓰는 원리는 <span class="blank-line"></span>이다.</div>
+  </div>
+
+  <h3>③ 실전 선택형 확인 문제 (1~13번)</h3>
+
+  <div class="q-block">
+    <div class="q-title">1. 세종대왕이 훈민정음을 창제한 세 가지 핵심 정신(애민·자주·실용) 중 백성이 뜻을 쉽게 펼치지 못하는 것을 안타깝게 여긴 정신은?</div>
+    <div class="q-opts two-col">
+      <div>① 자주 정신</div><div>② 보수 정신</div><div>③ 애민(민본) 정신</div><div>④ 사대 정신</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-title">2. 다음 구절에 가장 잘 드러난 훈민정음 창제 정신은?</div>
+    <div class="q-quote">"나랏말싸미 듕귁에 달아 문자와로 서르 사맛디 아니할쎄"</div>
+    <div class="q-opts two-col">
+      <div>① 자주 정신</div><div>② 창조 경제 정신</div><div>③ 전통 계승 정신</div><div>④ 겸손 정신</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-title">3. 한글 자음의 기본자 5자(ㄱ, ㄴ, ㅁ, ㅅ, ㅇ)는 무엇의 모양을 본떠서 만들었는가?</div>
+    <div class="q-opts two-col">
+      <div>① 하늘과 땅과 사람의 모양</div><div>② 자연의 산과 강의 모양</div><div>③ 한자의 부수 모양</div><div>④ 발음 기관의 모양</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-title">4. 한글 자음 기본자와 본뜬 발음 기관의 연결이 옳지 않은 것은?</div>
+    <div class="q-opts">
+      <div>① ㄱ - 혀뿌리가 목구멍을 막는 모양</div>
+      <div>② ㄴ - 혀끝이 윗잇몸에 닿는 모양</div>
+      <div>③ ㅁ - 입 모양</div>
+      <div>④ ㅅ - 목구멍 모양</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-title">5. 기본자에 획을 더해 소리가 더 세짐을 나타내는 한글 자음 제자 원리는?</div>
+    <div class="q-opts two-col">
+      <div>① 상형의 원리</div><div>② 가획의 원리</div><div>③ 합성의 원리</div><div>④ 병서의 원리</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-title">6. 다음 중 자음 기본자에서 가획의 원리가 아니라 모양을 달리하여 만든 이체자끼리 묶인 것은?</div>
+    <div class="q-opts two-col">
+      <div>① ㄱ, ㄴ, ㅁ</div><div>② ㅋ, ㅌ, ㅍ</div><div>③ ㆁ(옛이응), ㄹ, ㅿ(반치음)</div><div>④ ㄷ, ㅂ, ㅈ</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-title">7. 자음 기본자에서 가획의 원리로 만들어진 글자끼리만 바르게 묶인 것은? <span class="q-star">★함정 주의</span></div>
+    <div class="q-opts two-col">
+      <div>① ㄱ → ㅋ · ㆁ</div><div>② ㄴ → ㄷ → ㅌ · ㄹ</div><div>③ ㅁ → ㅂ → ㅍ</div><div>④ ㅅ → ㅈ → ㅊ · ㅿ</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-title">8. 된소리 자음 'ㄲ, ㄸ, ㅃ, ㅆ, ㅉ'을 만든 한글 자음 운용 원리로 알맞은 것은? <span class="q-star">★단골</span></div>
+    <div class="q-opts two-col">
+      <div>① 상형의 원리</div><div>② 가획의 원리</div><div>③ 병서(나란히 쓰기)의 원리</div><div>④ 연서(이어 쓰기)의 원리</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-title">9. 훈민정음에서 받침(종성) 글자를 따로 만들지 않고 초성 글자를 다시 쓰도록 한 규정(종성부용초성)을 통해 알 수 있는 한글의 가장 큰 특징은? <span class="q-star">★단골</span></div>
+    <div class="q-opts">
+      <div>① 글자 수를 최대한 늘려 복잡하게 만들려 했다.</div>
+      <div>② 배우기 쉽고 쓰기 편한 경제성과 실용성이 뛰어나다.</div>
+      <div>③ 받침 소리를 표기하지 않으려 했다.</div>
+      <div>④ 한자의 모양을 그대로 가져다 썼다.</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-title">10. 한글 모음의 기본자 3자(ㆍ, ㅡ, ㅣ)가 본뜬 세 가지 요소(삼재)를 순서대로 바르게 짝지은 것은?</div>
+    <div class="q-opts two-col">
+      <div>① 하늘(ㆍ) · 땅(ㅡ) · 사람(ㅣ)</div><div>② 해(ㆍ) · 달(ㅡ) · 별(ㅣ)</div><div>③ 산(ㆍ) · 강(ㅡ) · 바다(ㅣ)</div><div>④ 입(ㆍ) · 혀(ㅡ) · 목구멍(ㅣ)</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-title">11. 모음 기본자(ㆍ, ㅡ, ㅣ)를 한 번 합해 만든 초출자(ㅗ, ㅏ, ㅜ, ㅓ)에 'ㆍ'를 한 번 더 합해 만든 재출자끼리 묶인 것은?</div>
+    <div class="q-opts two-col">
+      <div>① ㅗ, ㅏ, ㅜ, ㅓ</div><div>② ㅛ, ㅑ, ㅠ, ㅕ</div><div>③ ㆍ, ㅡ, ㅣ</div><div>④ ㅐ, ㅔ, ㅚ, ㅟ</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-title">12. 훈민정음 창제 당시 28자 가운데 오늘날 현대 국어에서 쓰이지 않게 된 옛글자 4자는?</div>
+    <div class="q-opts two-col">
+      <div>① ㄱ, ㄴ, ㅁ, ㅅ</div><div>② ㆍ(아래아), ㅿ(반치음), ㆆ(여린히읗), ㆁ(옛이응)</div><div>③ ㅋ, ㅌ, ㅍ, ㅊ</div><div>④ ㅛ, ㅑ, ㅠ, ㅕ</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-title">13. 한글의 문자적 특성과 우수성에 대한 설명으로 옳지 않은 것은?</div>
+    <div class="q-opts">
+      <div>① 자음과 모음의 소리를 나누어 적는 음소문자(표음문자)이다.</div>
+      <div>② 창제자·창제 시기·창제 원리가 《훈민정음 해례본》에 명확히 기록되어 있다.</div>
+      <div>③ 적은 수의 자모 조합으로 매우 다양한 소리를 과학적으로 표기할 수 있다.</div>
+      <div>④ 뜻을 그림으로 직접 나타내는 표의문자이므로 글자 수가 수만 자에 이른다.</div>
+    </div>
+  </div>
+
+  <!-- ================= 2단원 ================= -->
+  <div class="unit-header">2단원 [국어B] 3.(1) 복합양식 자료 읽기 <span class="unit-sub">인터넷 뉴스 · 광고·홍보물 비판적 읽기</span></div>
+
+  <h3>① 한눈에 보는 핵심 개념 정리</h3>
+  <table>
+    <tr><th style="width:22%;">구분</th><th>핵심 내용</th></tr>
+    <tr>
+      <td><strong>복합양식 자료란?</strong></td>
+      <td>문자(글)뿐만 아니라 <strong>사진·그림·그래프·동영상·소리·색채·하이퍼링크</strong> 등 두 가지 이상의 기호 양식이 결합하여 의미를 전달하는 자료 (예: 인터넷 뉴스 기사, 광고·홍보물, 카드 뉴스, 영상 콘텐츠)</td>
+    </tr>
+    <tr>
+      <td><strong>양식 간 상호작용</strong></td>
+      <td>시각·청각 양식이 문자 정보를 보완·강조하여 독자가 핵심 내용을 <strong>직관적이고 생생하게 이해</strong>하도록 돕고, 주목도와 설득력을 높임 (강렬한 색채·자막·배경음악은 특정 감정·인상을 유도!)</td>
+    </tr>
+    <tr>
+      <td><strong>인터넷 뉴스 특성</strong></td>
+      <td><strong>하이퍼링크</strong>(독자가 관심 정보로 능동적·비선형적 이동) · 댓글(<strong>쌍방향성/상호작용성</strong>) · 즉시성이 높음 → 자극적 제목, 사진과 본문의 불일치, 언론사 편향성 주의! (댓글·조회수 ≠ 사실)</td>
+    </tr>
+    <tr>
+      <td><strong>광고·홍보물 비판적 읽기 ★</strong></td>
+      <td>
+        • 화려한 화면·배경음악·유명인 추천에 휩쓸리지 않고 <strong>제작 의도와 근거</strong>를 따져 봄<br>
+        • <strong>그래프 왜곡 함정 ★</strong>: 세로축 시작 눈금을 0이 아닌 중간 숫자부터 잘라 그려 차이를 과장하는 수법 주의!<br>
+        • 작은 글씨의 숨겨진 조건, 통계의 출처와 조사 연도를 반드시 점검
+      </td>
+    </tr>
+  </table>
+
+  <h3>② 핵심어 빈칸 채우기</h3>
+  <div class="blank-list">
+    <div class="blank-item">7. 문자 외에 이미지·영상·소리·그래프 등 여러 양식이 결합되어 의미를 전달하는 자료를 <span class="blank-line"></span> 자료라고 한다.</div>
+    <div class="blank-item">8. 인터넷 뉴스에서 관련 기사나 용어 설명으로 바로 이동하게 연결해 둔 기능을 <span class="blank-line"></span>라고 하며, 독자가 능동적·비선형적으로 읽게 돕는다.</div>
+    <div class="blank-item">9. 그래프에서 수치 차이를 실제보다 훨씬 커 보이게 착각하도록 만드는 대표적인 왜곡 수법은 세로축을 <span class="blank-line"></span>이 아닌 중간 숫자부터 잘라 그리는 것이다.</div>
+    <div class="blank-item">10. 광고·홍보물을 읽을 때는 시각·청각 효과 뒤에 숨은 <span class="blank-line"></span> 의도와 작은 글씨 조건, 근거의 신뢰성을 비판적으로 살펴야 한다.</div>
+  </div>
+
+  <h3>③ 실전 선택형 확인 문제 (14~21번)</h3>
+
+  <div class="q-block">
+    <div class="q-title">14. 복합양식 자료에 대한 설명으로 가장 알맞은 것은?</div>
+    <div class="q-opts">
+      <div>① 오직 문자(글)만으로 이루어진 인쇄물</div>
+      <div>② 소리만 녹음되어 있고 글과 그림이 없는 자료</div>
+      <div>③ 글뿐만 아니라 이미지·영상·소리·그래프 등 여러 양식이 결합되어 의미를 전달하는 자료</div>
+      <div>④ 옛날 문헌에만 사용되는 특수한 글쓰기 형식</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-title">15. 다음 중 현대 생활에서 접하는 대표적인 복합양식 자료로 보기 가장 적절한 것은?</div>
+    <div class="q-opts">
+      <div>① 사진·동영상·인포그래픽·하이퍼링크가 함께 실린 인터넷 뉴스 기사</div>
+      <div>② 글자만 빽빽하게 적힌 종이 사전의 본문 한 줄</div>
+      <div>③ 음성만 나오는 무음성 메모 텍스트 파일</div>
+      <div>④ 숫자만 나열된 메모장 목록</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-title">16. 인터넷 뉴스나 광고에서 글과 함께 사진·그래프를 제시할 때 얻을 수 있는 효과로 가장 알맞은 것은?</div>
+    <div class="q-opts">
+      <div>① 독자의 이해를 어렵게 만들어 내용을 숨긴다.</div>
+      <div>② 글의 내용을 아예 읽지 않아도 되도록 본문을 없앤다.</div>
+      <div>③ 자료의 출처를 확인하지 못하게 만든다.</div>
+      <div>④ 핵심 정보를 직관적으로 보여 주어 이해를 돕고 설득력이나 주목도를 높인다.</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-title">17. 복합양식 광고나 뉴스에서 강렬한 색채, 빠른 화면 전환, 큰 자막 같은 연출을 사용하는 까닭으로 가장 알맞은 것은?</div>
+    <div class="q-opts">
+      <div>① 독자의 시선을 끌고 특정 감정이나 인상을 효과적으로 유도하기 위해</div>
+      <div>② 전달하려는 핵심 메시지를 숨기기 위해</div>
+      <div>③ 글의 분량을 무조건 늘리기 위해</div>
+      <div>④ 독자가 내용을 전혀 이해하지 못하게 하려고</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-title">18. 인터넷 뉴스에서 관련 기사나 용어 설명으로 바로 이동할 수 있게 연결해 두는 기능과 그로 인한 읽기 특성은? <span class="q-star">★핵심</span></div>
+    <div class="q-opts">
+      <div>① 하이퍼링크 · 독자가 원하는 정보를 선택해 능동적·비선형적으로 읽을 수 있다.</div>
+      <div>② 인쇄 각주 · 반드시 첫 줄부터 끝 줄까지 한 방향으로만 읽어야 한다.</div>
+      <div>③ 종이 목차 · 독자가 의견을 남길 수 없는 일방향 소통만 가능하다.</div>
+      <div>④ 배경음악 · 문자 정보를 모두 삭제하는 기능이다.</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-title">19. 복합양식 광고나 홍보물을 비판적으로 읽는 방법으로 적절하지 않은 것은?</div>
+    <div class="q-opts">
+      <div>① 강렬한 이미지나 배경음악 뒤에 과장·왜곡된 정보는 없는지 따져 본다.</div>
+      <div>② 제시된 통계나 그래프의 기준과 출처가 공정한지 확인한다.</div>
+      <div>③ 화려한 화면과 유명인의 추천이 있으면 근거를 확인하지 않고 무조건 믿는다.</div>
+      <div>④ 광고의 제작 의도와 숨겨진 조건(작은 글씨 안내 등)을 함께 살펴본다.</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-title">20. 인터넷 뉴스 기사를 읽을 때 독자가 점검해야 할 사항으로 가장 거리가 먼 것은?</div>
+    <div class="q-opts">
+      <div>① 제목이 자극적으로 과장되어 본문 내용과 어긋나지 않는지 확인한다.</div>
+      <div>② 기사에 쓰인 사진이나 자료가 실제 사건과 관련이 있는지 확인한다.</div>
+      <div>③ 글쓴이나 언론사의 관점이 한쪽으로 치우치지 않았는지 살펴본다.</div>
+      <div>④ 댓글 수가 많기만 하면 기사 내용은 무조건 사실이라고 단정한다.</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-title">21. 그래프를 활용한 홍보물에서 수치 차이를 실제보다 훨씬 커 보이게 착각하도록 만드는 대표적인 왜곡 수법은?</div>
+    <div class="q-opts">
+      <div>① 세로축의 시작 눈금을 0이 아닌 중간 숫자부터 잘라서 그리기</div>
+      <div>② 자료의 출처와 조사 연도를 정확히 적기</div>
+      <div>③ 항목별 단위를 동일하게 맞추어 표시하기</div>
+      <div>④ 본문 설명과 그래프 수치를 일치시키기</div>
+    </div>
+  </div>
+
+  <!-- ================= 3단원 ================= -->
+  <div class="unit-header">3단원 [국어A] 4.(1) 논증 방법 파악하며 읽기 <span class="unit-sub">〈소음 공해, 참으면 병이 된다고?〉</span></div>
+
+  <h3>① 한눈에 보는 핵심 개념 정리</h3>
+  <table>
+    <tr><th style="width:18%;">논증 방법</th><th style="width:36%;">추론 방향 &amp; 특징</th><th>대표 예시 &amp; 주의점 ★</th></tr>
+    <tr>
+      <td><strong>귀납 논증</strong></td>
+      <td><strong>구체적 사례들 → 일반적 원리</strong><br>(지식을 넓혀 주지만 예외가 있을 수 있음)</td>
+      <td>"참새·독수리·펭귄은 모두 알을 낳는다. → 새는 모두 알을 낳는다."<br>※ 사례가 너무 적으면 <strong>성급한 일반화의 오류 ★</strong></td>
+    </tr>
+    <tr>
+      <td><strong>연역 논증</strong></td>
+      <td><strong>일반적 원리(대전제) → 구체적 결론</strong><br>(전제가 참이면 결론도 반드시 참, 새 지식 확장 한계)</td>
+      <td>"모든 포유류는 새끼를 낳아 젖을 먹인다. 고래는 포유류다. → 고래는 새끼를 낳아 젖을 먹인다."</td>
+    </tr>
+    <tr>
+      <td><strong>유추 논증</strong></td>
+      <td><strong>비슷한 두 대상 비교 → 속성 추론</strong><br>(유사성을 근거로 다른 속성도 비슷하다고 추론)</td>
+      <td>"자동차도 쉬지 않고 달리면 엔진이 고장 난다. 사람 몸도 마찬가지이므로 충분히 쉬어야 한다."</td>
+    </tr>
+  </table>
+
+  <div class="tip-box">
+    <strong>📌 논증 평가 3대 기준 &amp; 교과서 제재 핵심</strong><br>
+    • <strong>타당성</strong>: 근거가 주장을 논리적으로 잘 뒷받침하는가? &nbsp;|&nbsp;
+    • <strong>신뢰성</strong>: 근거가 사실이고 믿을 만한 출처(통계·수치·전문가)인가? &nbsp;|&nbsp;
+    • <strong>공정성</strong>: 어느 한쪽 입장에 치우치지 않았는가?<br>
+    • <strong>〈소음 공해, 참으면 병이 된다고?〉 (정일록)</strong>: 구체적 소음 수치(dB), 연구 결과, 전문가 견해 등 객관적 근거로 주장의 신뢰성·설득력을 높이며, 소음 공해의 심각성과 적극적·제도적 대처 필요성을 주장함.
+  </div>
+
+  <h3>② 핵심어 빈칸 채우기</h3>
+  <div class="blank-list">
+    <div class="blank-item">11. 타당한 근거를 들어 자신의 주장이 옳음을 논리적으로 증명하는 과정을 <span class="blank-line"></span>이라고 한다.</div>
+    <div class="blank-item">12. 여러 구체적 사례에서 일반적 결론을 이끌어 내는 것은 <span class="blank-line"></span> 논증, 일반적 원리에서 구체적 결론을 이끌어 내는 것은 <span class="blank-line"></span> 논증이다.</div>
+    <div class="blank-item">13. 두 대상의 비슷한 점을 바탕으로 한쪽 속성이 다른 쪽에도 있을 것이라고 추론하는 방법은 <span class="blank-line"></span> 논증이다.</div>
+    <div class="blank-item">14. 극소수의 사례만으로 전체의 특성인 것처럼 섣불리 단정하는 잘못을 <span class="blank-line"></span>의 오류라고 한다.</div>
+    <div class="blank-item">15. 논증 평가 기준 중 근거가 주장을 논리적으로 뒷받침하는지는 <span class="blank-line"></span>, 출처가 믿을 만한지는 <span class="blank-line"></span>이다.</div>
+  </div>
+
+  <h3>③ 실전 선택형 확인 문제 (22~34번)</h3>
+
+  <div class="q-block">
+    <div class="q-title">22. 논증(論證)의 뜻으로 가장 알맞은 것은?</div>
+    <div class="q-opts">
+      <div>① 자신의 감정만을 시적으로 표현하는 활동</div>
+      <div>② 타당한 근거를 들어 자신의 주장이 옳음을 논리적으로 증명하는 과정</div>
+      <div>③ 사실과 무관하게 상상으로 이야기를 꾸미는 활동</div>
+      <div>④ 상대방의 말을 그대로 반복해 받아 적는 활동</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-title">23. 여러 가지 구체적인 사실이나 사례들로부터 공통된 특징을 찾아 일반적인 원리나 결론을 이끌어 내는 논증 방법은?</div>
+    <div class="q-opts two-col">
+      <div>① 귀납 논증</div><div>② 연역 논증</div><div>③ 유추 논증</div><div>④ 모순 논증</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-title">24. 이미 참으로 인정되는 일반적인 원리(대전제)를 바탕으로 개별적이고 구체적인 사실(결론)을 이끌어 내는 논증 방법은?</div>
+    <div class="q-opts two-col">
+      <div>① 귀납 논증</div><div>② 연역 논증</div><div>③ 유추 논증</div><div>④ 감정 호소</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-title">25. 두 대상이 여러 면에서 비슷하다는 점을 근거로, 한 대상이 가진 속성이 다른 대상에도 있을 것이라고 추론하는 논증 방법은?</div>
+    <div class="q-opts two-col">
+      <div>① 귀납 논증</div><div>② 연역 논증</div><div>③ 유추 논증</div><div>④ 반복 논증</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-title">26. 다음 글에 쓰인 논증 방법은?</div>
+    <div class="q-quote">"모든 포유류는 새끼를 낳아 젖을 먹인다. 고래는 포유류이다. 따라서 고래는 새끼를 낳아 젖을 먹인다."</div>
+    <div class="q-opts two-col">
+      <div>① 귀납 논증</div><div>② 유추 논증</div><div>③ 사례 나열</div><div>④ 연역 논증</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-title">27. 다음 글에 쓰인 논증 방법은?</div>
+    <div class="q-quote">"참새는 날개가 있고 알을 낳는다. 독수리도 날개가 있고 알을 낳는다. 펭귄도 날개가 있고 알을 낳는다. 그러므로 새는 모두 알을 낳는다."</div>
+    <div class="q-opts two-col">
+      <div>① 귀납 논증</div><div>② 연역 논증</div><div>③ 유추 논증</div><div>④ 비유적 표현</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-title">28. 다음 글에 쓰인 논증 방법은?</div>
+    <div class="q-quote">"자동차도 오랫동안 쉬지 않고 달리면 엔진이 과열되어 고장 난다. 사람 몸도 마찬가지이므로, 무리하게 일만 하지 말고 충분히 쉬어야 건강을 지킬 수 있다."</div>
+    <div class="q-opts two-col">
+      <div>① 귀납 논증</div><div>② 연역 논증</div><div>③ 유추 논증</div><div>④ 통계 논증</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-title">29. 연역 논증과 귀납 논증의 특징을 바르게 비교한 것은? <span class="q-star">★고난도</span></div>
+    <div class="q-opts">
+      <div>① 귀납 논증은 모든 사례를 조사하지 않아도 결론이 언제나 100% 참이다.</div>
+      <div>② 연역 논증은 전제가 참이면 결론도 반드시 참이지만 새로운 지식을 넓히기 어렵다.</div>
+      <div>③ 연역 논증은 구체적 사례를 모아 일반화하는 방법이다.</div>
+      <div>④ 귀납 논증은 삼단논법만을 뜻한다.</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-title">30. 다음 글에서 나타나는 논증의 오류는?</div>
+    <div class="q-quote">"내가 만난 A중학교 학생 두 명이 모두 키가 컸다. 따라서 A중학교 학생은 모두 키가 크다."</div>
+    <div class="q-opts">
+      <div>① 성급한 일반화의 오류 (적은 사례로 전체를 단정함)</div>
+      <div>② 완벽한 연역 논증</div>
+      <div>③ 타당한 유추 논증</div>
+      <div>④ 정확한 통계 분석</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-title">31. 설득하는 글의 논증을 비판적으로 평가할 때 '근거가 믿을 만한 출처와 사실에 바탕을 두고 있는지'를 따지는 기준은?</div>
+    <div class="q-opts two-col">
+      <div>① 흥미성</div><div>② 장식성</div><div>③ 신뢰성</div><div>④ 유행성</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-title">32. 논증을 평가하는 세 가지 기준(타당성·신뢰성·공정성) 중 '제시된 근거가 글쓴이의 주장을 논리적으로 잘 뒷받침하는지'를 따지는 기준은? <span class="q-star">★핵심</span></div>
+    <div class="q-opts two-col">
+      <div>① 신뢰성</div><div>② 타당성</div><div>③ 공정성</div><div>④ 화려성</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-title">33. 〈소음 공해, 참으면 병이 된다고?〉에서 글쓴이가 논증을 통해 독자에게 전달하고자 하는 핵심 주제로 가장 알맞은 것은?</div>
+    <div class="q-opts">
+      <div>① 소음은 일상적인 현상이므로 무조건 참고 견디는 것이 미덕이다.</div>
+      <div>② 소음 공해는 신체적·정신적 건강을 심각하게 해치므로 위험성을 인식하고 적극적으로 대처해야 한다.</div>
+      <div>③ 도시에서는 소음을 줄일 방법이 전혀 없다.</div>
+      <div>④ 음악 소리만 크게 들으면 모든 스트레스가 사라진다.</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-title">34. 〈소음 공해, 참으면 병이 된다고?〉처럼 설득하는 글에서 구체적인 소음 수치(dB), 연구 결과, 전문가 견해를 근거로 제시하는 가장 큰 까닭은?</div>
+    <div class="q-opts">
+      <div>① 글의 길이를 억지로 늘리기 위해서이다.</div>
+      <div>② 주장의 신뢰성과 설득력을 높이기 위해서이다.</div>
+      <div>③ 독자의 감정만 자극해 사실 확인을 막기 위해서이다.</div>
+      <div>④ 논증 방법을 감추기 위해서이다.</div>
+    </div>
+  </div>
+
+  <!-- ================= 4단원 ================= -->
+  <div class="unit-header">4단원 [국어A] 4.(2) 이해하기 쉽게 발표하기 <span class="unit-sub">청중 분석 · 구성 · 담화 표지 · 준언어적/비언어적 표현</span></div>
+
+  <h3>① 한눈에 보는 핵심 개념 정리</h3>
+  <table>
+    <tr><th style="width:22%;">구분</th><th>핵심 내용</th></tr>
+    <tr>
+      <td><strong>발표 준비 핵심</strong></td>
+      <td>가장 먼저 <strong>청중 분석(관심사 · 배경지식 · 수준)</strong> → 청중 눈높이에 맞는 쉬운 용어, 친숙한 예시·비유 선택</td>
+    </tr>
+    <tr>
+      <td><strong>발표 3단계 구성 &amp;<br>담화 표지 ★</strong></td>
+      <td>
+        • <strong>도입(처음)</strong>: 질문·사례 등으로 흥미 유발, 발표 주제와 순서 안내<br>
+        • <strong>전개(가운데)</strong>: 핵심 내용을 논리적 순서로 설명 + 시각 자료 + <strong>담화 표지</strong>("첫째, 둘째, 다음으로, 정리하자면")로 흐름 안내<br>
+        • <strong>정리(끝)</strong>: 핵심 내용 요약·강조, 당부 메시지, 질의응답 및 마무리 인사
+      </td>
+    </tr>
+    <tr>
+      <td><strong>시각 자료 &amp; 청중 반응</strong></td>
+      <td>
+        • 대본 전체를 복사하지 말고 <strong>핵심 키워드와 직관적인 그래프·사진 위주로 간결하게</strong> 구성<br>
+        • 청중이 어려워하거나 집중이 떨어지면 <strong>쉬운 예시 보충 · 질문으로 주의 환기</strong>하며 상호작용
+      </td>
+    </tr>
+    <tr>
+      <td><strong>준언어적 표현 vs<br>비언어적 표현 ★</strong></td>
+      <td>
+        • <strong>준언어적 표현 (음성·목소리)</strong>: 목소리의 크기, 말의 속도, 억양, 어조, 쉬어 말하기(휴지)<br>
+        • <strong>비언어적 표현 (몸·시각)</strong>: 시선 처리(청중 골고루 바라보기), 얼굴 표정, 손짓(제스처), 바른 자세
+      </td>
+    </tr>
+  </table>
+
+  <h3>② 핵심어 빈칸 채우기</h3>
+  <div class="blank-list">
+    <div class="blank-item">16. 청중이 이해하기 쉽게 발표를 준비할 때 가장 먼저 <span class="blank-line"></span>의 관심사·배경지식·수준을 분석해야 한다.</div>
+    <div class="blank-item">17. 발표할 때 '첫째, 둘째, 다음으로, 정리하자면'처럼 발표의 흐름을 안내하는 표현을 <span class="blank-line"></span>라고 한다.</div>
+    <div class="blank-item">18. 목소리의 크기, 말의 속도, 억양처럼 음성(말)에 덧붙는 표현은 <span class="blank-line"></span> 표현이다.</div>
+    <div class="blank-item">19. 시선 처리, 얼굴 표정, 손짓, 바른 자세처럼 몸짓과 시각으로 전달하는 표현은 <span class="blank-line"></span> 표현이다.</div>
+  </div>
+
+  <h3>③ 실전 선택형 확인 문제 (35~42번)</h3>
+
+  <div class="q-block">
+    <div class="q-title">35. 청중이 이해하기 쉽게 발표를 준비할 때 가장 먼저 고려해야 할 요소로 알맞은 것은?</div>
+    <div class="q-opts">
+      <div>① 발표자가 좋아하는 어려운 전문 용어만 모으기</div>
+      <div>② 발표 대본을 한 글자도 빠짐없이 길게 늘리기</div>
+      <div>③ 슬라이드에 글자를 최대한 작고 빽빽하게 넣기</div>
+      <div>④ 청중의 관심사·배경지식·수준 분석하기</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-title">36. 발표의 일반적인 구성(도입-전개-정리) 중 '도입' 단계에서 수행할 역할로 가장 알맞은 것은?</div>
+    <div class="q-opts">
+      <div>① 발표 전체 내용을 요약하고 질의응답을 받는다.</div>
+      <div>② 청중의 흥미를 끌고 발표 주제와 순서를 안내한다.</div>
+      <div>③ 세부 통계 자료를 모두 길게 읽어 준다.</div>
+      <div>④ 인사만 하고 바로 발표를 끝낸다.</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-title">37. 발표할 때 '첫째, 둘째, 다음으로, 지금까지 내용을 정리하자면'과 같은 안내 표현(담화 표지)을 사용하는 효과로 가장 알맞은 것은? <span class="q-star">★핵심</span></div>
+    <div class="q-opts">
+      <div>① 발표 내용을 일부러 어렵고 복잡하게 만든다.</div>
+      <div>② 청중이 발표의 전체 흐름과 핵심 구조를 쉽게 따라오도록 돕는다.</div>
+      <div>③ 시각 자료를 전혀 사용하지 않아도 되게 한다.</div>
+      <div>④ 청중의 질문을 미리 차단한다.</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-title">38. 발표용 시각 자료(슬라이드·표·사진 등)를 만들 때의 바람직한 원칙은?</div>
+    <div class="q-opts">
+      <div>① 발표 대본 전체 문장을 슬라이드에 그대로 복사해 넣는다.</div>
+      <div>② 내용과 무관한 화려한 애니메이션을 모든 문장에 넣는다.</div>
+      <div>③ 핵심 키워드와 직관적인 이미지·그래프 위주로 간결하게 구성한다.</div>
+      <div>④ 글자 색과 배경 색을 비슷하게 맞춰 눈에 띄지 않게 한다.</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-title">39. 발표할 때 사용하는 '준언어적 표현'에 해당하는 것끼리 바르게 묶인 것은?</div>
+    <div class="q-opts">
+      <div>① 말의 속도 · 목소리의 크기 · 억양 · 어조</div>
+      <div>② 시선 처리 · 얼굴 표정 · 손짓 · 자세</div>
+      <div>③ 슬라이드 배경색 · 글꼴 크기 · 사진 해상도</div>
+      <div>④ 발표 시간 · 교실 크기 · 의자 배치</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-title">40. 발표할 때 청중과 소통하기 위한 '비언어적 표현'의 바른 예시로 알맞은 것은?</div>
+    <div class="q-opts">
+      <div>① 발표 내내 대본이나 바닥만 내려다보며 읽는다.</div>
+      <div>② 청중 전체를 골고루 바라보며 적절한 표정과 손짓을 활용한다.</div>
+      <div>③ 중요한 부분에서 일부러 목소리를 아주 작게 줄인다.</div>
+      <div>④ 주머니에 손을 넣고 몸을 계속 흔든다.</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-title">41. 복잡하거나 낯선 개념을 발표할 때 청중의 이해를 돕는 방법으로 가장 적절한 것은?</div>
+    <div class="q-opts">
+      <div>① 어려운 개념어를 설명 없이 빠르게 지나간다.</div>
+      <div>② 청중에게 친숙한 예시·비유·시각 자료를 활용해 쉽게 풀어 설명한다.</div>
+      <div>③ 청중이 이해했는지 확인하지 않고 혼자서만 말한다.</div>
+      <div>④ 핵심 내용과 관련 없는 이야기를 길게 덧붙인다.</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-title">42. 발표하는 도중 청중이 내용을 어려워하며 고개를 갸웃거리거나 집중력이 떨어졌을 때 가장 바람직한 대처 방법은?</div>
+    <div class="q-opts">
+      <div>① 청중을 무시하고 원래 속도보다 훨씬 빠르게 읽어 넘긴다.</div>
+      <div>② 발표를 그 자리에서 즉시 중단하고 내려온다.</div>
+      <div>③ 친숙한 예를 덧붙여 쉽게 다시 설명하거나 간단한 질문을 던져 주의를 환기한다.</div>
+      <div>④ 목소리를 더 작게 줄이고 대본만 보고 읽는다.</div>
+    </div>
+  </div>
+
+  <!-- 최종 점검 & 오답 기록 -->
+  <div class="check-box">
+    <h3>✅ 시험 직전 최종 점검 체크리스트</h3>
+    <div>□ 자음 기본자 5자(ㄱ·ㄴ·ㅁ·ㅅ·ㅇ), 가획자, 이체자 3자(ㆁ·ㄹ·ㅿ), 병서(ㄲ·ㄸ·ㅃ·ㅆ·ㅉ), 종성부용초성, 사라진 글자 4자(ㆍ·ㅿ·ㆆ·ㆁ)를 헷갈리지 않고 설명할 수 있다.</div>
+    <div>□ 모음 기본자 3자(천·지·인)와 초출자(ㅗㅏㅜㅓ)·재출자(ㅛㅑㅠㅕ)를 구분할 수 있다.</div>
+    <div>□ 복합양식 자료(인터넷 뉴스·광고)의 하이퍼링크·표현 의도·세로축 왜곡·비판적 읽기 기준을 말할 수 있다.</div>
+    <div>□ 귀납 · 연역 · 유추 논증의 차이와 장단점, 성급한 일반화의 오류, 타당성·신뢰성·공정성을 구별할 수 있다.</div>
+    <div>□ 발표의 담화 표지 효과와 준언어적(음성) vs 비언어적(몸) 표현을 완벽히 구분할 수 있다.</div>
+    <div>□ 학교에서 나눠 준 국어A·국어B 학습지 지문과 필기를 끝까지 한 번 더 훑었다.</div>
+  </div>
+
+  <h3>📝 나의 오답 기록 (틀린 문제 번호 / 헷갈린 이유 / 다시 기억할 점)</h3>
+  <table>
+    <tr><th style="width:14%;">문제 번호</th><th style="width:40%;">틀린 이유</th><th>시험 전 꼭 기억할 핵심</th></tr>
+    <tr><td style="height:28px;"></td><td></td><td></td></tr>
+    <tr><td style="height:28px;"></td><td></td><td></td></tr>
+    <tr><td style="height:28px;"></td><td></td><td></td></tr>
+    <tr><td style="height:28px;"></td><td></td><td></td></tr>
+  </table>
+</div>
+
+<!-- ==================== 정답 및 해설지 영역 ==================== -->
+<div class="sheet ans-section">
+  <div class="doc-header">
+    <div class="doc-badge">정답 및 상세 해설지 (채점용)</div>
+    <h1>✅ 국어 기말고사 대비 워크북 정답과 해설 (42문항)</h1>
+    <div class="doc-meta">해냄에듀(강양희) 중학교 국어 2-2 · 빈칸 19문항 + 선택형 42문항</div>
+  </div>
+
+  <h3>① 핵심어 빈칸 채우기 정답 (1~19번)</h3>
+  <table>
+    <tr><th style="width:18%;">단원</th><th>정답</th></tr>
+    <tr><td><strong>1단원 문자 체계</strong></td><td>1) 자주, 애민(민본), 실용 &nbsp;|&nbsp; 2) 발음 기관, 상형 &nbsp;|&nbsp; 3) 가획, ㆁ·ㄹ·ㅿ &nbsp;|&nbsp; 4) 하늘, 땅, 사람 &nbsp;|&nbsp; 5) ㆍ·ㅿ·ㆆ·ㆁ &nbsp;|&nbsp; 6) 종성부용초성, 병서</td></tr>
+    <tr><td><strong>2단원 복합양식</strong></td><td>7) 복합양식 &nbsp;|&nbsp; 8) 하이퍼링크 &nbsp;|&nbsp; 9) 0 &nbsp;|&nbsp; 10) 제작</td></tr>
+    <tr><td><strong>3단원 논증 방법</strong></td><td>11) 논증 &nbsp;|&nbsp; 12) 귀납, 연역 &nbsp;|&nbsp; 13) 유추 &nbsp;|&nbsp; 14) 성급한 일반화 &nbsp;|&nbsp; 15) 타당성, 신뢰성</td></tr>
+    <tr><td><strong>4단원 발표하기</strong></td><td>16) 청중 &nbsp;|&nbsp; 17) 담화 표지 &nbsp;|&nbsp; 18) 준언어적 &nbsp;|&nbsp; 19) 비언어적</td></tr>
+  </table>
+
+  <h3>② 실전 선택형 문제 정답과 해설 (1~42번)</h3>
+  <div class="ans-grid">
+    <div class="ans-card"><strong>1. 정답 ③</strong> 어리석은 백성이 뜻을 펴지 못하는 것을 안타깝게 여겨 글자를 만든 것은 애민(민본) 정신이다.</div>
+    <div class="ans-card"><strong>2. 정답 ①</strong> 우리말이 중국과 다르므로 우리말만의 문자가 필요하다는 자주 정신이 드러난다.</div>
+    <div class="ans-card"><strong>3. 정답 ④</strong> 자음 기본자 5자(ㄱ·ㄴ·ㅁ·ㅅ·ㅇ)는 발음 기관의 모양을 본뜬 상형의 원리이다.</div>
+    <div class="ans-card"><strong>4. 정답 ④</strong> ㅅ은 이(치아) 모양을 본떴고, 목구멍 모양을 본뜬 기본자는 ㅇ이다.</div>
+    <div class="ans-card"><strong>5. 정답 ②</strong> 기본자에 획을 더해 소리가 세짐을 나타내는 원리는 가획의 원리이다.</div>
+    <div class="ans-card"><strong>6. 정답 ③</strong> ㆁ(옛이응), ㄹ, ㅿ(반치음)은 가획 원리가 아닌 이체자이다.</div>
+    <div class="ans-card"><strong>7. 정답 ③</strong> ㆁ, ㄹ, ㅿ은 이체자이다. 기본자 ㅁ에서 가획으로만 이루어진 것은 ③(ㅁ→ㅂ→ㅍ)이다.</div>
+    <div class="ans-card"><strong>8. 정답 ③</strong> ㄲ·ㄸ·ㅃ·ㅆ·ㅉ은 가획이 아니라 같은 자음을 가로로 나란히 쓰는 병서(각자병서)의 원리이다.</div>
+    <div class="ans-card"><strong>9. 정답 ②</strong> 받침 글자를 새로 만들지 않고 초성을 다시 쓰는 종성부용초성은 경제성과 실용성이 뛰어나다.</div>
+    <div class="ans-card"><strong>10. 정답 ①</strong> 모음 기본자 ㆍ(하늘), ㅡ(땅), ㅣ(사람)는 천·지·인 삼재를 본떴다.</div>
+    <div class="ans-card"><strong>11. 정답 ②</strong> 초출자(ㅗ·ㅏ·ㅜ·ㅓ)에 'ㆍ'를 한 번 더 합해 만든 재출자는 ㅛ·ㅑ·ㅠ·ㅕ이다.</div>
+    <div class="ans-card"><strong>12. 정답 ②</strong> ㆍ(아래아), ㅿ(반치음), ㆆ(여린히읗), ㆁ(옛이응) 4자가 사라져 현대 한글은 24자이다.</div>
+    <div class="ans-card"><strong>13. 정답 ④</strong> 한글은 뜻을 그리는 표의문자가 아니라 소리를 적는 표음문자(음소문자)이다.</div>
+    <div class="ans-card"><strong>14. 정답 ③</strong> 복합양식 자료는 문자와 사진·영상·소리·그래프 등 여러 양식이 결합된 자료이다.</div>
+    <div class="ans-card"><strong>15. 정답 ①</strong> 사진·영상·인포그래픽·하이퍼링크가 함께 실린 인터넷 뉴스가 대표적 복합양식 자료이다.</div>
+    <div class="ans-card"><strong>16. 정답 ④</strong> 시각·청각 양식은 문자 정보를 보완·강조해 직관적 이해와 주목도·설득력을 높인다.</div>
+    <div class="ans-card"><strong>17. 정답 ①</strong> 색채·편집·자막 연출은 시선을 끌고 특정 감정과 인상을 유도하므로 제작 의도를 파악해야 한다.</div>
+    <div class="ans-card"><strong>18. 정답 ①</strong> 하이퍼링크를 통해 독자가 원하는 관련 정보로 능동적·비선형적으로 이동하며 읽을 수 있다.</div>
+    <div class="ans-card"><strong>19. 정답 ③</strong> 화려한 연출이나 유명인 추천에 휩쓸리지 않고 근거와 신뢰성을 비판적으로 점검해야 한다.</div>
+    <div class="ans-card"><strong>20. 정답 ④</strong> 댓글 수나 조회수가 많다고 해서 내용이 무조건 사실인 것은 아니다.</div>
+    <div class="ans-card"><strong>21. 정답 ①</strong> 세로축 시작 눈금을 0이 아닌 중간 숫자부터 자르면 작은 차이도 과장되어 보인다.</div>
+    <div class="ans-card"><strong>22. 정답 ②</strong> 논증은 타당한 근거로 자신의 주장이 옳음을 논리적으로 증명·설득하는 과정이다.</div>
+    <div class="ans-card"><strong>23. 정답 ①</strong> 구체적 사례들로부터 일반적 원리를 이끌어 내는 방식은 귀납 논증이다.</div>
+    <div class="ans-card"><strong>24. 정답 ②</strong> 일반적 원리(대전제)에서 구체적 결론을 이끌어 내는 방식은 연역 논증이다.</div>
+    <div class="ans-card"><strong>25. 정답 ③</strong> 두 대상의 유사성을 바탕으로 다른 속성을 추론하는 방식은 유추 논증이다.</div>
+    <div class="ans-card"><strong>26. 정답 ④</strong> 일반적 원리(모든 포유류) → 구체적 결론(고래)의 삼단논법이므로 연역 논증이다.</div>
+    <div class="ans-card"><strong>27. 정답 ①</strong> 참새·독수리·펭귄이라는 구체적 사례 → '새는 모두 알을 낳는다'는 일반화이므로 귀납 논증이다.</div>
+    <div class="ans-card"><strong>28. 정답 ③</strong> 자동차와 사람 몸의 유사성에 빗대어 추론했으므로 유추 논증이다.</div>
+    <div class="ans-card"><strong>29. 정답 ②</strong> 연역은 전제가 참이면 결론도 반드시 참이나 새 지식 확장이 어렵고, 귀납은 예외 가능성이 있다.</div>
+    <div class="ans-card"><strong>30. 정답 ①</strong> 단 두 명의 사례로 전체 학생을 단정하는 것은 성급한 일반화의 오류이다.</div>
+    <div class="ans-card"><strong>31. 정답 ③</strong> 근거가 사실이고 믿을 만한 출처인지를 따지는 기준은 신뢰성이다.</div>
+    <div class="ans-card"><strong>32. 정답 ②</strong> 제시된 근거가 주장을 논리적으로 잘 뒷받침하는지를 따지는 기준은 타당성이다.</div>
+    <div class="ans-card"><strong>33. 정답 ②</strong> 소음은 건강을 해치는 공해이므로 위험성을 인식하고 적극적으로 대처해야 한다는 주장이다.</div>
+    <div class="ans-card"><strong>34. 정답 ②</strong> 객관적인 수치(dB), 연구 결과, 전문가 견해를 제시하면 주장의 신뢰성과 설득력이 높아진다.</div>
+    <div class="ans-card"><strong>35. 정답 ④</strong> 발표 준비에서 가장 먼저 할 일은 청중의 관심사·배경지식·수준 분석이다.</div>
+    <div class="ans-card"><strong>36. 정답 ②</strong> 도입 단계에서는 청중의 흥미를 유발하고 발표 주제와 순서를 안내한다.</div>
+    <div class="ans-card"><strong>37. 정답 ②</strong> '첫째, 둘째, 다음으로' 같은 담화 표지는 청중이 발표의 흐름과 구조를 쉽게 따라오게 돕는다.</div>
+    <div class="ans-card"><strong>38. 정답 ③</strong> 시각 자료는 핵심 키워드와 직관적인 그래프·사진 위주로 간결하게 구성한다.</div>
+    <div class="ans-card"><strong>39. 정답 ①</strong> 목소리 크기·속도·억양·어조는 음성 요소인 준언어적 표현이다.</div>
+    <div class="ans-card"><strong>40. 정답 ②</strong> 청중을 골고루 바라보는 시선, 자연스러운 표정과 손짓이 바른 비언어적 표현이다.</div>
+    <div class="ans-card"><strong>41. 정답 ②</strong> 낯선 개념은 친숙한 예시·비유·시각 자료로 풀어 설명할 때 이해하기 쉽다.</div>
+    <div class="ans-card"><strong>42. 정답 ③</strong> 청중 반응을 살피며 쉬운 예시를 덧붙이거나 질문을 던져 이해와 집중을 돕는 것이 좋다.</div>
+  </div>
+
+  <h3>③ 오답 고칠 때 꼭 비교할 헷갈림 포인트 5가지</h3>
+  <table>
+    <tr><th style="width:26%;">헷갈리는 개념</th><th>구분 방법 (시험장 치트키!)</th></tr>
+    <tr><td><strong>가획자 vs 이체자 vs 병서</strong></td><td>가획자(ㅋ,ㄷ,ㅌ,ㅂ,ㅍ,ㅈ,ㅊ,ㆆ,ㅎ) = 획 추가 / 이체자(<strong>ㆁ, ㄹ, ㅿ</strong>) = 모양 변형 / 병서(<strong>ㄲ,ㄸ,ㅃ,ㅆ,ㅉ</strong>) = 나란히 쓰기</td></tr>
+    <tr><td><strong>종성부용초성</strong></td><td>받침(종성) 글자를 새로 만들지 않고 초성 글자를 다시 씀 → <strong>경제성·실용성</strong>!</td></tr>
+    <tr><td><strong>귀납 vs 연역 vs 유추</strong></td><td>귀납(사례→원리, 예외 가능) / 연역(원리→결론, 전제 참이면 결론도 참) / 유추(A와 B가 비슷→속성도 비슷)</td></tr>
+    <tr><td><strong>신뢰성 vs 타당성 vs 공정성</strong></td><td>신뢰성(출처·사실 믿을 만한가) / 타당성(근거→주장 논리가 맞는가) / 공정성(치우치지 않았는가)</td></tr>
+    <tr><td><strong>준언어적 vs 비언어적</strong></td><td>준언어적 = <strong>귀로 듣는 음성</strong>(크기·속도·억양) / 비언어적 = <strong>눈으로 보는 몸</strong>(시선·표정·손짓·자세)</td></tr>
+  </table>
+</div>
+
+<script>
+  function printWorkbookOnly() {
+    document.body.classList.add('hide-answers');
+    window.print();
+    setTimeout(() => document.body.classList.remove('hide-answers'), 300);
+  }
+  function printAll() {
+    document.body.classList.remove('hide-answers');
+    window.print();
+  }
+  function toggleAnswers() {
+    const hidden = document.body.classList.toggle('hide-answers');
+    document.getElementById('toggle-ans-btn').textContent = hidden ? '👁️ 정답지 보이기' : '👁️ 정답지 숨기기';
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>중2 영어 기말고사 핵심 워크북 (동아 윤정미 7·8과)</title>
+    <style>
+        @page {
+            size: A4 portrait;
+            margin: 14mm 14mm 15mm 14mm;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+            color: #1e293b;
+            background: #f1f5f9;
+            line-height: 1.55;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        /* 화면 전용 상단 툴바 */
+        .toolbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #1e1b4b;
+            color: #fff;
+            padding: 10px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+        }
+        .toolbar-title {
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .toolbar-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .tb-btn {
+            border: none;
+            border-radius: 8px;
+            padding: 7px 13px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .tb-btn.print { background: #fbbf24; color: #1e1b4b; }
+        .tb-btn.toggle { background: #6366f1; color: #fff; }
+        .tb-btn.back { background: rgba(255,255,255,0.16); color: #fff; }
+        .tb-btn.math { background: #10b981; color: #fff; }
+
+        /* A4 시트 래퍼 */
+        .workbook-sheet {
+            max-width: 210mm;
+            margin: 18px auto 40px;
+            background: #fff;
+            padding: 16mm 15mm;
+            box-shadow: 0 4px 24px rgba(15, 23, 42, 0.12);
+            border-radius: 6px;
+        }
+
+        /* 헤더 */
+        .wb-header {
+            border: 2px solid #4f46e5;
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%);
+        }
+        .wb-header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .wb-badge {
+            display: inline-block;
+            background: #4f46e5;
+            color: #fff;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 3px 9px;
+            border-radius: 999px;
+            margin-bottom: 5px;
+        }
+        .wb-title {
+            margin: 0;
+            font-size: 21px;
+            color: #1e1b4b;
+            letter-spacing: -0.3px;
+        }
+        .wb-subtitle {
+            margin: 4px 0 0;
+            font-size: 12px;
+            color: #475569;
+        }
+        .student-meta {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px dashed #a5b4fc;
+            font-size: 12px;
+        }
+        .meta-field {
+            background: #fff;
+            border: 1px solid #c7d2fe;
+            border-radius: 7px;
+            padding: 5px 9px;
+            color: #475569;
+        }
+
+        /* 섹션 제목 */
+        .part-banner {
+            background: #312e81;
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: bold;
+            margin: 18px 0 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .part-banner span.sub {
+            font-size: 11.5px;
+            font-weight: normal;
+            color: #c7d2fe;
+        }
+        .step-title {
+            font-size: 13.5px;
+            font-weight: bold;
+            color: #3730a3;
+            border-left: 4px solid #6366f1;
+            padding-left: 8px;
+            margin: 14px 0 8px;
+        }
+
+        /* 핵심 개념 박스 */
+        .concept-box {
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+            font-size: 12px;
+            break-inside: avoid;
+        }
+        .concept-box h4 {
+            margin: 0 0 6px;
+            font-size: 12.5px;
+            color: #1e3a8a;
+        }
+        .concept-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .concept-item {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 7px;
+            padding: 7px 9px;
+        }
+        .concept-item strong {
+            color: #4338ca;
+        }
+
+        /* 표 스타일 */
+        table.wb-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 12px;
+            font-size: 12px;
+            break-inside: avoid;
+        }
+        table.wb-table th, table.wb-table td {
+            border: 1px solid #cbd5e1;
+            padding: 6px 8px;
+            text-align: left;
+            vertical-align: middle;
+        }
+        table.wb-table th {
+            background: #eef2ff;
+            color: #312e81;
+            font-weight: bold;
+            text-align: center;
+        }
+        table.wb-table td.center {
+            text-align: center;
+        }
+        .blank-line {
+            display: inline-block;
+            min-width: 74px;
+            border-bottom: 1.3px solid #475569;
+            margin: 0 2px;
+            height: 14px;
+            vertical-align: baseline;
+        }
+        .blank-line.wide { min-width: 140px; }
+        .blank-line.xwide { min-width: 240px; }
+        .blank-line.short { min-width: 42px; }
+
+        /* 문제 카드 */
+        .q-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .q-item {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 8px 11px;
+            font-size: 12.3px;
+            break-inside: avoid;
+            background: #fff;
+        }
+        .q-num {
+            display: inline-block;
+            background: #e0e7ff;
+            color: #3730a3;
+            font-weight: bold;
+            font-size: 11px;
+            padding: 1px 6px;
+            border-radius: 5px;
+            margin-right: 5px;
+        }
+        .q-tag {
+            display: inline-block;
+            background: #fef3c7;
+            color: #92400e;
+            font-size: 10.5px;
+            font-weight: bold;
+            padding: 1px 6px;
+            border-radius: 4px;
+            margin-left: 4px;
+        }
+        .q-prompt {
+            margin: 4px 0 6px;
+            color: #0f172a;
+        }
+        .q-write-box {
+            margin-top: 5px;
+            padding: 6px 8px;
+            background: #f8fafc;
+            border: 1px dashed #94a3b8;
+            border-radius: 6px;
+            min-height: 28px;
+            font-size: 12px;
+            color: #64748b;
+        }
+        .mc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px 12px;
+            margin-top: 5px;
+            font-size: 12px;
+        }
+        .mc-grid.single {
+            grid-template-columns: 1fr;
+        }
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .ox-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 8px;
+            border-bottom: 1px dotted #cbd5e1;
+            font-size: 12px;
+        }
+        .ox-row:last-child { border-bottom: none; }
+        .ox-box {
+            flex: 0 0 auto;
+            font-weight: bold;
+            color: #475569;
+            white-space: nowrap;
+        }
+
+        /* 페이지 나누기 & 정답지 */
+        .page-break {
+            page-break-before: always;
+            break-before: page;
+        }
+        .answer-section {
+            margin-top: 24px;
+            padding-top: 12px;
+            border-top: 2.5px solid #4f46e5;
+        }
+        .answer-section.hidden-answers {
+            display: none;
+        }
+        .ans-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            font-size: 11.5px;
+        }
+        .ans-card {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 8px 10px;
+            break-inside: avoid;
+        }
+        .ans-card h5 {
+            margin: 0 0 5px;
+            font-size: 12px;
+            color: #312e81;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 3px;
+        }
+        .ans-line {
+            margin: 2px 0;
+            line-height: 1.45;
+        }
+        .ans-key {
+            font-weight: bold;
+            color: #059669;
+        }
+
+        @media print {
+            body { background: #fff; }
+            .toolbar { display: none !important; }
+            .workbook-sheet {
+                max-width: none;
+                margin: 0;
+                padding: 0;
+                box-shadow: none;
+                border-radius: 0;
+            }
+            .part-banner { margin-top: 10px; }
+        }
+        @media (max-width: 700px) {
+            .workbook-sheet { padding: 14px; margin: 8px; }
+            .concept-grid, .two-col, .mc-grid, .ans-grid, .student-meta { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="toolbar">
+        <div class="toolbar-title">📘 중2 영어 기말고사 핵심 워크북 (동아출판 윤정미 · 7과 &amp; 8과)</div>
+        <div class="toolbar-btns">
+            <button type="button" class="tb-btn print" onclick="window.print()">🖨️ A4 인쇄 / PDF 저장</button>
+            <button type="button" class="tb-btn toggle" id="btn-toggle-ans" onclick="toggleAnswers()">👁️ 정답지 숨기기</button>
+            <a href="math_workbook.html" class="tb-btn math">📐 수학 워크북 보기</a>
+            <a href="study.html" class="tb-btn back">← 오늘 공부 앱</a>
+        </div>
+    </div>
+
+    <main class="workbook-sheet">
+        <!-- 헤더 -->
+        <header class="wb-header">
+            <div class="wb-header-top">
+                <div>
+                    <span class="wb-badge">2026 중2 2학기 기말고사 대비 · 100% 선택형 완벽 정리</span>
+                    <h1 class="wb-title">📘 영어 핵심 워크북 (Lesson 7 &amp; Lesson 8)</h1>
+                    <p class="wb-subtitle">교과서: 동아출판(윤정미) 중학교 영어 2 · 범위: 7~8과 (118~153쪽, 162~163쪽)</p>
+                </div>
+            </div>
+            <div class="student-meta">
+                <div class="meta-field"><strong>이름:</strong></div>
+                <div class="meta-field"><strong>학습일:</strong> 2026년 12월 &nbsp;&nbsp;&nbsp;일</div>
+                <div class="meta-field"><strong>모의고사 점수:</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/ 20점</div>
+            </div>
+        </header>
+
+        <!-- 한눈에 보는 7·8과 핵심 문법 & 표현 요약 -->
+        <section class="concept-box">
+            <h4>⚡ 시험장 들어가기 전 필수 암기 공식 (7과 · 8과)</h4>
+            <div class="concept-grid">
+                <div class="concept-item">
+                    <strong>[7과 문법 ①] 가주어 It ~ 진주어 to부정사</strong><br>
+                    • <code>It is + 형용사 + (for/of 목적격) + to동사원형</code><br>
+                    • 일반 형용사(easy, important) → <strong>for + 목적격</strong><br>
+                    • 사람 성품(kind, nice, wise, polite, careless) → <strong>of + 목적격</strong> ★
+                </div>
+                <div class="concept-item">
+                    <strong>[7과 문법 ②] 5형식 call / name / make</strong><br>
+                    • <code>call + 목적어(A) + 목적격 보어(B)</code>: A를 B라고 부르다<br>
+                    • 예: People <strong>call it</strong> the Midsummer festival. (전치사 to X!)<br>
+                    • 의사소통: <em>Which do you like more(better), A or B?</em>
+                </div>
+                <div class="concept-item">
+                    <strong>[8과 문법 ①] 현재완료 (have/has + p.p.)</strong><br>
+                    • 계속(for+기간 / since+시점) · 경험(ever/never) · 완료(just/already/yet)<br>
+                    • <strong>yesterday, ago, last night</strong> 등 명백한 과거와 절대 함께 사용 불가! ★<br>
+                    • <strong>have been to</strong>(가본 적 있다) vs <strong>have gone to</strong>(가버리고 없다) ★
+                </div>
+                <div class="concept-item">
+                    <strong>[8과 문법 ②] -thing / -body / -one + 형용사</strong><br>
+                    • 형용사가 <strong>반드시 뒤에서 수식!</strong> (후치 수식)<br>
+                    • <code>something unthinkable</code> (O) / <s>unthinkable something</s> (X) ★<br>
+                    • 어순 확장: <code>something + 형용사 + to부정사</code> (something cold to drink)
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PART 1: LESSON 7 ==================== -->
+        <div class="part-banner">
+            <span>PART 1. Lesson 7 — Let's Enjoy Festivals</span>
+            <span class="sub">선호 묻고 답하기 · 가주어 It · 5형식 call · 세계 계절 축제</span>
+        </div>
+
+        <div class="step-title">Step 1. 7과 핵심 어휘 &amp; 수거 쓰기 (알맞은 뜻 또는 영어 단어를 쓰세요)</div>
+        <table class="wb-table">
+            <thead>
+                <tr>
+                    <th style="width:18%;">영어</th>
+                    <th style="width:32%;">우리말 뜻 쓰기</th>
+                    <th style="width:18%;">영어</th>
+                    <th style="width:32%;">우리말 뜻 쓰기</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>1. celebrate</strong></td><td></td><td><strong>7. crowd</strong></td><td></td></tr>
+                <tr><td><strong>2. festival</strong></td><td></td><td><strong>8. fireworks</strong></td><td></td></tr>
+                <tr><td><strong>3. seasonal</strong></td><td></td><td><strong>9. flower crown</strong></td><td></td></tr>
+                <tr><td><strong>4. tradition</strong></td><td></td><td><strong>10. burn</strong></td><td></td></tr>
+                <tr><td><strong>5. giant</strong></td><td></td><td><strong>11. parade</strong></td><td></td></tr>
+                <tr><td><strong>6. light up</strong></td><td></td><td><strong>12. dog sled race</strong></td><td></td></tr>
+            </tbody>
+        </table>
+
+        <div class="step-title">Step 2. 7과 의사소통 &amp; 핵심 문법 직접 써보기</div>
+        <div class="q-list">
+            <div class="q-item">
+                <span class="q-num">1</span><strong>[의사소통]</strong> 두 가지 중 더 좋아하는 것을 묻는 대화를 완성하세요.
+                <div class="q-prompt">
+                    A: We can do face painting or play VR games. <span class="blank-line xwide"></span>? (어느 것을 더 좋아하니?)<br>
+                    B: <span class="blank-line wide"></span> face painting <span class="blank-line short"></span>. (나는 페이스 페인팅을 더 좋아해.)
+                </div>
+            </div>
+            <div class="q-item">
+                <span class="q-num">2</span><strong>[가주어 It 전환]</strong> 다음 문장을 가주어 <code>It</code>으로 시작하는 문장으로 바꿔 쓰세요.
+                <div class="q-prompt">
+                    (1) To experience seasonal festivals around the world is exciting.<br>
+                    → <span class="blank-line xwide"></span><span class="blank-line wide"></span><br>
+                    (2) To learn about different cultures is interesting.<br>
+                    → <span class="blank-line xwide"></span><span class="blank-line wide"></span>
+                </div>
+            </div>
+            <div class="q-item">
+                <span class="q-num">3</span><strong>[의미상 주어 for vs of ★]</strong> 빈칸에 <code>for</code> 또는 <code>of</code> 중 알맞은 것을 쓰세요.
+                <div class="q-prompt">
+                    (1) It is important ( <span class="blank-line short"></span> ) us to protect nature.<br>
+                    (2) It was very kind ( <span class="blank-line short"></span> ) you to help me.<br>
+                    (3) It is easy ( <span class="blank-line short"></span> ) him to solve this puzzle.<br>
+                    (4) It was careless ( <span class="blank-line short"></span> ) her to lose her umbrella again.
+                </div>
+            </div>
+            <div class="q-item">
+                <span class="q-num">4</span><strong>[5형식 어순 배열 &amp; 오류 고치기]</strong> 주어진 단어를 바르게 배열하거나 틀린 부분을 고치세요.
+                <div class="q-prompt">
+                    (1) [call / the Midsummer festival / People / it] → <span class="blank-line xwide"></span>.<br>
+                    (2) [excited / made / everyone / The music] → <span class="blank-line xwide"></span>.<br>
+                    (3) 틀린 곳 고치기: We named <u>to</u> our puppy Coco. → <span class="blank-line wide"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="step-title">Step 3. 7과 본문 〈Seasonal Festivals Around the World〉 핵심 정리 &amp; OX</div>
+        <table class="wb-table">
+            <thead>
+                <tr>
+                    <th style="width:12%;">계절</th>
+                    <th style="width:24%;">나라 / 지역</th>
+                    <th style="width:26%;">축제 이름</th>
+                    <th style="width:38%;">대표 활동 (빈칸 채우기)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="center"><strong>봄</strong></td>
+                    <td>스페인 발렌시아</td>
+                    <td>파야스 축제 (Fallas)</td>
+                    <td>거대한 ( <span class="blank-line short"></span> )을 만들어 전시하고 마지막 밤에 불태움</td>
+                </tr>
+                <tr>
+                    <td class="center"><strong>여름</strong></td>
+                    <td>스웨덴</td>
+                    <td>미드소마 (Midsummer)</td>
+                    <td>머리에 ( <span class="blank-line short"></span> ) 화환을 쓰고 전통 음악에 맞춰 춤춤</td>
+                </tr>
+                <tr>
+                    <td class="center"><strong>가을</strong></td>
+                    <td>멕시코</td>
+                    <td>망자의 날 (Day of the Dead)</td>
+                    <td>세상을 떠난 가족·친구를 기억하며 ( <span class="blank-line short"></span> ) 장식과 음식 나눔</td>
+                </tr>
+                <tr>
+                    <td class="center"><strong>겨울</strong></td>
+                    <td>미국 알래스카</td>
+                    <td>퍼 론디 (Fur Rondy)</td>
+                    <td>추운 겨울을 즐기는 ( <span class="blank-line short"></span> ) 경주 등 겨울 스포츠 행사</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="q-item">
+            <div class="ox-row"><span><strong>OX-1.</strong> 스페인 파야스 축제는 추운 겨울에 열리는 눈꽃 축제이다.</span><span class="ox-box">( O / X )</span></div>
+            <div class="ox-row"><span><strong>OX-2.</strong> 멕시코의 망자의 날은 떠난 가족과 친구들을 슬퍼하기만 하는 엄숙한 장례식이다.</span><span class="ox-box">( O / X )</span></div>
+            <div class="ox-row"><span><strong>OX-3.</strong> 스웨덴의 미드소마 축제는 1년 중 낮이 가장 긴 여름 무렵에 열린다.</span><span class="ox-box">( O / X )</span></div>
+        </div>
+
+        <!-- ==================== PART 2: LESSON 8 ==================== -->
+        <div class="part-banner page-break">
+            <span>PART 2. Lesson 8 — Time Travel</span>
+            <span class="sub">prefer A to B · 현재완료 · -thing+형용사 · 나비 효과 본문</span>
+        </div>
+
+        <div class="step-title">Step 1. 8과 핵심 어휘 &amp; 수거 쓰기</div>
+        <table class="wb-table">
+            <thead>
+                <tr>
+                    <th style="width:18%;">영어</th>
+                    <th style="width:32%;">우리말 뜻 쓰기</th>
+                    <th style="width:18%;">영어</th>
+                    <th style="width:32%;">우리말 뜻 쓰기</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>1. dinosaur</strong></td><td></td><td><strong>7. by accident</strong></td><td></td></tr>
+                <tr><td><strong>2. path</strong></td><td></td><td><strong>8. huge</strong></td><td></td></tr>
+                <tr><td><strong>3. instruction</strong></td><td></td><td><strong>9. step on</strong></td><td></td></tr>
+                <tr><td><strong>4. unthinkable</strong></td><td></td><td><strong>10. prefer A to B</strong></td><td></td></tr>
+                <tr><td><strong>5. foolish</strong></td><td></td><td><strong>11. butterfly effect</strong></td><td></td></tr>
+                <tr><td><strong>6. arrive in</strong></td><td></td><td><strong>12. must not</strong></td><td></td></tr>
+            </tbody>
+        </table>
+
+        <div class="step-title">Step 2. 8과 의사소통 &amp; 핵심 문법 집중 드릴</div>
+        <div class="q-list">
+            <div class="q-item">
+                <span class="q-num">5</span><strong>[의사소통 prefer A to B]</strong> 우리말에 맞게 빈칸을 채우세요.
+                <div class="q-prompt">
+                    (1) 나는 과거보다 미래를 더 좋아해. → I <span class="blank-line short"></span> the future <span class="blank-line short"></span> the past.<br>
+                    (2) 왜 그것을 더 좋아하니? → <span class="blank-line wide"></span>? / Because I want to see flying cars.
+                </div>
+            </div>
+            <div class="q-item">
+                <span class="q-num">6</span><strong>[현재완료 형태 &amp; 용법 ★]</strong> 괄호 안 동사를 현재완료로 고치고, 용법(계속/경험/완료/결과)을 쓰세요.
+                <div class="q-prompt">
+                    (1) I have never ( see ) such a huge dinosaur. → <span class="blank-line short"></span> [용법: <span class="blank-line short"></span>]<br>
+                    (2) We ( just / arrive ) in the jungle. → <span class="blank-line wide"></span> [용법: <span class="blank-line short"></span>]<br>
+                    (3) She ( live ) in Seoul since 2021. → <span class="blank-line wide"></span> [용법: <span class="blank-line short"></span>]<br>
+                    (4) He ( lose ) his key, so he can't enter the house. → <span class="blank-line wide"></span> [용법: <span class="blank-line short"></span>]
+                </div>
+            </div>
+            <div class="q-item">
+                <span class="q-num">7</span><strong>[현재완료 내신 킬러 구별 ★]</strong> 괄호 안에서 어법상 알맞은 것을 고르세요.
+                <div class="q-prompt">
+                    (1) He has studied English ( <strong>since / for</strong> ) three years.<br>
+                    (2) She has played the piano ( <strong>since / for</strong> ) last winter.<br>
+                    (3) I have ( <strong>been / gone</strong> ) to Paris twice. (나는 파리에 두 번 가본 적이 있다.)<br>
+                    (4) He ( <strong>met / has met</strong> ) his friend yesterday. (어제 만났다!)
+                </div>
+            </div>
+            <div class="q-item">
+                <span class="q-num">8</span><strong>[-thing / -body / -one + 형용사 후치 수식 ★]</strong> 바른 어순으로 배열하거나 고쳐 쓰세요.
+                <div class="q-prompt">
+                    (1) 상상할 수 없는 어떤 것: [unthinkable / something] → <span class="blank-line wide"></span><br>
+                    (2) 마실 차가운 어떤 것: [to drink / cold / something] → <span class="blank-line wide"></span><br>
+                    (3) 틀린 곳 고치기: I want to eat <u>sweet something</u>. → <span class="blank-line wide"></span><br>
+                    (4) 틀린 곳 고치기: Did you do <u>foolish anything</u>? → <span class="blank-line wide"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="step-title">Step 3. 8과 본문 〈A Butterfly That Changed the Future〉 스토리 점검 OX</div>
+        <div class="q-item">
+            <div class="ox-row"><span><strong>OX-4.</strong> 주인공 에켈스(Eckels)는 가이드 트래비스(Travis)와 함께 공룡 시대의 정글로 시간 여행을 떠난다.</span><span class="ox-box">( O / X )</span></div>
+            <div class="ox-row"><span><strong>OX-5.</strong> 가이드 트래비스는 정해진 길(path)을 자유롭게 벗어나 공룡에게 가까이 가도 괜찮다고 말했다.</span><span class="ox-box">( O / X )</span></div>
+            <div class="ox-row"><span><strong>OX-6.</strong> 에켈스가 실수로 밟은 작은 나비 한 마리 때문에 현재로 돌아왔을 때 세상이 완전히 바뀌어 있었다.</span><span class="ox-box">( O / X )</span></div>
+        </div>
+
+        <!-- ==================== PART 3: 실전 모의고사 20문항 ==================== -->
+        <div class="part-banner page-break">
+            <span>PART 3. 기말고사 실전 선택형 미니 모의고사 (20문항)</span>
+            <span class="sub">제한시간 15분 · 7과 10문항 + 8과 10문항</span>
+        </div>
+
+        <div class="two-col">
+            <div class="q-list">
+                <div class="q-item">
+                    <span class="q-num">01</span> 다음 빈칸에 알맞은 말은?<br>
+                    A: <strong>________</strong>, summer or winter?<br>
+                    B: I like winter better.
+                    <div class="mc-grid single">
+                        <span>① Which season do you like better</span>
+                        <span>② Who do you like better</span>
+                        <span>③ When do you like better</span>
+                        <span>④ How often do you like</span>
+                    </div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num">02</span> 다음 빈칸에 들어갈 알맞은 단어는?<br>
+                    <strong>____</strong> is fun to watch fireworks at the festival.
+                    <div class="mc-grid">
+                        <span>① This</span><span>② That</span><span>③ It</span><span>④ There</span>
+                    </div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num">03</span> 밑줄 친 <u>It</u>의 쓰임이 <strong>나머지 셋과 다른</strong> 것은?
+                    <div class="mc-grid single">
+                        <span>① <u>It</u> is important to keep promises.</span>
+                        <span>② <u>It</u> is exciting to travel abroad.</span>
+                        <span>③ <u>It</u> is very sunny and warm today.</span>
+                        <span>④ <u>It</u> is hard to wake up early.</span>
+                    </div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num">04</span> 빈칸 ①, ②에 들어갈 전치사가 바르게 짝지어진 것은?<br>
+                    • It is easy ( ① ) me to swim.<br>
+                    • It was polite ( ② ) him to open the door.
+                    <div class="mc-grid">
+                        <span>① for - for</span><span>② for - of</span><span>③ of - for</span><span>④ of - of</span>
+                    </div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num">05</span> 다음 중 빈칸에 <strong>of</strong>가 들어가야 하는 문장은?
+                    <div class="mc-grid single">
+                        <span>① It is difficult ( ) us to answer it.</span>
+                        <span>② It is dangerous ( ) kids to run here.</span>
+                        <span>③ It was wise ( ) you to bring a coat.</span>
+                        <span>④ It is necessary ( ) him to rest.</span>
+                    </div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num">06</span> 다음 중 5형식 어법이 <strong>바른</strong> 문장은?
+                    <div class="mc-grid single">
+                        <span>① People call to it the Fallas festival.</span>
+                        <span>② We named our cat Lucky.</span>
+                        <span>③ The movie made happily everyone.</span>
+                        <span>④ My friends call as me Mina.</span>
+                    </div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num">07</span> "그 소식은 나를 매우 놀라게 만들었다."의 영작은?
+                    <div class="mc-grid single">
+                        <span>① The news made me very surprised.</span>
+                        <span>② The news made very surprised me.</span>
+                        <span>③ The news made to me surprised.</span>
+                        <span>④ The news was made me surprising.</span>
+                    </div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num">08</span> 7과 본문의 축제와 특징의 연결이 <strong>틀린</strong> 것은?
+                    <div class="mc-grid single">
+                        <span>① 스페인 파야스 - 거대한 인형 불태우기</span>
+                        <span>② 스웨덴 미드소마 - 꽃 화환 쓰고 춤추기</span>
+                        <span>③ 멕시코 망자의 날 - 떠난 가족·친구 기리기</span>
+                        <span>④ 알래스카 퍼 론디 - 여름 해변 불꽃축제</span>
+                    </div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num">09</span> 다음 어휘와 뜻의 연결이 <strong>틀린</strong> 것은?
+                    <div class="mc-grid">
+                        <span>① celebrate - 축하하다</span><span>② giant - 거대한</span>
+                        <span>③ tradition - 전통</span><span>④ crowd - 조용한 방</span>
+                    </div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num">10</span> 다음 응답으로 가장 자연스러운 것은?<br>
+                    A: Which do you prefer, tea or juice?<br>
+                    B: <strong>____________________</strong>
+                    <div class="mc-grid single">
+                        <span>① Yes, I prefer tea.</span>
+                        <span>② I prefer juice to tea.</span>
+                        <span>③ I prefer juice than tea.</span>
+                        <span>④ I went to the cafe yesterday.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="q-list">
+                <div class="q-item">
+                    <span class="q-num">11</span> 빈칸 ①, ②에 알맞은 것은?<br>
+                    • I have never ( ① ) a real dinosaur.<br>
+                    • Mina ( ② ) lived here for five years.
+                    <div class="mc-grid">
+                        <span>① saw - have</span><span>② seen - has</span><span>③ see - has</span><span>④ seen - is</span>
+                    </div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num">12</span> 다음 문장의 현재완료와 <strong>같은 용법</strong>은?<br>
+                    <em>"I have lived in Busan since 2019."</em>
+                    <div class="mc-grid single">
+                        <span>① We have just finished dinner.</span>
+                        <span>② Have you ever been to Jeju?</span>
+                        <span>③ He has known her for ten years.</span>
+                        <span>④ She has already read that book.</span>
+                    </div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num">13</span> 다음 중 어법상 <strong>틀린</strong> 문장은? <span class="q-tag">빈출★</span>
+                    <div class="mc-grid single">
+                        <span>① I have lost my wallet.</span>
+                        <span>② She has visited Japan twice.</span>
+                        <span>③ He has bought a bike last Sunday.</span>
+                        <span>④ They have worked here since May.</span>
+                    </div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num">14</span> "나는 런던에 한 번 가본 적이 있다."의 바른 영작은?
+                    <div class="mc-grid single">
+                        <span>① I have been to London once.</span>
+                        <span>② I have gone to London once.</span>
+                        <span>③ I have go to London once.</span>
+                        <span>④ I was gone to London once.</span>
+                    </div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num">15</span> 빈칸에 들어갈 말이 바르게 짝지어진 것은?<br>
+                    • A: ( ① ) you ever ridden a camel?<br>
+                    • B: No, I ( ② ).
+                    <div class="mc-grid">
+                        <span>① Did - haven't</span><span>② Has - hasn't</span>
+                        <span>③ Have - haven't</span><span>④ Are - am not</span>
+                    </div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num">16</span> 빈칸에 들어갈 어순이 <strong>바른</strong> 것은?<br>
+                    "Please give me <strong>____________</strong>."
+                    <div class="mc-grid single">
+                        <span>① warm something to drink</span>
+                        <span>② something warm to drink</span>
+                        <span>③ something to drink warm</span>
+                        <span>④ a warm something to drink</span>
+                    </div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num">17</span> 다음 중 어순이 <strong>틀린</strong> 문장은?
+                    <div class="mc-grid single">
+                        <span>① Is there anything new today?</span>
+                        <span>② We saw something unthinkable.</span>
+                        <span>③ There is nothing special in the box.</span>
+                        <span>④ She met famous someone at the mall.</span>
+                    </div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num">18</span> 다음 문장의 의미로 가장 알맞은 것은?<br>
+                    <em>"We've just arrived in the jungle."</em>
+                    <div class="mc-grid single">
+                        <span>① 우리는 정글에 간 적이 없다.</span>
+                        <span>② 우리는 방금 정글에 도착했다.</span>
+                        <span>③ 우리는 10년째 정글에 살고 있다.</span>
+                        <span>④ 우리는 내일 정글에 갈 것이다.</span>
+                    </div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num">19</span> 8과 본문의 표현 <code>by accident</code>의 뜻은?
+                    <div class="mc-grid">
+                        <span>① 일부러</span><span>② 우연히, 실수로</span><span>③ 제시간에</span><span>④ 마침내</span>
+                    </div>
+                </div>
+                <div class="q-item">
+                    <span class="q-num">20</span> 8과 본문 내용과 일치하는 것은?
+                    <div class="mc-grid single">
+                        <span>① Eckels는 가이드의 규칙을 끝까지 지켰다.</span>
+                        <span>② Travis는 정해진 길을 벗어나지 말라고 경고했다.</span>
+                        <span>③ Eckels는 나비를 현재로 데려와 키웠다.</span>
+                        <span>④ 미래로 돌아왔을 때 아무 변화도 없었다.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 정답 및 해설지 ==================== -->
+        <section id="answer-section" class="answer-section page-break">
+            <div class="part-banner" style="background:#065f46; margin-top:0;">
+                <span>✅ 영어 워크북 정답 및 핵심 해설지</span>
+                <span class="sub">틀린 문제는 오늘 공부 앱에서도 복습하세요!</span>
+            </div>
+
+            <div class="ans-grid">
+                <div class="ans-card">
+                    <h5>PART 1. Lesson 7 (Step 1~3)</h5>
+                    <div class="ans-line"><strong>[어휘]</strong> 1.기념·축하하다 2.축제 3.계절의 4.전통 5.거대한 6.환하게 비추다 7.군중·사람들 8.불꽃놀이 9.꽃 화환 10.태우다 11.퍼레이드·행진 12.개썰매 경주</div>
+                    <div class="ans-line"><strong>[1]</strong> Which do you like more(better) / I like ~ more(better)</div>
+                    <div class="ans-line"><strong>[2]</strong> (1) It is exciting to experience seasonal festivals around the world. (2) It is interesting to learn about different cultures.</div>
+                    <div class="ans-line"><strong>[3]</strong> (1) for (2) of (kind=성품) (3) for (4) of (careless=성품)</div>
+                    <div class="ans-line"><strong>[4]</strong> (1) People call it the Midsummer festival. (2) The music made everyone excited. (3) to 삭제 (We named our puppy Coco.)</div>
+                    <div class="ans-line"><strong>[본문 표]</strong> 인형 / 꽃 / 해골 / 개썰매 &nbsp;|&nbsp; <strong>[OX]</strong> 1.X(봄) 2.X(따뜻하게 기리는 축제) 3.O</div>
+                </div>
+
+                <div class="ans-card">
+                    <h5>PART 2. Lesson 8 (Step 1~3)</h5>
+                    <div class="ans-line"><strong>[어휘]</strong> 1.공룡 2.길 3.지시·안내 4.상상할 수 없는 5.어리석은 6.~에 도착하다 7.우연히·실수로 8.거대한 9.~을 밟다 10.B보다 A를 더 좋아하다 11.나비 효과 12.~해서는 안 된다</div>
+                    <div class="ans-line"><strong>[5]</strong> (1) prefer, to (2) Why do you prefer(like) it</div>
+                    <div class="ans-line"><strong>[6]</strong> (1) seen [경험] (2) have just arrived [완료] (3) has lived [계속] (4) has lost [결과]</div>
+                    <div class="ans-line"><strong>[7]</strong> (1) for(기간) (2) since(시점) (3) been(경험) (4) met(yesterday=명백한 과거!)</div>
+                    <div class="ans-line"><strong>[8]</strong> (1) something unthinkable (2) something cold to drink (3) something sweet (4) anything foolish</div>
+                    <div class="ans-line"><strong>[OX]</strong> 4.O 5.X(절대 벗어나지 말라고 경고) 6.O</div>
+                </div>
+
+                <div class="ans-card" style="grid-column: 1 / -1;">
+                    <h5>PART 3. 실전 모의고사 (01~20) 정답 및 핵심 해설</h5>
+                    <div class="two-col">
+                        <div>
+                            <div class="ans-line"><span class="ans-key">01. ①</span> 둘 중 선택을 물을 때는 의문사 Which 사용.</div>
+                            <div class="ans-line"><span class="ans-key">02. ③</span> 진주어 to watch~를 대신하는 가주어 It.</div>
+                            <div class="ans-line"><span class="ans-key">03. ③</span> ③은 날씨를 나타내는 비인칭 주어 It(나머지는 가주어 It).</div>
+                            <div class="ans-line"><span class="ans-key">04. ②</span> easy는 for, 사람 성품 polite는 of.</div>
+                            <div class="ans-line"><span class="ans-key">05. ③</span> wise(현명한)는 사람의 성품 형용사이므로 of 사용.</div>
+                            <div class="ans-line"><span class="ans-key">06. ②</span> call/name 뒤에 전치사 to/as 불필요, make+목적어+형용사.</div>
+                            <div class="ans-line"><span class="ans-key">07. ①</span> 5형식 make + me + surprised (감정을 느끼므로 -ed).</div>
+                            <div class="ans-line"><span class="ans-key">08. ④</span> 퍼 론디 축제는 알래스카의 <strong>겨울</strong> 축제(개썰매).</div>
+                            <div class="ans-line"><span class="ans-key">09. ④</span> crowd는 '군중, 많은 사람들'이라는 뜻.</div>
+                            <div class="ans-line"><span class="ans-key">10. ②</span> prefer A to B (than이 아니라 to 사용!).</div>
+                        </div>
+                        <div>
+                            <div class="ans-line"><span class="ans-key">11. ②</span> see의 p.p.는 seen, 3인칭 단수 Mina는 has.</div>
+                            <div class="ans-line"><span class="ans-key">12. ③</span> since/for와 함께 쓰이는 '계속' 용법 (①④완료, ②경험).</div>
+                            <div class="ans-line"><span class="ans-key">13. ③</span> last Sunday(과거 시점)는 현재완료 불가 → bought.</div>
+                            <div class="ans-line"><span class="ans-key">14. ①</span> '~에 가본 적 있다(경험)' = have been to.</div>
+                            <div class="ans-line"><span class="ans-key">15. ③</span> 현재완료 의문문 Have you ever~? / No, I haven't.</div>
+                            <div class="ans-line"><span class="ans-key">16. ②</span> -thing + 형용사 + to부정사 어순!</div>
+                            <div class="ans-line"><span class="ans-key">17. ④</span> famous someone(X) → someone famous(O).</div>
+                            <div class="ans-line"><span class="ans-key">18. ②</span> have just + p.p. = '방금 ~했다'(완료).</div>
+                            <div class="ans-line"><span class="ans-key">19. ②</span> by accident = 우연히, 실수로.</div>
+                            <div class="ans-line"><span class="ans-key">20. ②</span> Travis는 정해진 길(path)을 벗어나지 말라고 엄격히 경고함.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function toggleAnswers() {
+            const sec = document.getElementById('answer-section');
+            const btn = document.getElementById('btn-toggle-ans');
+            const isHidden = sec.classList.toggle('hidden-answers');
+            btn.textContent = isHidden ? '👁️ 정답지 보이기' : '👁️ 정답지 숨기기';
+        }
+    </script>
+</body>
+</html>
