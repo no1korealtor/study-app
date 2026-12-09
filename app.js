@@ -304,6 +304,8 @@ const supabaseUrl = 'https://clzrbyplzjdrrscctcsl.supabase.co'
             quizBankState.rewardedExamIds = Array.isArray(savedQuizState.rewardedExamIds) ? savedQuizState.rewardedExamIds : [];
             quizBankState.completedWorkbookIds = Array.isArray(savedQuizState.completedWorkbookIds) ? savedQuizState.completedWorkbookIds : [];
             quizBankState.workbookCompletedDates = (savedQuizState.workbookCompletedDates && typeof savedQuizState.workbookCompletedDates === 'object') ? savedQuizState.workbookCompletedDates : {};
+            quizBankState.workbookDailyPlans = (savedQuizState.workbookDailyPlans && typeof savedQuizState.workbookDailyPlans === 'object') ? savedQuizState.workbookDailyPlans : {};
+            quizBankState.wbRemovedIds = Array.isArray(savedQuizState.wbRemovedIds) ? savedQuizState.wbRemovedIds : [];
             if (savedQuizState.todayDate === todayStr) {
                 quizBankState.todayAnswered = savedQuizState.todayAnswered || 0;
             } else {
@@ -584,10 +586,24 @@ const supabaseUrl = 'https://clzrbyplzjdrrscctcsl.supabase.co'
 
         let quizBankSyncTimer = null;
 
+        function pruneWorkbookDailyPlans(plansObj) {
+            if (!plansObj || typeof plansObj !== 'object') return {};
+            const keys = Object.keys(plansObj).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k)).sort().slice(-7);
+            const out = {};
+            keys.forEach(k => {
+                if (Array.isArray(plansObj[k]) && plansObj[k].length > 0) {
+                    out[k] = plansObj[k];
+                }
+            });
+            return out;
+        }
+
         async function saveQuizBankToSupabase() {
             if (!userNickname || userNickname === '아빠' || userNickname === '희진부모') return;
             try {
                 const syncWordKey = `QUIZ_BANK_SYNC_${userNickname}`;
+                const prunedPlans = pruneWorkbookDailyPlans(quizBankState.workbookDailyPlans);
+                quizBankState.workbookDailyPlans = prunedPlans;
                 const payload = JSON.stringify({
                     totalAnswered: quizBankState.totalAnswered || 0,
                     currentPoints: quizBankState.currentPoints || 0,
@@ -596,6 +612,8 @@ const supabaseUrl = 'https://clzrbyplzjdrrscctcsl.supabase.co'
                     rewardedExamIds: Array.isArray(quizBankState.rewardedExamIds) ? quizBankState.rewardedExamIds : [],
                     completedWorkbookIds: Array.isArray(quizBankState.completedWorkbookIds) ? quizBankState.completedWorkbookIds : [],
                     workbookCompletedDates: (quizBankState.workbookCompletedDates && typeof quizBankState.workbookCompletedDates === 'object') ? quizBankState.workbookCompletedDates : {},
+                    workbookDailyPlans: prunedPlans,
+                    wbRemovedIds: Array.isArray(quizBankState.wbRemovedIds) ? quizBankState.wbRemovedIds : [],
                     updatedAt: new Date().toISOString()
                 });
                 const { data: existing } = await supabaseClient
@@ -639,25 +657,37 @@ const supabaseUrl = 'https://clzrbyplzjdrrscctcsl.supabase.co'
                 const remote = typeof data[0].meaning === 'string' ? JSON.parse(data[0].meaning) : data[0].meaning;
                 if (!remote) return false;
 
-                // 보상 완료된 기말고사 문제 ID & 워크북 정복 목록은 로컬+클라우드 합집합으로 안전하게 유지
+                // 보상 완료된 기말고사 문제 ID & 워크북 정복 목록은 로컬+클라우드 합집합으로 안전하게 유지 (단, 아빠가 명시적으로 해제한 항목은 반영)
                 const localIds = Array.isArray(quizBankState.rewardedExamIds) ? quizBankState.rewardedExamIds : [];
                 const remoteIds = Array.isArray(remote.rewardedExamIds) ? remote.rewardedExamIds : [];
                 const mergedIds = Array.from(new Set([...localIds, ...remoteIds]));
 
+                const remoteRemovedSet = new Set(Array.isArray(remote.wbRemovedIds) ? remote.wbRemovedIds : []);
                 const localWbIds = Array.isArray(quizBankState.completedWorkbookIds) ? quizBankState.completedWorkbookIds : [];
                 const remoteWbIds = Array.isArray(remote.completedWorkbookIds) ? remote.completedWorkbookIds : [];
-                const mergedWbIds = Array.from(new Set([...localWbIds, ...remoteWbIds]));
+                const mergedWbIds = Array.from(new Set([
+                    ...localWbIds.filter(id => !remoteRemovedSet.has(id)),
+                    ...remoteWbIds
+                ]));
 
                 const mergedWbDates = {
                     ...(remote.workbookCompletedDates && typeof remote.workbookCompletedDates === 'object' ? remote.workbookCompletedDates : {}),
                     ...(quizBankState.workbookCompletedDates && typeof quizBankState.workbookCompletedDates === 'object' ? quizBankState.workbookCompletedDates : {})
                 };
+                remoteRemovedSet.forEach(id => {
+                    if (!remoteWbIds.includes(id)) delete mergedWbDates[id];
+                });
+
+                const mergedPlans = pruneWorkbookDailyPlans({
+                    ...(quizBankState.workbookDailyPlans && typeof quizBankState.workbookDailyPlans === 'object' ? quizBankState.workbookDailyPlans : {}),
+                    ...(remote.workbookDailyPlans && typeof remote.workbookDailyPlans === 'object' ? remote.workbookDailyPlans : {})
+                });
 
                 const localTotal = quizBankState.totalAnswered || 0;
                 const remoteTotal = remote.totalAnswered || 0;
                 const todayStr = getLocalDateStr(new Date());
 
-                if (remoteTotal > localTotal || (remoteTotal === localTotal && (remote.currentPoints || 0) > (quizBankState.currentPoints || 0)) || mergedWbIds.length > localWbIds.length) {
+                if (remoteTotal > localTotal || (remoteTotal === localTotal && (remote.currentPoints || 0) > (quizBankState.currentPoints || 0)) || mergedWbIds.length !== localWbIds.length) {
                     quizBankState.totalAnswered = Math.max(localTotal, remoteTotal);
                     quizBankState.currentPoints = Math.max(quizBankState.currentPoints || 0, remote.currentPoints || 0);
                     if (remote.todayDate === todayStr) {
@@ -668,6 +698,8 @@ const supabaseUrl = 'https://clzrbyplzjdrrscctcsl.supabase.co'
                 quizBankState.rewardedExamIds = mergedIds;
                 quizBankState.completedWorkbookIds = mergedWbIds;
                 quizBankState.workbookCompletedDates = mergedWbDates;
+                quizBankState.workbookDailyPlans = mergedPlans;
+                quizBankState.wbRemovedIds = Array.from(remoteRemovedSet);
                 localStorage.setItem('studyQuizState_' + userNickname, JSON.stringify(quizBankState));
                 return true;
             } catch (e) {
@@ -900,8 +932,8 @@ const supabaseUrl = 'https://clzrbyplzjdrrscctcsl.supabase.co'
                 // 기기 간 저금통·기말고사 적립 완료 문제 목록 동기화
                 const bankSynced = await loadQuizBankFromSupabase();
 
-                // Supabase study_logs에서 과거 퀴즈 기록 로드 (기말고사 전용 최신순 500건 + 상식/복습 최신순 400건 분리 조회하여 400건 초과 누락 원천 차단!)
-                const [examLogsRes, commonLogsRes] = await Promise.all([
+                // Supabase study_logs에서 과거 퀴즈 기록 및 워크북 정복 기록 로드
+                const [examLogsRes, commonLogsRes, wbDoneLogsRes] = await Promise.all([
                     supabaseClient
                         .from('study_logs')
                         .select('*')
@@ -915,8 +947,43 @@ const supabaseUrl = 'https://clzrbyplzjdrrscctcsl.supabase.co'
                         .eq('creator', userNickname)
                         .in('subject', ['COMMON_QUIZ', 'REVIEW_QUIZ'])
                         .order('created_at', { ascending: false })
-                        .limit(400)
+                        .limit(400),
+                    supabaseClient
+                        .from('study_logs')
+                        .select('detail,created_at')
+                        .eq('creator', userNickname)
+                        .eq('subject', 'WORKBOOK_DONE')
+                        .order('created_at', { ascending: true })
+                        .limit(100)
                 ]);
+
+                let wbLogChanged = false;
+                if (!wbDoneLogsRes.error && Array.isArray(wbDoneLogsRes.data) && wbDoneLogsRes.data.length > 0) {
+                    const removedSet = new Set(Array.isArray(quizBankState.wbRemovedIds) ? quizBankState.wbRemovedIds : []);
+                    const wbIdSet = new Set(Array.isArray(quizBankState.completedWorkbookIds) ? quizBankState.completedWorkbookIds : []);
+                    if (!quizBankState.workbookCompletedDates || typeof quizBankState.workbookCompletedDates !== 'object') {
+                        quizBankState.workbookCompletedDates = {};
+                    }
+                    wbDoneLogsRes.data.forEach(row => {
+                        try {
+                            const d = typeof row.detail === 'string' ? JSON.parse(row.detail) : row.detail;
+                            if (d && d.topicId && !removedSet.has(d.topicId)) {
+                                if (!wbIdSet.has(d.topicId)) {
+                                    wbIdSet.add(d.topicId);
+                                    wbLogChanged = true;
+                                }
+                                if (!quizBankState.workbookCompletedDates[d.topicId]) {
+                                    quizBankState.workbookCompletedDates[d.topicId] = d.date || (row.created_at ? getLocalDateStr(new Date(row.created_at)) : '');
+                                    wbLogChanged = true;
+                                }
+                            }
+                        } catch (e) {}
+                    });
+                    if (wbLogChanged) {
+                        quizBankState.completedWorkbookIds = Array.from(wbIdSet);
+                        localStorage.setItem('studyQuizState_' + userNickname, JSON.stringify(quizBankState));
+                    }
+                }
 
                 const error = examLogsRes.error && commonLogsRes.error ? examLogsRes.error : null;
                 const combinedRows = [
@@ -929,7 +996,7 @@ const supabaseUrl = 'https://clzrbyplzjdrrscctcsl.supabase.co'
                     const localRecords = UniversalReviewManager.loadRecords(userNickname);
                     const aggregated = {};
                     const rewardedFromLogs = new Set(Array.isArray(quizBankState.rewardedExamIds) ? quizBankState.rewardedExamIds : []);
-                    let changed = !!bankSynced;
+                    let changed = !!bankSynced || wbLogChanged;
 
                     data.forEach(row => {
                         let detailObj = null;
@@ -1077,6 +1144,12 @@ const supabaseUrl = 'https://clzrbyplzjdrrscctcsl.supabase.co'
                     }
                 } else {
                     hasReviewSynced = true;
+                    if ((bankSynced || wbLogChanged) && typeof invalidateDailyWorkbookPlanIfFresh === 'function') {
+                        invalidateDailyWorkbookPlanIfFresh();
+                    }
+                    if ((bankSynced || wbLogChanged) && (currentMainTab === 'review' || currentMainTab === 'exam')) {
+                        renderCard();
+                    }
                 }
             } catch (err) {
                 console.error('[syncReviewHistoryFromSupabase] error:', err);
@@ -3248,23 +3321,161 @@ const supabaseUrl = 'https://clzrbyplzjdrrscctcsl.supabase.co'
         let wbSession = null;
         let wbShowAllMap = false;
         let wbMapSubjectFilter = '전체';
+        let dadWbRotationOffset = 0;
 
-        function getWorkbookDailyPlanStorageKey(user) {
+        const WB_DAILY_PLAN_VERSION = 2;
+
+        function getOffsetDateStr(baseDateStr, offsetDays) {
+            try {
+                const parts = String(baseDateStr || getLocalDateStr(new Date())).split('-').map(Number);
+                const d = new Date(parts[0], (parts[1] || 1) - 1, (parts[2] || 1) + offsetDays);
+                return getLocalDateStr(d);
+            } catch (e) {
+                return getLocalDateStr(new Date());
+            }
+        }
+
+        function getWorkbookDayIndex(dateStr) {
+            try {
+                const parts = String(dateStr || getLocalDateStr(new Date())).split('-').map(Number);
+                const targetUtc = Date.UTC(parts[0], (parts[1] || 1) - 1, parts[2] || 1);
+                const baseUtc = Date.UTC(2026, 11, 8); // 2026-12-08 기준일 (Day 0)
+                return Math.max(0, Math.floor((targetUtc - baseUtc) / 86400000));
+            } catch (e) {
+                return 0;
+            }
+        }
+
+        function getWorkbookDailyPlanStorageKey(user, dateStr) {
             const u = user || userNickname || '아람';
-            return `study_wb_daily_plan_${u}_${getLocalDateStr(new Date())}`;
+            const d = dateStr || getLocalDateStr(new Date());
+            return `study_wb_daily_plan_${u}_${d}`;
         }
 
         function invalidateDailyWorkbookPlanIfFresh() {
             try {
-                const key = getWorkbookDailyPlanStorageKey();
+                const todayStr = getLocalDateStr(new Date());
+                const key = getWorkbookDailyPlanStorageKey(null, todayStr);
                 const raw = localStorage.getItem(key);
                 if (!raw) return;
                 const parsed = JSON.parse(raw);
-                // 동기화 전 빈 기록으로 생성된 오늘 추천이면 최신 Supabase 로그 기준으로 1회 자동 재계산
-                if (parsed && parsed.synced === false) {
+                const completedIds = new Set(Array.isArray(quizBankState.completedWorkbookIds) ? quizBankState.completedWorkbookIds : []);
+                const completedDates = (quizBankState.workbookCompletedDates && typeof quizBankState.workbookCompletedDates === 'object')
+                    ? quizBankState.workbookCompletedDates : {};
+                const hasCompletedBeforeToday = Array.isArray(parsed?.ids) && parsed.ids.some(id => completedIds.has(id) && completedDates[id] && completedDates[id] !== todayStr);
+                // 구버전 캐시, 동기화 전 빈 기록 캐시, 어제 이전 완료 주제가 포함된 캐시는 자동 갱신
+                if (!parsed || parsed.planVersion !== WB_DAILY_PLAN_VERSION || parsed.synced === false || hasCompletedBeforeToday) {
                     localStorage.removeItem(key);
                 }
             } catch (e) {}
+        }
+
+        function pickOneWorkbookSet(pool) {
+            if (!Array.isArray(pool) || pool.length === 0) return [];
+            const getWrongs = c => (c.wrongAttempts !== undefined ? c.wrongAttempts : (c.wrong || 0));
+            const getUnsolved = c => (c.unsolvedWrongCount !== undefined ? c.unsolvedWrongCount : (c.unsolved || 0));
+
+            // 🥇 필수 1 (약점 격파): 오답이 있는 단원 중 weaknessScore 최고 1위 (오답 없으면 전체 최고 점수)
+            const withWrongs = pool.filter(c => getWrongs(c) > 0 || getUnsolved(c) > 0);
+            const slot1Pool = withWrongs.length > 0 ? withWrongs : pool;
+            const slot1 = [...slot1Pool].sort((a, b) => (b.weaknessScore - a.weaknessScore) || a.topic.id.localeCompare(b.topic.id))[0];
+            if (!slot1) return [];
+
+            // 🥈 필수 2 (사각지대/임박 공략): 1번과 다른 과목 중에서 blindSpotScore + 약점 가중 최고
+            const restAfter1 = pool.filter(c => c.topic.id !== slot1.topic.id);
+            const diffSubj2 = restAfter1.filter(c => c.topic.subject !== slot1.topic.subject);
+            const slot2Pool = diffSubj2.length > 0 ? diffSubj2 : restAfter1;
+            const slot2 = [...slot2Pool].sort((a, b) => {
+                const sa = a.blindSpotScore + a.weaknessScore * 0.42;
+                const sb = b.blindSpotScore + b.weaknessScore * 0.42;
+                return (sb - sa) || a.topic.id.localeCompare(b.topic.id);
+            })[0];
+
+            // ⭐ 보너스 +1 (탄력 도전): 1·2번과 다른 과목 우선, 종합 우선순위 1위
+            const usedIds = new Set([slot1?.topic.id, slot2?.topic.id].filter(Boolean));
+            const usedSubjs = new Set([slot1?.topic.subject, slot2?.topic.subject].filter(Boolean));
+            const restAfter2 = pool.filter(c => !usedIds.has(c.topic.id));
+            const diffSubj3 = restAfter2.filter(c => !usedSubjs.has(c.topic.subject));
+            const slot3Pool = diffSubj3.length > 0 ? diffSubj3 : restAfter2;
+            const slot3 = [...slot3Pool].sort((a, b) => {
+                const sa = Math.max(a.weaknessScore, a.blindSpotScore);
+                const sb = Math.max(b.weaknessScore, b.blindSpotScore);
+                return (sb - sa) || a.topic.id.localeCompare(b.topic.id);
+            })[0];
+
+            return [slot1, slot2, slot3].filter(Boolean);
+        }
+
+        function pickDailyWorkbookSlots(analyzed, opts = {}) {
+            const dateStr = opts.dateStr || getLocalDateStr(new Date());
+            const rotationOffset = Math.max(0, Number(opts.rotationOffset) || 0);
+            const yesterdayExcludeSet = new Set(Array.isArray(opts.yesterdayIds) ? opts.yesterdayIds : []);
+            const currentExcludeSet = new Set(Array.isArray(opts.currentIds) ? opts.currentIds : []);
+
+            // 어제 이전에 이미 정복한 주제는 제외하고, 미정복 + 오늘 정복한 주제 후보군에서 선정
+            let baseCandidates = analyzed.filter(a => !a.isCompleted || a.completedToday);
+            if (baseCandidates.length < 3) {
+                baseCandidates = [...analyzed];
+            }
+
+            // 후보군을 3개씩 겹치지 않는 우선순위 세트(Wave)로 분할
+            const waves = [];
+            let remaining = [...baseCandidates];
+            while (remaining.length >= 3) {
+                const set = pickOneWorkbookSet(remaining);
+                if (set.length < 3) break;
+                waves.push(set);
+                const pickedSet = new Set(set.map(x => x.topic.id));
+                remaining = remaining.filter(x => !pickedSet.has(x.topic.id));
+            }
+            if (remaining.length > 0 && baseCandidates.length >= 3) {
+                const remIds = new Set(remaining.map(x => x.topic.id));
+                const fillers = baseCandidates.filter(x => !remIds.has(x.topic.id));
+                const extra = pickOneWorkbookSet(fillers);
+                const combined = [...remaining, ...extra].slice(0, 3);
+                if (combined.length >= 2) waves.push(combined);
+            }
+            if (waves.length === 0) {
+                return { picked: pickOneWorkbookSet(baseCandidates), waveIdx: 0, totalWaves: 1 };
+            }
+
+            // 날짜별 자동 순환 인덱스 (이미 완료된 세트 수만큼 보정하여 완료한 경우 건너뛰기 방지)
+            const completedBeforeToday = analyzed.filter(a => a.isCompleted && !a.completedToday).length;
+            const dayIdx = getWorkbookDayIndex(dateStr);
+            const autoWaveIdx = Math.max(0, dayIdx - Math.floor(completedBeforeToday / 3)) % waves.length;
+
+            let chosenIdx = (autoWaveIdx + rotationOffset) % waves.length;
+
+            // 수동 교체(rotationOffset > 0) 시 현재 화면과 동일한 세트면 다음 세트로 이동
+            if (rotationOffset > 0 && currentExcludeSet.size > 0 && waves.length > 1) {
+                const overlapsAll = waves[chosenIdx].every(x => currentExcludeSet.has(x.topic.id));
+                if (overlapsAll) {
+                    chosenIdx = (chosenIdx + 1) % waves.length;
+                }
+            } else if (rotationOffset === 0 && yesterdayExcludeSet.size > 0 && waves.length > 1) {
+                // 자동 선정 시 어제 추천했던 주제와 겹치면 겹침이 가장 적은 다음 세트를 선택
+                const overlapCount = idx => waves[idx].filter(x => yesterdayExcludeSet.has(x.topic.id)).length;
+                if (overlapCount(chosenIdx) > 0) {
+                    let bestIdx = chosenIdx;
+                    let bestOverlap = overlapCount(chosenIdx);
+                    for (let step = 1; step < waves.length; step++) {
+                        const candIdx = (chosenIdx + step) % waves.length;
+                        const ov = overlapCount(candIdx);
+                        if (ov < bestOverlap) {
+                            bestOverlap = ov;
+                            bestIdx = candIdx;
+                            if (ov === 0) break;
+                        }
+                    }
+                    chosenIdx = bestIdx;
+                }
+            }
+
+            return {
+                picked: waves[chosenIdx],
+                waveIdx: chosenIdx,
+                totalWaves: waves.length
+            };
         }
 
         function getWorkbookTopicPool(topic) {
@@ -3395,68 +3606,90 @@ const supabaseUrl = 'https://clzrbyplzjdrrscctcsl.supabase.co'
             });
         }
 
-        function getDailyWorkbookPlan(forceRefresh = false) {
+        function getDailyWorkbookPlan(forceRefresh = false, rotateNext = false) {
             const analyzed = analyzeWorkbookTopics();
             const byId = {};
             analyzed.forEach(item => { byId[item.topic.id] = item; });
 
-            const key = getWorkbookDailyPlanStorageKey();
-            let pickedIds = null;
+            const activeUser = userNickname || '아람';
+            const todayStr = getLocalDateStr(new Date());
+            const yesterdayStr = getOffsetDateStr(todayStr, -1);
+            const key = getWorkbookDailyPlanStorageKey(activeUser, todayStr);
 
-            if (!forceRefresh) {
-                try {
-                    const raw = localStorage.getItem(key);
-                    if (raw) {
-                        const saved = JSON.parse(raw);
-                        if (saved && Array.isArray(saved.ids) && saved.ids.length >= 2 && saved.ids.every(id => byId[id])) {
-                            pickedIds = saved.ids;
-                        }
+            let prevSaved = null;
+            try {
+                const raw = localStorage.getItem(key);
+                if (raw) prevSaved = JSON.parse(raw);
+            } catch (e) {}
+
+            let pickedIds = null;
+            let rotationOffset = (prevSaved && Number.isFinite(prevSaved.rotationOffset)) ? prevSaved.rotationOffset : 0;
+
+            if (!forceRefresh && !rotateNext && prevSaved && prevSaved.planVersion === WB_DAILY_PLAN_VERSION) {
+                if (Array.isArray(prevSaved.ids) && prevSaved.ids.length >= 2 && prevSaved.ids.every(id => byId[id])) {
+                    const hasCompletedBeforeToday = prevSaved.ids.some(id => byId[id].isCompleted && !byId[id].completedToday);
+                    if (!hasCompletedBeforeToday) {
+                        pickedIds = prevSaved.ids;
                     }
-                } catch (e) {}
+                }
             }
 
             if (!pickedIds) {
-                // 어제 이전에 이미 정복한 주제는 제외하고, 미정복 + 오늘 정복한 주제 후보군에서 선정
-                let candidates = analyzed.filter(a => !a.isCompleted || a.completedToday);
-                if (candidates.length < 3) {
-                    candidates = [...analyzed];
+                if (rotateNext) {
+                    rotationOffset = rotationOffset + 1;
                 }
 
-                // 🥇 필수 1 (약점 격파): 오답이 있는 단원 중 weaknessScore 최고 1위 (오답 없으면 전체 최고 점수)
-                const withWrongs = candidates.filter(c => c.wrongAttempts > 0 || c.unsolvedWrongCount > 0);
-                const slot1Pool = withWrongs.length > 0 ? withWrongs : candidates;
-                const slot1 = [...slot1Pool].sort((a, b) => b.weaknessScore - a.weaknessScore)[0];
+                // 어제 추천됐던 주제 ID 수집 (로컬 캐시 + 클라우드 동기화 기록)
+                const yesterdayIdSet = new Set();
+                try {
+                    const yRaw = localStorage.getItem(getWorkbookDailyPlanStorageKey(activeUser, yesterdayStr));
+                    if (yRaw) {
+                        const yParsed = JSON.parse(yRaw);
+                        if (yParsed && Array.isArray(yParsed.ids)) yParsed.ids.forEach(id => yesterdayIdSet.add(id));
+                    }
+                } catch (e) {}
+                if (quizBankState.workbookDailyPlans && Array.isArray(quizBankState.workbookDailyPlans[yesterdayStr])) {
+                    quizBankState.workbookDailyPlans[yesterdayStr].forEach(id => yesterdayIdSet.add(id));
+                }
 
-                // 🥈 필수 2 (사각지대/임박 공략): 1번과 다른 과목 중에서 blindSpotScore + 약점 가중 최고
-                const restAfter1 = candidates.filter(c => c.topic.id !== slot1.topic.id);
-                const diffSubj2 = restAfter1.filter(c => c.topic.subject !== slot1.topic.subject);
-                const slot2Pool = diffSubj2.length > 0 ? diffSubj2 : restAfter1;
-                const slot2 = [...slot2Pool].sort((a, b) => {
-                    const sa = a.blindSpotScore + a.weaknessScore * 0.42;
-                    const sb = b.blindSpotScore + b.weaknessScore * 0.42;
-                    return sb - sa;
-                })[0];
+                const prevIds = (prevSaved && Array.isArray(prevSaved.ids)) ? prevSaved.ids : [];
+                const pickRes = pickDailyWorkbookSlots(analyzed, {
+                    dateStr: todayStr,
+                    yesterdayIds: Array.from(yesterdayIdSet),
+                    currentIds: rotateNext ? prevIds : [],
+                    rotationOffset
+                });
 
-                // ⭐ 보너스 +1 (탄력 도전): 1·2번과 다른 과목 우선, 종합 우선순위 1위
-                const usedIds = new Set([slot1?.topic.id, slot2?.topic.id].filter(Boolean));
-                const usedSubjs = new Set([slot1?.topic.subject, slot2?.topic.subject].filter(Boolean));
-                const restAfter2 = candidates.filter(c => !usedIds.has(c.topic.id));
-                const diffSubj3 = restAfter2.filter(c => !usedSubjs.has(c.topic.subject));
-                const slot3Pool = diffSubj3.length > 0 ? diffSubj3 : restAfter2;
-                const slot3 = [...slot3Pool].sort((a, b) => {
-                    const sa = Math.max(a.weaknessScore, a.blindSpotScore);
-                    const sb = Math.max(b.weaknessScore, b.blindSpotScore);
-                    return sb - sa;
-                })[0];
-
-                pickedIds = [slot1, slot2, slot3].filter(Boolean).map(x => x.topic.id);
+                pickedIds = pickRes.picked.map(x => x.topic.id);
                 try {
                     localStorage.setItem(key, JSON.stringify({
+                        planVersion: WB_DAILY_PLAN_VERSION,
                         ids: pickedIds,
                         synced: !!hasReviewSynced,
+                        rotationOffset,
                         createdAt: new Date().toISOString()
                     }));
                 } catch (e) {}
+
+                // 클라우드 동기화용 일별 추천 이력 갱신 (다른 기기·아빠 인쇄와 일치)
+                if (activeUser && activeUser !== '아빠' && activeUser !== '희진부모') {
+                    if (!quizBankState.workbookDailyPlans || typeof quizBankState.workbookDailyPlans !== 'object') {
+                        quizBankState.workbookDailyPlans = {};
+                    }
+                    const prevCloud = quizBankState.workbookDailyPlans[todayStr];
+                    const planChanged = !Array.isArray(prevCloud) || prevCloud.join(',') !== pickedIds.join(',');
+                    if (planChanged) {
+                        quizBankState.workbookDailyPlans[todayStr] = pickedIds;
+                        quizBankState.workbookDailyPlans = pruneWorkbookDailyPlans(quizBankState.workbookDailyPlans);
+                        try {
+                            localStorage.setItem('studyQuizState_' + activeUser, JSON.stringify(quizBankState));
+                        } catch (e) {}
+                        if (hasReviewSynced) {
+                            if (quizBankSyncTimer) clearTimeout(quizBankSyncTimer);
+                            quizBankSyncTimer = setTimeout(() => { saveQuizBankToSupabase(); }, 800);
+                        }
+                    }
+                }
             }
 
             const slots = pickedIds.map((id, idx) => {
@@ -3482,12 +3715,13 @@ const supabaseUrl = 'https://clzrbyplzjdrrscctcsl.supabase.co'
                 bonusDone,
                 totalConquered,
                 totalTopics,
-                d1ReliefPct
+                d1ReliefPct,
+                rotationOffset
             };
         }
 
         function refreshDailyWorkbookPlan() {
-            getDailyWorkbookPlan(true);
+            getDailyWorkbookPlan(true, true);
             renderCard();
         }
 
@@ -3637,12 +3871,13 @@ const supabaseUrl = 'https://clzrbyplzjdrrscctcsl.supabase.co'
                         isCorrect: isCorrect,
                         explanation: quiz.explanation
                     });
-                    await supabaseClient.from('study_logs').insert([{
+                    const { error: wbCheckLogErr } = await supabaseClient.from('study_logs').insert([{
                         subject: 'EXAM_QUIZ',
-                        word: `[워크북:${quiz.subject}] ${(quiz.question || '').substring(0, 42)}`,
+                        content: `[워크북:${quiz.subject}] ${(quiz.question || '').substring(0, 42)}`,
                         detail: logDetail,
                         creator: userNickname || '아람'
                     }]);
+                    if (wbCheckLogErr) console.error('[selectWbCheckOption log error]', wbCheckLogErr);
                 } catch (e) {
                     console.error('[selectWbCheckOption log error]', e);
                 }
@@ -3661,6 +3896,9 @@ const supabaseUrl = 'https://clzrbyplzjdrrscctcsl.supabase.co'
             }
             if (!quizBankState.workbookCompletedDates || typeof quizBankState.workbookCompletedDates !== 'object') {
                 quizBankState.workbookCompletedDates = {};
+            }
+            if (Array.isArray(quizBankState.wbRemovedIds)) {
+                quizBankState.wbRemovedIds = quizBankState.wbRemovedIds.filter(id => id !== topic.id);
             }
 
             const alreadyConquered = quizBankState.completedWorkbookIds.includes(topic.id);
@@ -3685,11 +3923,17 @@ const supabaseUrl = 'https://clzrbyplzjdrrscctcsl.supabase.co'
                     wbSession.rewardStatus = 'done_no_reward';
                 }
                 saveStats();
+                // 디바운스 대기 중 탭 종료로 유실되지 않도록 클라우드 즉시 동기화
+                if (quizBankSyncTimer) {
+                    clearTimeout(quizBankSyncTimer);
+                    quizBankSyncTimer = null;
+                }
+                saveQuizBankToSupabase();
 
                 // 클라우드 기록은 비동기 백그라운드로 저장 (축하 화면 즉시 표시!)
                 supabaseClient.from('study_logs').insert([{
                     subject: 'WORKBOOK_DONE',
-                    word: `[워크북 정복] ${topic.subject} · ${topic.title}`,
+                    content: `[워크북 정복] ${topic.subject} · ${topic.title}`,
                     detail: JSON.stringify({
                         topicId: topic.id,
                         subject: topic.subject,
@@ -3698,7 +3942,9 @@ const supabaseUrl = 'https://clzrbyplzjdrrscctcsl.supabase.co'
                         rewardWon: wbSession.rewardWon
                     }),
                     creator: userNickname || '아람'
-                }]).then(() => {}).catch(e => {
+                }]).then(({ error }) => {
+                    if (error) console.error('[completeWorkbookTopic log error]', error);
+                }).catch(e => {
                     console.error('[completeWorkbookTopic log error]', e);
                 });
             } else {
@@ -3828,7 +4074,7 @@ const supabaseUrl = 'https://clzrbyplzjdrrscctcsl.supabase.co'
         // ===================================================
         // 📊 전 과목 학습 데이터 정밀 분석 리포트 & A4 1장 인쇄 엔진
         // ===================================================
-        function buildFullExamReportFromRecords(studentName, qStats, dateCounts = {}, totalLogs = 0, wbDoneIds = []) {
+        function buildFullExamReportFromRecords(studentName, qStats, dateCounts = {}, totalLogs = 0, wbDoneIds = [], wbMeta = {}) {
             const pool = (typeof EXAM_QUIZ_POOL !== 'undefined' && Array.isArray(EXAM_QUIZ_POOL)) ? EXAM_QUIZ_POOL : [];
             const subjectOrder = ['국어', '과학', '역사', '영어', '수학', '한문'];
             const subjectDayMap = { '국어': '1일차(12/14)', '과학': '1일차(12/14)', '역사': '2일차(12/15)', '영어': '2일차(12/15)', '수학': '3일차(12/16)', '한문': '3일차(12/16)' };
@@ -3971,10 +4217,16 @@ const supabaseUrl = 'https://clzrbyplzjdrrscctcsl.supabase.co'
                 s.isHighestAcc = (maxAcc !== null && s.accuracy === maxAcc && minAcc < maxAcc);
             });
 
-            // 16대 워크북 기준 실시간 AI 2+1 추천 계산
+            // 16대 워크북 기준 실시간 AI 2+1 추천 계산 (날짜별 자동 순환 + 어제 추천 제외 + 수동 세트 전환 지원)
             const topics = (typeof EXAM_WORKBOOK_TOPICS !== 'undefined' && Array.isArray(EXAM_WORKBOOK_TOPICS))
                 ? EXAM_WORKBOOK_TOPICS : [];
+            const todayStr = getLocalDateStr(new Date());
+            const yesterdayStr = getOffsetDateStr(todayStr, -1);
             const wbDoneSet = new Set(Array.isArray(wbDoneIds) ? wbDoneIds : []);
+            const wbCompletedDates = (wbMeta && wbMeta.completedDates && typeof wbMeta.completedDates === 'object') ? wbMeta.completedDates : {};
+            const wbDailyPlans = (wbMeta && wbMeta.dailyPlans && typeof wbMeta.dailyPlans === 'object') ? wbMeta.dailyPlans : {};
+            const rotationOffset = Math.max(0, Number(wbMeta && wbMeta.rotationOffset) || 0);
+
             const analyzedTopics = topics.map(topic => {
                 const qPool = getWorkbookTopicPool(topic);
                 let attempted = 0, correct = 0, wrong = 0, unsolved = 0;
@@ -3993,6 +4245,8 @@ const supabaseUrl = 'https://clzrbyplzjdrrscctcsl.supabase.co'
                 const unseenRatio = total > 0 ? (total - attempted) / total : 0;
                 const urgency = getWorkbookExamDayUrgency(topic.examDay);
                 const isCompleted = wbDoneSet.has(topic.id);
+                const completedDate = wbCompletedDates[topic.id] || '';
+                const completedToday = isCompleted && completedDate === todayStr;
                 const weaknessScore = unsolved * 38 + wrong * 11 + (accuracy !== null ? (100 - accuracy) * 0.65 : 0) + urgency;
                 const blindSpotScore = unseenRatio * 52 + urgency * 1.45 + unsolved * 22 + wrong * 4;
                 const badge = (wrong >= 5 || unsolved > 0)
@@ -4000,23 +4254,41 @@ const supabaseUrl = 'https://clzrbyplzjdrrscctcsl.supabase.co'
                     : (attempted <= 1 && total > 0
                         ? `🧭 미시도 사각지대 (${attempted}/${total})`
                         : `📘 ${topic.examDay}일차 핵심 (진도 ${attempted}/${total})`);
-                return { topic, total, attempted, wrong, unsolved, accuracy, weaknessScore, blindSpotScore, isCompleted, badge };
+                return {
+                    topic, total, attempted, wrong, unsolved, accuracy,
+                    weaknessScore, blindSpotScore, isCompleted, completedDate, completedToday, badge
+                };
             });
 
-            let wbCand = analyzedTopics.filter(a => !a.isCompleted);
-            if (wbCand.length < 3) wbCand = [...analyzedTopics];
-            const withWr = wbCand.filter(c => c.wrong > 0 || c.unsolved > 0);
-            const s1 = [...(withWr.length > 0 ? withWr : wbCand)].sort((a, b) => b.weaknessScore - a.weaknessScore)[0];
-            const r1 = wbCand.filter(c => s1 && c.topic.id !== s1.topic.id);
-            const d2 = r1.filter(c => s1 && c.topic.subject !== s1.topic.subject);
-            const s2 = [...(d2.length > 0 ? d2 : r1)].sort((a, b) => (b.blindSpotScore + b.weaknessScore * 0.42) - (a.blindSpotScore + a.weaknessScore * 0.42))[0];
-            const uIds = new Set([s1?.topic.id, s2?.topic.id].filter(Boolean));
-            const uSubj = new Set([s1?.topic.subject, s2?.topic.subject].filter(Boolean));
-            const r2 = wbCand.filter(c => !uIds.has(c.topic.id));
-            const d3 = r2.filter(c => !uSubj.has(c.topic.subject));
-            const s3 = [...(d3.length > 0 ? d3 : r2)].sort((a, b) => Math.max(b.weaknessScore, b.blindSpotScore) - Math.max(a.weaknessScore, a.blindSpotScore))[0];
+            const analyzedById = {};
+            analyzedTopics.forEach(a => { analyzedById[a.topic.id] = a; });
 
-            const recommendedSlots = [s1, s2, s3].filter(Boolean).map((item, idx) => ({
+            let chosenItems = null;
+            let setWaveIdx = 0;
+            let setTotalWaves = 1;
+
+            // 수동 세트 전환이 아니고 학생 앱에서 오늘 생성된 최신 계획이 있으면 그대로 일치시킴
+            const savedTodayPlan = wbDailyPlans[todayStr];
+            if (rotationOffset === 0 && Array.isArray(savedTodayPlan) && savedTodayPlan.length >= 2 && savedTodayPlan.every(id => analyzedById[id])) {
+                const hasCompletedBeforeToday = savedTodayPlan.some(id => analyzedById[id].isCompleted && !analyzedById[id].completedToday);
+                if (!hasCompletedBeforeToday) {
+                    chosenItems = savedTodayPlan.map(id => analyzedById[id]);
+                }
+            }
+
+            if (!chosenItems) {
+                const yesterdayIds = Array.isArray(wbDailyPlans[yesterdayStr]) ? wbDailyPlans[yesterdayStr] : [];
+                const pickRes = pickDailyWorkbookSlots(analyzedTopics, {
+                    dateStr: todayStr,
+                    yesterdayIds,
+                    rotationOffset
+                });
+                chosenItems = pickRes.picked;
+                setWaveIdx = pickRes.waveIdx;
+                setTotalWaves = pickRes.totalWaves;
+            }
+
+            const recommendedSlots = chosenItems.filter(Boolean).map((item, idx) => ({
                 ...item,
                 roleLabel: idx === 0 ? '🔥 필수 1 · 약점 격파' : (idx === 1 ? '🧭 필수 2 · 사각지대/임박' : '⭐ 보너스 +1 · 탄력 도전'),
                 roleType: idx < 2 ? 'required' : 'bonus'
@@ -4037,7 +4309,7 @@ const supabaseUrl = 'https://clzrbyplzjdrrscctcsl.supabase.co'
 
             return {
                 studentName,
-                generatedAt: getLocalDateStr(new Date()),
+                generatedAt: todayStr,
                 ddayText: getExamDdayText(),
                 totalPool: pool.length,
                 totalLogs: totalLogs || overallTries,
@@ -4049,6 +4321,10 @@ const supabaseUrl = 'https://clzrbyplzjdrrscctcsl.supabase.co'
                 overallUnsolved,
                 wbConquered: wbDoneSet.size,
                 wbTotal: topics.length,
+                wbWaveIdx: setWaveIdx,
+                wbTotalWaves: setTotalWaves,
+                wbRotationOffset: rotationOffset,
+                analyzedTopics,
                 subjects,
                 allBlindUnits: allBlindUnits.sort((a, b) => {
                     const orderA = subjectOrder.indexOf(a.subject);
@@ -4062,7 +4338,7 @@ const supabaseUrl = 'https://clzrbyplzjdrrscctcsl.supabase.co'
             };
         }
 
-        async function fetchLiveExamReportData(studentName) {
+        async function fetchLiveExamReportData(studentName, opts = {}) {
             const target = studentName || userNickname || '아람';
             const pool = (typeof EXAM_QUIZ_POOL !== 'undefined' && Array.isArray(EXAM_QUIZ_POOL)) ? EXAM_QUIZ_POOL : [];
             const poolById = {};
@@ -4072,16 +4348,26 @@ const supabaseUrl = 'https://clzrbyplzjdrrscctcsl.supabase.co'
             const dateCounts = {};
             let totalLogs = 0;
             const wbDoneSet = new Set();
+            const wbCompletedDates = {};
+            let wbDailyPlans = {};
+            const wbRemovedSet = new Set();
 
             try {
-                const [logsRes, wbSyncRes] = await Promise.all([
+                const [logsRes, wbDoneLogsRes, wbSyncRes] = await Promise.all([
                     supabaseClient
                         .from('study_logs')
                         .select('id,subject,detail,created_at')
                         .eq('creator', target)
-                        .in('subject', ['EXAM_QUIZ', 'REVIEW_QUIZ', 'WORKBOOK_DONE'])
-                        .order('created_at', { ascending: true })
+                        .in('subject', ['EXAM_QUIZ', 'REVIEW_QUIZ'])
+                        .order('created_at', { ascending: false })
                         .limit(1000),
+                    supabaseClient
+                        .from('study_logs')
+                        .select('id,subject,detail,created_at')
+                        .eq('creator', target)
+                        .eq('subject', 'WORKBOOK_DONE')
+                        .order('created_at', { ascending: true })
+                        .limit(100),
                     supabaseClient
                         .from('study_words')
                         .select('meaning')
@@ -4094,22 +4380,44 @@ const supabaseUrl = 'https://clzrbyplzjdrrscctcsl.supabase.co'
                     try {
                         const parsed = typeof wbSyncRes.data[0].meaning === 'string'
                             ? JSON.parse(wbSyncRes.data[0].meaning) : wbSyncRes.data[0].meaning;
-                        if (parsed && Array.isArray(parsed.completedWorkbookIds)) {
-                            parsed.completedWorkbookIds.forEach(id => wbDoneSet.add(id));
+                        if (parsed) {
+                            if (Array.isArray(parsed.wbRemovedIds)) {
+                                parsed.wbRemovedIds.forEach(id => wbRemovedSet.add(id));
+                            }
+                            if (Array.isArray(parsed.completedWorkbookIds)) {
+                                parsed.completedWorkbookIds.forEach(id => wbDoneSet.add(id));
+                            }
+                            if (parsed.workbookCompletedDates && typeof parsed.workbookCompletedDates === 'object') {
+                                Object.assign(wbCompletedDates, parsed.workbookCompletedDates);
+                            }
+                            if (parsed.workbookDailyPlans && typeof parsed.workbookDailyPlans === 'object') {
+                                wbDailyPlans = pruneWorkbookDailyPlans(parsed.workbookDailyPlans);
+                            }
                         }
                     } catch (e) {}
                 }
 
+                if (!wbDoneLogsRes.error && Array.isArray(wbDoneLogsRes.data) && wbDoneLogsRes.data.length > 0) {
+                    wbDoneLogsRes.data.forEach(row => {
+                        try {
+                            const d = typeof row.detail === 'string' ? JSON.parse(row.detail) : row.detail;
+                            if (d && d.topicId && !wbRemovedSet.has(d.topicId)) {
+                                wbDoneSet.add(d.topicId);
+                                if (!wbCompletedDates[d.topicId]) {
+                                    wbCompletedDates[d.topicId] = d.date || (row.created_at ? getLocalDateStr(new Date(row.created_at)) : '');
+                                }
+                            }
+                        } catch (e) {}
+                    });
+                }
+
                 if (!logsRes.error && Array.isArray(logsRes.data) && logsRes.data.length > 0) {
-                    logsRes.data.forEach(row => {
+                    // 최신순 1000건을 가져온 뒤 시간순(오래된→최신)으로 정렬하여 lastCorrect를 정확히 계산
+                    const chronoLogs = [...logsRes.data].reverse();
+                    chronoLogs.forEach(row => {
                         let d = null;
                         try { d = typeof row.detail === 'string' ? JSON.parse(row.detail) : row.detail; } catch (e) {}
                         if (!d) return;
-
-                        if (row.subject === 'WORKBOOK_DONE') {
-                            if (d.topicId) wbDoneSet.add(d.topicId);
-                            return;
-                        }
 
                         totalLogs++;
                         if (row.created_at) {
@@ -4152,11 +4460,25 @@ const supabaseUrl = 'https://clzrbyplzjdrrscctcsl.supabase.co'
                     });
                 }
                 if (Array.isArray(quizBankState.completedWorkbookIds)) {
-                    quizBankState.completedWorkbookIds.forEach(id => wbDoneSet.add(id));
+                    quizBankState.completedWorkbookIds.forEach(id => {
+                        if (!wbRemovedSet.has(id)) wbDoneSet.add(id);
+                    });
+                }
+                if (quizBankState.workbookCompletedDates && typeof quizBankState.workbookCompletedDates === 'object') {
+                    Object.entries(quizBankState.workbookCompletedDates).forEach(([id, dt]) => {
+                        if (!wbCompletedDates[id]) wbCompletedDates[id] = dt;
+                    });
+                }
+                if (quizBankState.workbookDailyPlans && typeof quizBankState.workbookDailyPlans === 'object') {
+                    wbDailyPlans = pruneWorkbookDailyPlans({ ...quizBankState.workbookDailyPlans, ...wbDailyPlans });
                 }
             }
 
-            return buildFullExamReportFromRecords(target, qStats, dateCounts, totalLogs, Array.from(wbDoneSet));
+            return buildFullExamReportFromRecords(target, qStats, dateCounts, totalLogs, Array.from(wbDoneSet), {
+                completedDates: wbCompletedDates,
+                dailyPlans: wbDailyPlans,
+                rotationOffset: opts.rotationOffset || 0
+            });
         }
 
         function buildExamAnalysisReportHtml(report) {
@@ -4361,8 +4683,72 @@ const supabaseUrl = 'https://clzrbyplzjdrrscctcsl.supabase.co'
             }
         }
 
-        async function printDailyWorkbookFromDad() {
+        async function updateStudentWorkbookSyncFromDad(targetStudent, mutatorFn) {
+            const syncWordKey = `QUIZ_BANK_SYNC_${targetStudent}`;
+            const { data: existing, error: selErr } = await supabaseClient
+                .from('study_words')
+                .select('id,meaning')
+                .eq('subject', 'QUIZ_BANK_SYNC')
+                .eq('word', syncWordKey)
+                .limit(1);
+            if (selErr) throw selErr;
+
+            let payloadObj = {
+                totalAnswered: 0,
+                currentPoints: 0,
+                todayAnswered: 0,
+                todayDate: getLocalDateStr(new Date()),
+                rewardedExamIds: [],
+                completedWorkbookIds: [],
+                workbookCompletedDates: {},
+                workbookDailyPlans: {},
+                wbRemovedIds: []
+            };
+            let existingRowId = null;
+            if (existing && existing.length > 0) {
+                existingRowId = existing[0].id;
+                try {
+                    const parsed = typeof existing[0].meaning === 'string'
+                        ? JSON.parse(existing[0].meaning) : existing[0].meaning;
+                    if (parsed && typeof parsed === 'object') {
+                        payloadObj = { ...payloadObj, ...parsed };
+                    }
+                } catch (e) {}
+            }
+
+            mutatorFn(payloadObj);
+            payloadObj.workbookDailyPlans = pruneWorkbookDailyPlans(payloadObj.workbookDailyPlans);
+            payloadObj.updatedAt = new Date().toISOString();
+
+            const payloadStr = JSON.stringify(payloadObj);
+            if (existingRowId) {
+                const { error: updErr } = await supabaseClient
+                    .from('study_words')
+                    .update({ meaning: payloadStr })
+                    .eq('id', existingRowId);
+                if (updErr) throw updErr;
+            } else {
+                const { error: insErr } = await supabaseClient
+                    .from('study_words')
+                    .insert([{
+                        word: syncWordKey,
+                        meaning: payloadStr,
+                        subject: 'QUIZ_BANK_SYNC',
+                        category: targetStudent,
+                        example: targetStudent
+                    }]);
+                if (insErr) throw insErr;
+            }
+            return payloadObj;
+        }
+
+        async function printDailyWorkbookFromDad(mode = 'today') {
             const targetStudent = (typeof getTargetChild === 'function' ? getTargetChild() : '아람');
+            if (mode === 'next') {
+                dadWbRotationOffset = (dadWbRotationOffset || 0) + 1;
+            } else {
+                dadWbRotationOffset = 0;
+            }
             const win = window.open('', '_blank', 'width=920,height=1080');
             if (!win) {
                 alert('팝업이 차단되어 있습니다. 브라우저 팝업 허용 후 다시 눌러 주세요!');
@@ -4372,8 +4758,21 @@ const supabaseUrl = 'https://clzrbyplzjdrrscctcsl.supabase.co'
             win.document.close();
 
             try {
-                const report = await fetchLiveExamReportData(targetStudent);
+                const report = await fetchLiveExamReportData(targetStudent, { rotationOffset: dadWbRotationOffset });
                 const todayStr = report.generatedAt;
+                const pickedIds = report.recommendedSlots.map(s => s.topic.id);
+
+                // 오늘 출력한 2+1 조합을 클라우드에 기록해 두어 내일 중복 출제를 방지
+                if (pickedIds.length >= 2) {
+                    updateStudentWorkbookSyncFromDad(targetStudent, obj => {
+                        if (!obj.workbookDailyPlans || typeof obj.workbookDailyPlans !== 'object') obj.workbookDailyPlans = {};
+                        obj.workbookDailyPlans[todayStr] = pickedIds;
+                    }).catch(e => console.error('[printDailyWorkbookFromDad plan sync error]', e));
+                }
+
+                const setLabel = dadWbRotationOffset > 0
+                    ? ` · 추가 세트 #${dadWbRotationOffset + 1}`
+                    : '';
                 const topicsHtml = report.recommendedSlots.map(slot => {
                     const t = slot.topic;
                     const conceptsHtml = t.concepts.map(c => `<div class="c-box"><div class="c-head">${c.heading}</div><ul>${c.points.map(p => `<li>${p}</li>`).join('')}</ul></div>`).join('');
@@ -4406,7 +4805,7 @@ const supabaseUrl = 'https://clzrbyplzjdrrscctcsl.supabase.co'
                 }).join('');
 
                 win.document.open();
-                win.document.write(`<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>${escapeHtml(targetStudent)} 오늘 2+1 맞춤 워크북 (${todayStr})</title>
+                win.document.write(`<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>${escapeHtml(targetStudent)} 오늘 2+1 맞춤 워크북 (${todayStr}${setLabel})</title>
                 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
                 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"><\/script>
                 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"><\/script>
@@ -4443,11 +4842,11 @@ const supabaseUrl = 'https://clzrbyplzjdrrscctcsl.supabase.co'
                     .ans-box { margin-top: 8px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 7px; padding: 7px 9px; font-size: 7.8pt; color: #475569; line-height: 1.55; }
                     @media print { body { background: #fff; padding: 0; } .bar { display: none; } .sheet { box-shadow: none; padding: 0; max-width: none; } }
                 </style></head><body>
-                <div class="bar"><span>📓 ${escapeHtml(targetStudent)} 오늘 꼭 알자! 2+1 맞춤 워크북 (${todayStr})</span><button onclick="window.print()">🖨️ A4 인쇄 / PDF 저장</button></div>
+                <div class="bar"><span>📓 ${escapeHtml(targetStudent)} 오늘 꼭 알자! 2+1 맞춤 워크북 (${todayStr}${setLabel})</span><button onclick="window.print()">🖨️ A4 인쇄 / PDF 저장</button></div>
                 <div class="sheet">
                     <div class="hero">
                         <div>
-                            <h1>📓 오늘 꼭 알자! 2+1 맞춤 워크북 (${todayStr})</h1>
+                            <h1>📓 오늘 꼭 알자! 2+1 맞춤 워크북 (${todayStr}${setLabel})</h1>
                             <div class="sub">${escapeHtml(targetStudent)}의 실제 오답·진도 로그(${report.totalLogs}건) 기반 실시간 처방 · 16대 핵심 중 ${report.wbConquered}개 정복!</div>
                         </div>
                         <div style="font-weight:800; font-size:9pt; background:rgba(255,255,255,.2); padding:4px 10px; border-radius:999px;">필수 2 + 보너스 1</div>
@@ -4458,6 +4857,160 @@ const supabaseUrl = 'https://clzrbyplzjdrrscctcsl.supabase.co'
                 win.document.close();
             } catch (e) {
                 console.error('[printDailyWorkbookFromDad] error:', e);
+            }
+        }
+
+        let dadWbManagerState = null;
+
+        function closeDadWorkbookManager() {
+            const el = document.getElementById('dad-wb-manager-overlay');
+            if (el) el.remove();
+            dadWbManagerState = null;
+        }
+
+        async function openDadWorkbookManager() {
+            const targetStudent = (typeof getTargetChild === 'function' ? getTargetChild() : '아람');
+            closeDadWorkbookManager();
+
+            const overlay = document.createElement('div');
+            overlay.id = 'dad-wb-manager-overlay';
+            overlay.className = 'modal-overlay';
+            overlay.onclick = (e) => { if (e.target === overlay) closeDadWorkbookManager(); };
+            overlay.innerHTML = `
+                <div class="name-modal" style="max-width:480px; width:94%; max-height:86vh; overflow-y:auto; text-align:left; padding:18px 20px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-bottom:1.5px dashed #cbd5e1; padding-bottom:8px;">
+                        <h2 style="font-size:18px; margin:0; color:#0f766e;">✅ ${escapeHtml(targetStudent)} 종이 워크북 정복 체크</h2>
+                        <button type="button" onclick="closeDadWorkbookManager()" style="background:none; border:none; font-size:20px; cursor:pointer; color:#94a3b8;">✕</button>
+                    </div>
+                    <div id="dad-wb-manager-body" style="text-align:center; padding:26px 0; color:#64748b; font-size:13px;">⏳ 최신 워크북 정복 현황을 불러오는 중...</div>
+                </div>
+            `;
+            document.body.appendChild(overlay);
+
+            try {
+                const report = await fetchLiveExamReportData(targetStudent, { rotationOffset: 0 });
+                const initialDone = new Set(report.analyzedTopics.filter(a => a.isCompleted).map(a => a.topic.id));
+                const todayIds = new Set(report.recommendedSlots.map(s => s.topic.id));
+                dadWbManagerState = {
+                    targetStudent,
+                    report,
+                    initialDone,
+                    checkedSet: new Set(initialDone)
+                };
+                renderDadWorkbookManagerBody(todayIds);
+            } catch (e) {
+                console.error('[openDadWorkbookManager] error:', e);
+                const body = document.getElementById('dad-wb-manager-body');
+                if (body) body.innerHTML = '<div style="color:#dc2626;">불러오기 실패. 다시 시도해 주세요.</div>';
+            }
+        }
+
+        function renderDadWorkbookManagerBody(todayIds) {
+            const body = document.getElementById('dad-wb-manager-body');
+            if (!body || !dadWbManagerState) return;
+            const { targetStudent, report, checkedSet } = dadWbManagerState;
+            const rowsHtml = report.analyzedTopics.map(a => {
+                const checked = checkedSet.has(a.topic.id);
+                const isToday = todayIds && todayIds.has(a.topic.id);
+                const dt = a.completedDate ? ` (${a.completedDate.slice(5)})` : '';
+                return `
+                    <label style="display:flex; align-items:flex-start; gap:8px; padding:8px 10px; border:1.2px solid ${checked ? '#86efac' : '#e2e8f0'}; background:${checked ? '#f0fdf4' : '#fff'}; border-radius:10px; margin-bottom:6px; cursor:pointer;">
+                        <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleDadWbCheck('${a.topic.id}', this.checked)" style="margin-top:3px; width:16px; height:16px; accent-color:#0f766e;">
+                        <div style="flex:1; font-size:12.5px; line-height:1.35;">
+                            <div style="font-weight:700; color:#0f172a;">
+                                ${a.topic.icon} [${escapeHtml(a.topic.subject)}] ${escapeHtml(a.topic.title)}
+                                ${isToday ? '<span style="background:#ccfbf1; color:#0f766e; font-size:10px; padding:1px 5px; border-radius:4px; margin-left:4px;">오늘 추천</span>' : ''}
+                            </div>
+                            <div style="font-size:11px; color:#64748b; margin-top:2px;">
+                                ${a.topic.examDay}일차 · ${escapeHtml(a.badge)}${checked && dt ? ` · 완료${dt}` : ''}
+                            </div>
+                        </div>
+                    </label>
+                `;
+            }).join('');
+
+            body.style.textAlign = 'left';
+            body.style.padding = '0';
+            body.innerHTML = `
+                <p style="font-size:12px; color:#475569; margin:0 0 10px; line-height:1.45;">
+                    종이(A4)로 푼 주제를 체크해 저장하면 <strong>${escapeHtml(targetStudent)} 앱과 아빠 인쇄 목록에 모두 정복 완료로 반영</strong>되어 다음 2+1 추천에서 자동으로 제외됩니다.
+                </p>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:12px; color:#0f766e; font-weight:700;">
+                    <span id="dad-wb-count-label">선택 완료: ${checkedSet.size} / ${report.analyzedTopics.length}개</span>
+                    <button type="button" onclick="saveDadWorkbookChecks()" id="dad-wb-save-btn" style="background:#0f766e; color:#fff; border:none; padding:7px 14px; border-radius:9px; font-weight:800; font-size:12.5px; cursor:pointer;">💾 클라우드 저장</button>
+                </div>
+                <div style="max-height:52vh; overflow-y:auto; padding-right:2px;">${rowsHtml}</div>
+            `;
+        }
+
+        function toggleDadWbCheck(topicId, isChecked) {
+            if (!dadWbManagerState) return;
+            if (isChecked) dadWbManagerState.checkedSet.add(topicId);
+            else dadWbManagerState.checkedSet.delete(topicId);
+            const lbl = document.getElementById('dad-wb-count-label');
+            if (lbl) lbl.textContent = `선택 완료: ${dadWbManagerState.checkedSet.size} / ${dadWbManagerState.report.analyzedTopics.length}개`;
+        }
+
+        async function saveDadWorkbookChecks() {
+            if (!dadWbManagerState) return;
+            const btn = document.getElementById('dad-wb-save-btn');
+            if (btn) { btn.disabled = true; btn.textContent = '⏳ 저장 중...'; }
+            const { targetStudent, report, initialDone, checkedSet } = dadWbManagerState;
+            const todayStr = getLocalDateStr(new Date());
+            const yesterdayStr = getOffsetDateStr(todayStr, -1);
+
+            const newlyAdded = Array.from(checkedSet).filter(id => !initialDone.has(id));
+            const newlyRemoved = Array.from(initialDone).filter(id => !checkedSet.has(id));
+
+            try {
+                await updateStudentWorkbookSyncFromDad(targetStudent, obj => {
+                    obj.completedWorkbookIds = Array.from(checkedSet);
+                    if (!obj.workbookCompletedDates || typeof obj.workbookCompletedDates !== 'object') obj.workbookCompletedDates = {};
+                    // 아빠가 체크한 종이 워크북은 어제 날짜 기준으로 기록해 오늘 바로 새 주제가 추천되도록 함
+                    newlyAdded.forEach(id => {
+                        if (!obj.workbookCompletedDates[id]) obj.workbookCompletedDates[id] = yesterdayStr;
+                    });
+                    newlyRemoved.forEach(id => {
+                        delete obj.workbookCompletedDates[id];
+                    });
+                    const removedSet = new Set(Array.isArray(obj.wbRemovedIds) ? obj.wbRemovedIds : []);
+                    newlyRemoved.forEach(id => removedSet.add(id));
+                    newlyAdded.forEach(id => removedSet.delete(id));
+                    obj.wbRemovedIds = Array.from(removedSet);
+                    // 체크 상태가 바뀌면 오늘 추천 캐시도 초기화해 새 조합이 바로 반영되게 함
+                    if (obj.workbookDailyPlans && obj.workbookDailyPlans[todayStr]) {
+                        delete obj.workbookDailyPlans[todayStr];
+                    }
+                });
+
+                if (newlyAdded.length > 0) {
+                    const topicMap = {};
+                    report.analyzedTopics.forEach(a => { topicMap[a.topic.id] = a.topic; });
+                    const rows = newlyAdded.map(id => {
+                        const t = topicMap[id];
+                        return {
+                            subject: 'WORKBOOK_DONE',
+                            content: `[종이 워크북 정복] ${t ? `${t.subject} · ${t.title}` : id}`,
+                            detail: JSON.stringify({
+                                topicId: id,
+                                subject: t ? t.subject : '',
+                                title: t ? t.title : '',
+                                date: yesterdayStr,
+                                source: 'DAD_PAPER_CHECK'
+                            }),
+                            creator: targetStudent
+                        };
+                    });
+                    await supabaseClient.from('study_logs').insert(rows);
+                }
+
+                dadWbRotationOffset = 0;
+                closeDadWorkbookManager();
+                alert(`✅ ${targetStudent}의 워크북 정복 목록(${checkedSet.size}개)이 저장되었습니다!\n이제 [오늘 2+1 맞춤 워크북 A4]를 누르면 완료된 주제를 제외하고 새로 추천됩니다.`);
+            } catch (e) {
+                console.error('[saveDadWorkbookChecks] error:', e);
+                alert('저장 중 오류가 발생했습니다. 다시 시도해 주세요.');
+                if (btn) { btn.disabled = false; btn.textContent = '💾 클라우드 저장'; }
             }
         }
 
@@ -4767,7 +5320,7 @@ const supabaseUrl = 'https://clzrbyplzjdrrscctcsl.supabase.co'
                         <div class="wb-hero-actions three-cols">
                             <button type="button" class="wb-mini-action" onclick="printDailyWorkbook()">🖨️ 2+1 인쇄</button>
                             <button type="button" class="wb-mini-action report" onclick="printExamAnalysisReport(false)">📊 분석표 인쇄</button>
-                            <button type="button" class="wb-mini-action ghost" onclick="refreshDailyWorkbookPlan()">🔄 다시 분석</button>
+                            <button type="button" class="wb-mini-action ghost" onclick="refreshDailyWorkbookPlan()">🔄 다른 세트</button>
                         </div>
                     </div>
 
@@ -6098,7 +6651,9 @@ async function insertStudyLog(subject, content, detail) {
             todayDate: '',
             rewardedExamIds: [], // 기말고사 최초 정답 +50원 지급 완료된 문제 ID 목록
             completedWorkbookIds: [], // 오늘 2+1 워크북 정복 완료 주제 ID 목록 (최초 +100원 보너스)
-            workbookCompletedDates: {} // { topicId: 'YYYY-MM-DD' }
+            workbookCompletedDates: {}, // { topicId: 'YYYY-MM-DD' }
+            workbookDailyPlans: {}, // { 'YYYY-MM-DD': ['WB_...', ...] } (최근 7일)
+            wbRemovedIds: [] // 아빠가 정복 해제한 주제 ID 목록
         };
         let currentQuizIndex = 0;
         let selectedQuizOption = null;
@@ -8133,7 +8688,9 @@ async function insertStudyLog(subject, content, detail) {
                             <span class="exam-wb-label" style="color:#1e3a8a;">📊 아람 학습 데이터 분석표 &amp; 오늘 2+1 워크북 (실시간 A4 인쇄)</span>
                             <div class="exam-wb-links">
                                 <button type="button" class="exam-wb-link report-print-chip" onclick="printExamAnalysisReport(true)">🖨️ 📊 정밀 분석표 (약점·사각지대) A4</button>
-                                <button type="button" class="exam-wb-link wb-print-chip" onclick="printDailyWorkbookFromDad()">🖨️ 📓 오늘 2+1 맞춤 워크북 A4</button>
+                                <button type="button" class="exam-wb-link wb-print-chip" onclick="printDailyWorkbookFromDad('today')">🖨️ 📓 오늘 2+1 맞춤 워크북 A4</button>
+                                <button type="button" class="exam-wb-link wb-alt-chip" onclick="printDailyWorkbookFromDad('next')">🔄 다른 2+1 세트 A4</button>
+                                <button type="button" class="exam-wb-link wb-check-chip" onclick="openDadWorkbookManager()">✅ 종이 정복 체크</button>
                             </div>
                         </div>
                         <div class="exam-workbook-bar" style="margin:0 0 12px; padding:8px 11px; border-radius:11px; background:#fff7ed; border:1px solid #fdba74;">
