@@ -407,10 +407,20 @@ const supabaseUrl = 'https://clzrbyplzjdrrscctcsl.supabase.co'
             if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
+        const EXAM_MODE_ACTIVE_UNTIL = '2026-12-16'; // 기말고사 종료일 이후 기말고사 대비 탭 자동 숨김 (다음 시험 기간에 날짜 갱신)
         const COMMON_QUIZ_PAUSE_UNTIL = '2026-12-16'; // 기말고사 종료일까지 같은 학교 학생(아람·친구) 상식 퀴즈 일시 중지 (12/17 자동 재개)
 
         function isExamEligibleStudent() {
             return userNickname === '아람' || userNickname === '친구' || userNickname === '희진';
+        }
+
+        function isExamModeActive() {
+            const todayStr = getLocalDateStr(new Date());
+            return todayStr <= EXAM_MODE_ACTIVE_UNTIL;
+        }
+
+        function isExamTabVisible() {
+            return isExamEligibleStudent() && isExamModeActive();
         }
 
         // 📡 학생 계정(아람·희진·친구) 로그인 및 앱 접속 시각 자동 기록
@@ -443,19 +453,20 @@ const supabaseUrl = 'https://clzrbyplzjdrrscctcsl.supabase.co'
 
         function isCommonQuizPausedForExam() {
             // 기말 집중 기간(12/16까지) 상식 퀴즈 일시 중지는 아람·친구 계정만 적용 (희진이는 상식 퀴즈 유지)
+            if (!isExamModeActive()) return false;
             if (userNickname !== '아람' && userNickname !== '친구') return false;
             const todayStr = getLocalDateStr(new Date());
             return todayStr <= COMMON_QUIZ_PAUSE_UNTIL;
         }
 
         function switchMainTab(tab) {
-            // 학생 계정(아람, 친구, 희진) 외 계정(아빠, 희진부모 등)은 기말고사 탭 접근 불가
-            if (tab === 'exam' && !isExamEligibleStudent()) {
+            // 시험 기간 종료 후 또는 학생 계정(아람, 친구, 희진) 외 계정(아빠, 희진부모 등)은 기말고사 탭 접근 불가
+            if (tab === 'exam' && !isExamTabVisible()) {
                 tab = 'study';
             }
             // 친구·희진 계정은 아람이 사생활 보호를 위해 생활·출결·과제 코칭 탭 접근 완전 차단
             if (tab === 'life' && (userNickname === '친구' || userNickname === '희진')) {
-                tab = userNickname === '친구' ? 'exam' : 'study';
+                tab = (userNickname === '친구' && isCommonQuizPausedForExam()) ? 'exam' : 'study';
             }
             // 기말고사 종료일(12/16)까지 아람·친구 계정 상식 퀴즈 일시 중지 → 기말고사 대비로 자동 이동
             if (tab === 'study' && isCommonQuizPausedForExam()) {
@@ -478,9 +489,9 @@ const supabaseUrl = 'https://clzrbyplzjdrrscctcsl.supabase.co'
             const habitContainer = document.getElementById('habit-container');
             const historyContainer = document.getElementById('history-container');
 
-            // 기말고사 대비 탭 버튼은 학생 계정('아람', '친구', '희진')에서 노출
+            // 기말고사 대비 탭 버튼은 시험 기간 중 학생 계정('아람', '친구', '희진')에서만 노출
             if (btnExam) {
-                btnExam.style.display = isExamEligibleStudent() ? '' : 'none';
+                btnExam.style.display = isExamTabVisible() ? '' : 'none';
             }
             // 기말 집중 기간(12/16까지) 아람·친구 계정에서는 상식 퀴즈 탭 숨김 (12/17 자동 복구)
             if (btnStudy) {
@@ -500,15 +511,15 @@ const supabaseUrl = 'https://clzrbyplzjdrrscctcsl.supabase.co'
                 }
                 return;
             } else if (userNickname === '희진') {
-                // 희진(학생) 계정: 상식 + 기말고사 대비 + 오늘의 복습 제공, 아람이 생활코칭 탭만 숨김
+                // 희진(학생) 계정: 상식 + 오늘의 복습 (+ 시험 기간 중 기말고사 대비) 제공, 아람이 생활코칭 탭만 숨김
                 if (mainModeNav) mainModeNav.style.display = '';
                 if (btnLife) btnLife.style.display = 'none';
-                if (btnExam) btnExam.style.display = '';
+                if (btnExam) btnExam.style.display = isExamTabVisible() ? '' : 'none';
             } else if (userNickname === '친구') {
-                // 친구(같은 학교 학생) 계정: 기말고사 대비 + 오늘의 복습 제공, 아람이 생활·출결 탭 완전 숨김
+                // 친구(같은 학교 학생) 계정: 상식 + 오늘의 복습 (+ 시험 기간 중 기말고사 대비) 제공, 아람이 생활·출결 탭 완전 숨김
                 if (mainModeNav) mainModeNav.style.display = '';
                 if (btnLife) btnLife.style.display = 'none';
-                if (btnExam) btnExam.style.display = '';
+                if (btnExam) btnExam.style.display = isExamTabVisible() ? '' : 'none';
             } else {
                 if (mainModeNav) mainModeNav.style.display = '';
                 if (btnLife) btnLife.style.display = '';
@@ -573,10 +584,14 @@ const supabaseUrl = 'https://clzrbyplzjdrrscctcsl.supabase.co'
                 document.getElementById('date-stats-text').innerText = `${dateStr} | 희진이 학부모 모드`;
             } else if (userNickname === '희진') {
                 habitNavBtn = '';
-                document.getElementById('date-stats-text').innerText = `${dateStr} | 희진이 퀴즈 & 기말 대비 모드 📚`;
+                document.getElementById('date-stats-text').innerText = isExamModeActive()
+                    ? `${dateStr} | 희진이 퀴즈 & 기말 대비 모드 📚`
+                    : `${dateStr} | 희진이 상식 퀴즈 & 복습 모드 ✨`;
             } else if (userNickname === '친구') {
                 habitNavBtn = '';
-                document.getElementById('date-stats-text').innerText = `${dateStr} | 기말고사 함께 공부 모드 📚`;
+                document.getElementById('date-stats-text').innerText = isExamModeActive()
+                    ? `${dateStr} | 기말고사 함께 공부 모드 📚`
+                    : `${dateStr} | 함께 공부 모드 ✨`;
             } else if (userNickname) {
                 habitNavBtn = `<button onclick="scrollToHabit()" style="background:linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%); border:none; color:white; padding:4px 12px; border-radius:12px; font-size:13px; font-weight:bold; margin-left:6px; cursor:pointer; box-shadow:0 2px 4px rgba(0,0,0,0.15); font-family:'Jua', sans-serif;">🌟 내 출석·공부 달력</button>`;
                 document.getElementById('date-stats-text').innerText = `${dateStr} | 오늘 암기: ${dailyProgress}개`;
@@ -834,6 +849,11 @@ const supabaseUrl = 'https://clzrbyplzjdrrscctcsl.supabase.co'
                 cardContainer.innerHTML = '';
                 cardContainer.style.display = 'none';
                 return;
+            }
+
+            // 시험 종료 후 기말고사 탭 진입 방지 안전장치
+            if (currentMainTab === 'exam' && !isExamTabVisible()) {
+                currentMainTab = 'study';
             }
 
             // 기말고사 집중 기간 아람 계정 상식 퀴즈 차단 안전장치
@@ -1216,7 +1236,9 @@ const supabaseUrl = 'https://clzrbyplzjdrrscctcsl.supabase.co'
                                 <h3>오늘 복습할 문제가 없어요!</h3>
                                 <p style="font-size:13px; line-height:1.6; margin:0;">
                                     ${currentReviewSubject === '전체' 
-                                        ? '틀렸던 모든 문제를 복습했거나 아직 복습 주기가 되지 않았어요.<br>새로운 상식 퀴즈나 기말고사 문제를 풀어보세요! ✨' 
+                                        ? (isExamModeActive()
+                                            ? '틀렸던 모든 문제를 복습했거나 아직 복습 주기가 되지 않았어요.<br>새로운 상식 퀴즈나 기말고사 문제를 풀어보세요! ✨'
+                                            : '틀렸던 모든 문제를 복습했거나 아직 복습 주기가 되지 않았어요.<br>새로운 상식 퀴즈를 풀어보세요! ✨')
                                         : `[${currentReviewSubject}] 과목의 오늘 복습 분량을 모두 완료했습니다! 👏`}
                                 </p>
                             </div>
@@ -8733,7 +8755,7 @@ async function insertStudyLog(subject, content, detail) {
             if (userNickname === '희진부모') {
                 renderHeejinParentView(container);
             } else if (userNickname === '희진') {
-                container.innerHTML = `<div style="text-align:center; padding:30px; font-family:'Jua', sans-serif; color:#64748b;">희진이는 상식 퀴즈 · 기말고사 대비 전용 모드입니다. 😊</div>`;
+                container.innerHTML = `<div style="text-align:center; padding:30px; font-family:'Jua', sans-serif; color:#64748b;">${isExamModeActive() ? '희진이는 상식 퀴즈 · 기말고사 대비 전용 모드입니다. 😊' : '희진이는 상식 퀴즈 · 복습 전용 모드입니다. 😊'}</div>`;
             } else if (userNickname === '친구') {
                 container.innerHTML = '';
                 container.style.display = 'none';
