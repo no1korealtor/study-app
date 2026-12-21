@@ -1,5 +1,6 @@
 ﻿param(
-    [string]$CommitMessage = "feat(study-app): update app assets"
+    [string]$CommitMessage = "feat(study-app): update app assets",
+    [switch]$ForceBump
 )
 
 $ErrorActionPreference = "Stop"
@@ -11,13 +12,33 @@ Write-Host "========================================" -ForegroundColor Cyan
 $srcDir = "C:\antigravity\study-app"
 Set-Location $srcDir
 
-# index.html 동기화 (루트 URL 및 study.html 모두 지원)
-Copy-Item -Path (Join-Path $srcDir "study.html") -Destination (Join-Path $srcDir "index.html") -Force
-
 # Git Lock 해제 및 정리
 if (Test-Path ".git\index.lock") {
     Remove-Item ".git\index.lock" -Force -ErrorAction SilentlyContinue
 }
+
+$studyPath = Join-Path $srcDir "study.html"
+$indexPath = Join-Path $srcDir "index.html"
+
+$pendingStatus = git status --porcelain
+if ($pendingStatus -or $ForceBump) {
+    # 캐시 버스팅 버전 자동 갱신 (로컬 CSS/JS 에셋 대상)
+    $versionTag = Get-Date -Format "yyyyMMdd_HHmmss"
+    $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+    $html = [System.IO.File]::ReadAllText($studyPath, [System.Text.Encoding]::UTF8)
+    $updatedHtml = [regex]::Replace(
+        $html,
+        '((?:href|src)="(?:style\.css|quiz-data\.js|workbook-data\.js|review-engine\.js|js/[a-zA-Z0-9_\-]+\.js)\?v=)[^"]+(")',
+        ('${1}' + $versionTag + '${2}')
+    )
+    if ($updatedHtml -ne $html) {
+        [System.IO.File]::WriteAllText($studyPath, $updatedHtml, $utf8NoBom)
+        Write-Host "🔖 캐시 버전 자동 갱신: v=$versionTag" -ForegroundColor Yellow
+    }
+}
+
+# index.html 동기화 (루트 URL 및 study.html 모두 지원)
+Copy-Item -Path $studyPath -Destination $indexPath -Force
 
 # 변경사항 커밋 및 푸시
 git add -A
