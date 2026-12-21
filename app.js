@@ -9021,10 +9021,12 @@ async function insertStudyLog(subject, content, detail) {
                     <div class="task-list" id="assignment-list">
                         ${assignmentsHtml}
                     </div>
-                    <div class="task-input-row">
+                    <div class="task-input-row task-input-row-with-date">
                         <input type="text" id="new-assignment-input" class="task-input" placeholder="새 과제 입력 (예: 수학 익힘책 20~24p 풀기)" onkeydown="if(event.key==='Enter') addAssignment()">
-                        <input type="date" id="new-assignment-date" class="habit-date-picker" style="padding:6px; font-size:12px;" title="마감일">
-                        <button type="button" class="task-add-btn" onclick="addAssignment()">과제 추가</button>
+                        <div class="task-input-subrow">
+                            <input type="date" id="new-assignment-date" class="task-date-input" title="마감일">
+                            <button type="button" class="task-add-btn" onclick="addAssignment()">과제 추가</button>
+                        </div>
                     </div>
                 </div>
 
