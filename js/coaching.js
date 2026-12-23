@@ -381,64 +381,70 @@
             container.innerHTML = html;
         }
 
-                function getActiveTasksAndPromises() {
-            // 모든 날짜의 기록을 순회하며 미완료된(done: false) 과제와 약속을 수집
-            const uncompletedAssignments = [];
-            const uncompletedPromises = [];
-            const seenTaskIds = new Set();
-            const seenPromiseIds = new Set();
+        function getActiveTasksAndPromises() {
+            // 모든 날짜의 기록을 순회하며 활성 과제와 약속을 수집 (하드코딩 기본 미션 없음)
+            const activeAssignments = [];
+            const activePromises = [];
+            const isDadEditMode = (userNickname === '아빠' && !isDadPreviewMode);
 
-            // 1. 현재 선택된 날짜의 draft 항목 우선
-            draftAssignments.forEach(t => {
-                if (!seenTaskIds.has(t.text)) {
-                    seenTaskIds.add(t.text);
-                    uncompletedAssignments.push(t);
-                }
-            });
-            draftPromises.forEach(p => {
-                if (!seenPromiseIds.has(p.text)) {
-                    seenPromiseIds.add(p.text);
-                    uncompletedPromises.push(p);
-                }
-            });
+            // 1. 아빠 편집 모드에서는 현재 선택된 날짜의 draft 항목 우선 반영
+            if (isDadEditMode) {
+                draftAssignments.forEach((t, idx) => {
+                    activeAssignments.push({
+                        ...t,
+                        _dateStr: selectedHabitDate,
+                        _idx: idx,
+                        _isDraft: true
+                    });
+                });
+                draftPromises.forEach((p, idx) => {
+                    activePromises.push({
+                        ...p,
+                        _dateStr: selectedHabitDate,
+                        _idx: idx,
+                        _isDraft: true
+                    });
+                });
+            }
 
-            // 2. 다른 날짜들의 기록에서 아직 완료 안 된 과제/약속도 함께 취합
+            // 2. 저장된 날짜별 기록에서 미완료(done: false) 과제/약속 취합
             const sortedDates = Object.keys(habitRecordsMap).sort().reverse();
             sortedDates.forEach(dateStr => {
+                // 아빠 편집 모드에서 선택된 날짜는 이미 1번(draft)에서 반영했으므로 중복 제외
+                if (isDadEditMode && dateStr === selectedHabitDate) return;
+
                 const rec = habitRecordsMap[dateStr];
                 if (rec) {
                     if (Array.isArray(rec.assignments)) {
-                        rec.assignments.forEach(t => {
-                            if (!t.done && !seenTaskIds.has(t.text)) {
-                                seenTaskIds.add(t.text);
-                                uncompletedAssignments.push(t);
+                        rec.assignments.forEach((t, idx) => {
+                            if (!t.done) {
+                                activeAssignments.push({
+                                    ...t,
+                                    _dateStr: dateStr,
+                                    _idx: idx,
+                                    _isDraft: false
+                                });
                             }
                         });
                     }
                     if (Array.isArray(rec.promises)) {
-                        rec.promises.forEach(p => {
-                            if (!p.done && !seenPromiseIds.has(p.text)) {
-                                seenPromiseIds.add(p.text);
-                                uncompletedPromises.push(p);
+                        rec.promises.forEach((p, idx) => {
+                            if (!p.done) {
+                                activePromises.push({
+                                    ...p,
+                                    _dateStr: dateStr,
+                                    _idx: idx,
+                                    _isDraft: false
+                                });
                             }
                         });
                     }
                 }
             });
 
-            // 기본 필수 미션이 없으면 '오답노트 만들 시험지 가져오기' 자동 보장
-            if (uncompletedAssignments.length === 0 && !seenTaskIds.has('오답노트 만들 시험지 가져오기')) {
-                uncompletedAssignments.push({
-                    id: Date.now(),
-                    text: '오답노트 만들 시험지 가져오기',
-                    dueDate: '',
-                    done: false
-                });
-            }
-
             return {
-                assignments: uncompletedAssignments,
-                promises: uncompletedPromises
+                assignments: activeAssignments,
+                promises: activePromises
             };
         }
 
@@ -449,37 +455,51 @@
                 return '';
             }
 
+            const isDad = (userNickname === '아빠' && !isDadPreviewMode);
+
             let taskItemsHtml = '';
-            assignments.forEach((task, idx) => {
+            assignments.forEach((task) => {
+                const showRegDate = task._dateStr && task._dateStr !== selectedHabitDate;
                 taskItemsHtml += `
                     <div class="child-task-card ${task.done ? 'done' : ''}">
                         <div class="child-task-left">
                             <span class="child-task-icon">${task.done ? '✅' : '📌'}</span>
                             <div class="child-task-text-wrap">
                                 <span class="child-task-title ${task.done ? 'completed' : ''}">${escapeHtml(task.text)}</span>
-                                ${task.dueDate ? `<span class="child-task-due">~${task.dueDate.slice(5)} 마감</span>` : ''}
+                                <div class="child-task-meta">
+                                    ${task.dueDate ? `<span class="child-task-due">~${task.dueDate.slice(5)} 마감</span>` : ''}
+                                    ${showRegDate ? `<span class="child-task-reg-date">${task._dateStr.slice(5)} 등록</span>` : ''}
+                                </div>
                             </div>
                         </div>
-                        <span class="child-task-status-badge ${task.done ? 'done' : 'ing'}">
-                            ${task.done ? '완료 🎉' : '진행 중 ⏳'}
-                        </span>
+                        <div class="child-task-actions">
+                            <button type="button" class="child-task-status-badge ${task.done ? 'done' : 'ing'} clickable" onclick="toggleMissionItem('assignment', '${task._dateStr}', ${task._idx}, ${task._isDraft})" title="클릭하여 완료/진행 중 전환">
+                                ${task.done ? '완료 🎉' : '진행 중 ⏳'}
+                            </button>
+                            ${isDad ? `<button type="button" class="task-del-btn" onclick="deleteMissionItem('assignment', '${task._dateStr}', ${task._idx}, ${task._isDraft})" title="미션 삭제">✕</button>` : ''}
+                        </div>
                     </div>
                 `;
             });
 
             let promiseItemsHtml = '';
-            promises.forEach((p, idx) => {
+            promises.forEach((p) => {
+                const showRegDate = p._dateStr && p._dateStr !== selectedHabitDate;
                 promiseItemsHtml += `
                     <div class="child-task-card ${p.done ? 'done' : ''}">
                         <div class="child-task-left">
                             <span class="child-task-icon">${p.done ? '🤝' : '🌱'}</span>
                             <div class="child-task-text-wrap">
                                 <span class="child-task-title ${p.done ? 'completed' : ''}">${escapeHtml(p.text)}</span>
+                                ${showRegDate ? `<div class="child-task-meta"><span class="child-task-reg-date">${p._dateStr.slice(5)} 등록</span></div>` : ''}
                             </div>
                         </div>
-                        <span class="child-task-status-badge ${p.done ? 'done' : 'ing'}">
-                            ${p.done ? '실천 완료! 💖' : '약속 지키기 ✨'}
-                        </span>
+                        <div class="child-task-actions">
+                            <button type="button" class="child-task-status-badge ${p.done ? 'done' : 'ing'} clickable" onclick="toggleMissionItem('promise', '${p._dateStr}', ${p._idx}, ${p._isDraft})" title="클릭하여 실천 완료 전환">
+                                ${p.done ? '실천 완료! 💖' : '약속 지키기 ✨'}
+                            </button>
+                            ${isDad ? `<button type="button" class="task-del-btn" onclick="deleteMissionItem('promise', '${p._dateStr}', ${p._idx}, ${p._isDraft})" title="약속 삭제">✕</button>` : ''}
+                        </div>
                     </div>
                 `;
             });
@@ -1462,6 +1482,118 @@
         function deletePromise(idx) {
             draftPromises.splice(idx, 1);
             renderHabitSection();
+        }
+
+        async function persistHabitRecordToDb(dateStr, rec) {
+            const { id, rawCreatedAt, ...cleanRec } = rec;
+            cleanRec.updated_at = new Date().toISOString();
+            const { error } = await supabaseClient
+                .from('study_words')
+                .upsert({
+                    word: dateStr,
+                    meaning: JSON.stringify(cleanRec),
+                    subject: 'DAILY_HABIT',
+                    category: '아람',
+                    example: userNickname || '아빠'
+                }, { onConflict: 'word' });
+            if (error) throw error;
+        }
+
+        function findMatchingMissionIndex(list, target) {
+            if (!Array.isArray(list) || !target) return -1;
+            if (target.id !== undefined && target.id !== null) {
+                const byId = list.findIndex(item => item.id === target.id);
+                if (byId !== -1) return byId;
+            }
+            return list.findIndex(item => item.text === target.text);
+        }
+
+        // 특별 미션 & 과제 카드에서 바로 완료/진행 중 토글 (DB 즉시 반영)
+        async function toggleMissionItem(type, dateStr, idx, isDraft) {
+            const field = (type === 'assignment') ? 'assignments' : 'promises';
+            let targetRecToPersist = null;
+
+            if (isDraft && dateStr === selectedHabitDate) {
+                const draftList = (type === 'assignment') ? draftAssignments : draftPromises;
+                if (!draftList[idx]) return;
+                draftList[idx].done = !draftList[idx].done;
+
+                const savedRec = habitRecordsMap[dateStr];
+                if (savedRec && Array.isArray(savedRec[field])) {
+                    const matchIdx = findMatchingMissionIndex(savedRec[field], draftList[idx]);
+                    if (matchIdx !== -1) {
+                        savedRec[field][matchIdx].done = draftList[idx].done;
+                        targetRecToPersist = savedRec;
+                    }
+                }
+            } else {
+                const rec = habitRecordsMap[dateStr];
+                if (!rec || !Array.isArray(rec[field]) || !rec[field][idx]) return;
+                rec[field][idx].done = !rec[field][idx].done;
+                targetRecToPersist = rec;
+            }
+
+            renderHabitSection();
+
+            if (targetRecToPersist) {
+                try {
+                    await persistHabitRecordToDb(dateStr, targetRecToPersist);
+                } catch (e) {
+                    console.error("Mission toggle save error:", e);
+                    alert("상태 변경 저장 중 오류가 발생했습니다: " + (e.message || e));
+                }
+            }
+        }
+
+        // 특별 미션 & 과제 카드에서 바로 삭제 (DB 즉시 반영)
+        async function deleteMissionItem(type, dateStr, idx, isDraft) {
+            const field = (type === 'assignment') ? 'assignments' : 'promises';
+            let targetItem = null;
+
+            if (isDraft && dateStr === selectedHabitDate) {
+                const draftList = (type === 'assignment') ? draftAssignments : draftPromises;
+                targetItem = draftList[idx];
+            } else {
+                const rec = habitRecordsMap[dateStr];
+                if (rec && Array.isArray(rec[field])) {
+                    targetItem = rec[field][idx];
+                }
+            }
+
+            if (!targetItem) return;
+            if (!confirm(`"${targetItem.text}" 항목을 삭제하시겠습니까?`)) return;
+
+            let targetRecToPersist = null;
+
+            if (isDraft && dateStr === selectedHabitDate) {
+                const draftList = (type === 'assignment') ? draftAssignments : draftPromises;
+                const removed = draftList.splice(idx, 1)[0];
+
+                const savedRec = habitRecordsMap[dateStr];
+                if (savedRec && Array.isArray(savedRec[field])) {
+                    const matchIdx = findMatchingMissionIndex(savedRec[field], removed);
+                    if (matchIdx !== -1) {
+                        savedRec[field].splice(matchIdx, 1);
+                        targetRecToPersist = savedRec;
+                    }
+                }
+            } else {
+                const rec = habitRecordsMap[dateStr];
+                if (!rec || !Array.isArray(rec[field]) || !rec[field][idx]) return;
+                rec[field].splice(idx, 1);
+                targetRecToPersist = rec;
+            }
+
+            renderHabitSection();
+
+            if (targetRecToPersist) {
+                try {
+                    await persistHabitRecordToDb(dateStr, targetRecToPersist);
+                } catch (e) {
+                    console.error("Mission delete save error:", e);
+                    alert("삭제 저장 중 오류가 발생했습니다: " + (e.message || e));
+                }
+            }
         }
 
         // 아이(아람이) 모드에서 과제/약속 실시간 체크 및 DB 저장

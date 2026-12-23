@@ -2773,6 +2773,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 8px;
             box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
             transition: all 0.2s;
         }
@@ -2787,22 +2788,35 @@
             display: flex;
             align-items: center;
             gap: 10px;
+            min-width: 0;
+            flex: 1;
         }
 
         .child-task-icon {
             font-size: 18px;
+            flex-shrink: 0;
         }
 
         .child-task-text-wrap {
             display: flex;
             flex-direction: column;
             gap: 2px;
+            min-width: 0;
+        }
+
+        .child-task-meta {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
         }
 
         .child-task-title {
             font-size: 14px;
             font-weight: bold;
             color: #1e293b;
+            word-break: keep-all;
+            overflow-wrap: break-word;
         }
 
         .child-task-title.completed {
@@ -2816,12 +2830,36 @@
             font-weight: bold;
         }
 
+        .child-task-reg-date {
+            font-size: 11px;
+            color: #64748b;
+            font-weight: normal;
+        }
+
+        .child-task-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
         .child-task-status-badge {
             font-size: 11px;
             font-weight: bold;
             padding: 4px 8px;
             border-radius: 8px;
             white-space: nowrap;
+        }
+
+        .child-task-status-badge.clickable {
+            cursor: pointer;
+            font-family: inherit;
+            transition: transform 0.15s ease, filter 0.15s ease;
+        }
+
+        .child-task-status-badge.clickable:hover {
+            filter: brightness(0.96);
+            transform: translateY(-1px);
         }
 
         .child-task-status-badge.ing {
