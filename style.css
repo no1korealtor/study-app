@@ -1196,26 +1196,35 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
             margin-bottom: 12px;
         }
 
         .schedule-title {
             font-family: 'Jua', sans-serif;
-            font-size: 16px;
+            font-size: 15.5px;
             color: #3730a3;
             display: flex;
             align-items: center;
             gap: 6px;
+            flex: 1 1 auto;
+            min-width: 0;
+            line-height: 1.3;
+            word-break: keep-all;
         }
 
         .schedule-add-btn {
             background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
             color: white;
             border: none;
-            padding: 6px 14px;
+            padding: 6px 11px;
             border-radius: 12px;
             font-size: 12px;
             font-weight: bold;
+            line-height: 1.2;
+            white-space: nowrap;
+            flex-shrink: 0;
             cursor: pointer;
             font-family: 'Jua', sans-serif;
             box-shadow: 0 2px 6px rgba(99, 102, 241, 0.25);
@@ -2728,6 +2737,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 8px;
             border-bottom: 1.5px dashed #bbf7d0;
             padding-bottom: 10px;
             margin-bottom: 12px;
@@ -2741,6 +2751,9 @@
             align-items: center;
             gap: 6px;
             font-family: 'Jua', sans-serif;
+            min-width: 0;
+            line-height: 1.3;
+            word-break: keep-all;
         }
 
         .child-mission-count {
@@ -2750,6 +2763,8 @@
             font-weight: bold;
             padding: 3px 8px;
             border-radius: 12px;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .child-mission-subtitle {
@@ -3295,6 +3310,9 @@
     .dad-subnav-btn span { font-size: 14px; }
 
     .coaching-section { padding: 14px 12px; }
+    .schedule-section-card { padding: 14px 12px; }
+    .schedule-title { font-size: 14.5px; }
+    .schedule-add-btn { padding: 6px 10px; font-size: 11.5px; }
     .quiz-report-card { padding: 14px 12px; }
     .child-reward-box { padding: 16px 14px; }
     .task-input { padding: 10px 12px; }

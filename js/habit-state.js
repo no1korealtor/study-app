@@ -289,7 +289,7 @@
             }
 
             const manageBtn = isDad
-                ? `<button type="button" class="schedule-add-btn" onclick="openScheduleModal()">➕ 일정 등록 / 관리</button>`
+                ? `<button type="button" class="schedule-add-btn" onclick="openScheduleModal()">➕ 일정 관리</button>`
                 : (familySchedules.length > 0 ? `<button type="button" class="habit-cal-btn" onclick="openScheduleModal()" style="font-size:11px; padding:3px 8px;">전체 (${familySchedules.length})</button>` : '');
 
             return `
